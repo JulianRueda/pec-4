@@ -53,6 +53,16 @@ flowchart LR
 └── docs/                    # Capturas del diseño
 ```
 
+## Convención de desarrollo
+
+Las clases CSS y los atributos `class` de HTML usan **lower camelCase**:
+
+- Bloque: `sidebar`, `mainToolbar`, `footerContainer`
+- Elemento dentro de un bloque: `brandName`, `menuItem`, `heroTitle`
+- Modificador o estado: `appearanceButtonLight`, `appearanceButtonDark`
+
+No se usan guiones, doble guion ni guiones bajos en los nombres de clases. La estructura del proyecto se organiza en bloques independientes por página, manteniendo una sola hoja CSS por HTML.
+
 ## Cómo verlo
 
 Abre `index.html` en el navegador. No necesita instalación.

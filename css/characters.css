@@ -11,7 +11,7 @@ body {
 }
 
 
-.App {
+.app {
   display: grid;
   grid-template-columns: 250px 1fr;
   gap: 20px;
@@ -19,52 +19,52 @@ body {
 }
 
 
-.Sidebar {
+.sidebar {
   background-color: #f0f0f0;
   padding: 20px;
 }
 
-.Sidebar-header {
+.sidebarHeader {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 100%;
 }
 
-.Sidebar-primary {
+.sidebarPrimary {
   position: sticky;
   top: 0; 
 }
 
-.Sidebar-secondary {
+.sidebarSecondary {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
 
-div.Brand {
+div.brand {
   border: 0.25rem solid red;
 }
 
 
 
-nav.Menu {
+nav.menu {
   border: 0.25rem solid red;
 }
 
-.Sidebar-secondary {
+.sidebarSecondary {
   border: 0.25rem solid red;
 }
 
-.Menu-list {
+.menuList {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 
-.Appearance {
+.appearance {
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
@@ -74,22 +74,22 @@ nav.Menu {
   border: 0.25rem solid red;
 }
 
-.Appearance-button--light,
-.Appearance-button--dark {
+.appearanceButtonLight,
+.appearanceButtonDark {
   min-width: 1rem;
 }
 
 
-.SidebarFooter {
+.sidebarFooter {
   border: 0.25rem solid red;
 }
 
 
-.Main {
+.main {
   min-width: 0;
 }
 
-.Main-toolbar {
+.mainToolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -97,11 +97,11 @@ nav.Menu {
 }
 
 
-.Breadcrumbs-link {
+.breadcrumbsLink {
   text-decoration: underline;
 }
 
-.Hero {
+.hero {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -109,20 +109,20 @@ nav.Menu {
   border: 0.25rem solid red;
 }
 
-.Hero-welcome {
+.heroWelcome {
   border: 0.25rem solid red;
 }
 
 
-.MapPreview {
+.mapPreview {
   border: 0.25rem solid red;
 }
 
-.Characters-header {
+.charactersHeader {
   border: 0.25rem solid red;
 }
 
-.Characters-container {
+.charactersContainer {
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
@@ -132,7 +132,7 @@ nav.Menu {
   border: 0.25rem solid red;
 }
 
-.Characters-Main-card {
+.charactersMainCard {
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
@@ -142,19 +142,19 @@ nav.Menu {
   border: 0.25rem solid red;
 }
 
-.Characters-Main-carddescription {
+.charactersMainCarddescription {
   border: 0.25rem solid red
 }
 
-.Blog-card {
+.blogCard {
   border: 0.25rem solid red
 }
 
-.Blog-Card-image {
+.blogCardImage {
   border: 0.25rem solid red
 }
 
-.Blog-Card-container {
+.blogCardContainer {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -162,28 +162,28 @@ nav.Menu {
 }
 
 
-.Blog-container {
+.blogContainer {
   display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     grid-template-rows: 1fr 1fr 1fr;
     min-width: 40vw;
 }
 
-.Footer-container {
+.footerContainer {
   display: grid;
   grid-template-columns:  1fr 2fr 1fr;
   gap: 10px;
   border: 0.25rem solid red;
 }
 
-.Footer-menu {
+.footerMenu {
   border: 0.25rem solid red;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.Footer-list {
+.footerList {
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -192,16 +192,16 @@ nav.Menu {
   border: 0.25rem solid red;
 }
 
-li.Footer-item {
+li.footerItem {
   list-style: none;
 }
 
-.Align-center {
+.alignCenter {
   text-align: center;
   align-items: center;
 }
 
-.Align-end {
+.alignEnd {
   
   text-align: end;
   align-content: center;
