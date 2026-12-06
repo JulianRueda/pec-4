@@ -1,0 +1,3 @@
+# Preguntas a Edu
+
+Funcionamiento de los botones del menu lateral (el hover no cambia pero los de la apariencia si)

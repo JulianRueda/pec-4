@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lore TØP - Home</title>
     <link rel="icon" type="image/x-icon" href="#" />
-    <link rel="stylesheet" href="css/index.css" />
     <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/index.css" />
     <script src="js\index.js"></script>
 </head>
 
@@ -17,27 +17,35 @@
         <aside class="sidebar">
             <header class="sidebarHeader">
                 <div class="sidebarPrimary">
+                    <div>
                     <div class="brand">
                         <p class="brandKicker">Sidebarframes</p>
                         <h3 class="brandName">Lore TØP</h3>
                         <p class="brandMeta">Archivo Interactivo / V.02</p>
+                        <hr class="lineaCustom">
+
                     </div>
+                     <button class="Header-button-mobile">
+                        <span class="Header-span Header-span--open">Menu</span>
+                        <span class="Header-span Header-span--close">Cerrar</span>
+                    </button>
                     <nav class="menu" aria-label="Navegacion principal">
                         <h3 class="menuTitle">Menu</h3>
                         <ul class="menuList">
-                            <li class="menuItem"><a href="#">Inicio - Dema</a></li>
-                            <li class="menuItem"><a href="#">Linea de tiempo</a></li>
-                            <li class="menuItem"><a href="#">Archivos de Dema</a></li>
-                            <li class="menuItem"><a href="#">Diccionario del Lore</a></li>
-                            <li class="menuItem"><a href="#">Personajes y Facciones</a></li>
-                            <li class="menuItem"><a href="#">Eras de la historia</a></li>
+                            <li class="menuItem"><a href="/index.html">Inicio - Dema</a></li>
+                            <li class="menuItem"><a href="/timeline.html">Linea de tiempo</a></li>
+                            <li class="menuItem"><a href="/archives.html">Archivos de Dema</a></li>
+                            <li class="menuItem"><a href="/dictionary.html">Diccionario del Lore</a></li>
+                            <li class="menuItem"><a href="/characters.html">Personajes y Facciones</a></li>
+                            <li class="menuItem"><a href="/eras.html">Eras de la historia</a></li>
                             <li class="menuItem"><a href="#">Discografica completa</a></li>
-                            <li class="menuItem"><a href="#">Teorias</a></li>
+                            <li class="menuItem"><a href="/theories.html">Teorias</a></li>
                             <li class="menuItem"><a href="#">Contacto</a></li>
                         </ul>
                     </nav>
-                </div>
-                <div class="sidebarSecondary">
+                    
+                    </div>
+                    <div>
                     <h4 class="appearanceTitle">Apariencia</h4>
                     <div class="appearance">
 
@@ -47,15 +55,18 @@
 
                     <footer class="sidebarFooter">
                         <p class="sidebarFooterText">Lore TØP - Archivo Interactivo</p>
-                        <p class="sidebarFooterText">V.02 - Creado por <a href="https://julirueda.com"
+                        <p class="sidebarFooterText">V.02 - Creado por <br> <a href="https://julirueda.com"
                                 target="_blank">Julian Rueda</a></p>
                     </footer>
+                    </div>
                 </div>
             </header>
         </aside>
 
         <main class="main">
+            <span class="brandName">Lore TØP</span>
             <div class="mainToolbar">
+                
                 <div class="breadcrumbs">
                     <p>Pagina / <a href="#" class="breadcrumbsLink">Inicio - Dema</a></p>
                 </div>
@@ -66,7 +77,7 @@
 
             <section class="hero">
                 <div class="heroWelcome">
-                    <h3 class="heroKicker">Caso 15398642_14 // Expediente Desclasificado De Dma.Org</h3>
+                    <p class="heroKicker">Caso 15398642_14 // Expediente Desclasificado De Dma.Org</p>
                     <h1 class="heroTitle">Dema</h1>
                     <p class="heroDescription">Bienvenidos a Trench: La anatomía de una fuga mental.<br>
 
@@ -86,7 +97,7 @@
 
             <section class="archive">
                 <div class="archiveDescription">
-                    <h3 class="archiveKicker">Transmisión Interceptada</h3>
+                    <p class="archiveKicker">Transmisión Interceptada</p>
                     <h2 class="archiveTitle">¿Qué es este archivo?</h2>
                     <p class="archiveText">Dema no es un lugar en un mapa convencional; es la representación física de
                         la depresión, la ansiedad y las inseguridades que habitan en la mente de Tyler Joseph. Este
@@ -118,7 +129,7 @@
 
             <section class="context">
                 <div class="contextDescription">
-                    <h3 class="contextKicker">Contexto</h3>
+                    <p class="contextKicker">Contexto</p>
                     <h2 class="contextTitle">¿Qué Es Dema?</h2>
                     <p class="contextText">Dema es la ciudad capital del continente de Trench y el centro de toda la
                         historia. Está rodeada por grandes murallas y dividida en nueve distritos, cada uno bajo el
@@ -141,7 +152,7 @@
 
             <section class="discography">
                 <div class="discographyDescription">
-                    <h3 class="discographyKicker">02 / Novedades</h3>
+                    <p class="discographyKicker">02 / Novedades</p>
                     <h2 class="discographyTitle">Últimas Señales</h2>
                     <p class="discographyText">Pistas interceptadas, giros que nadie vio venir y piezas clave para armar el rompecabezas.</p>
                     <div class="discographyCards">
@@ -172,7 +183,7 @@
 
             <section class="eras">
                 <div class="erasDescription">
-                    <h3 class="erasKicker">03 / Explorar</h3>
+                    <p class="erasKicker">03 / Explorar</p>
                     <h2 class="erasTitle">Entra por una Era</h2>
                     <div class="erasCards">
                         <div class="erasCard" href="#">

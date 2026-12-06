@@ -20,7 +20,6 @@ body {
 
 
 .sidebar {
-    background-color: #f0f0f0;
     padding: 20px;
 }
 
@@ -42,6 +41,12 @@ body {
     gap: 10px;
 }
 
+.lineaCustom {
+    border: none;
+    border-top: 2px solid #f3f3f3;
+    width: 100%;
+    margin: 20px auto;
+  }
 
 div.brand {
     border: 0.25rem solid red;
