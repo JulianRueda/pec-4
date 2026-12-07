@@ -1,97 +1,162 @@
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 html,
 body {
-    margin: 0;
-    padding: 0;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
 }
 
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* Crea el espacio del menu lateral y sus estilos junto con unos comportamientos sencillos  */
 
 .app {
-    display: grid;
-    grid-template-columns: 250px 1fr;
-    gap: 20px;
-    min-height: 100vh;
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 20px;
+  min-height: 100vh;
 }
 
 
 .sidebar {
-    padding: 20px;
+  padding: 20px;
 }
 
 .sidebarHeader {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
 }
 
 .sidebarPrimary {
-    position: sticky;
-    top: 0;
+  position: sticky;
+  top: 0;
 }
 
-.sidebarSecondary {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+/* Estulos de la barra lateral del menu  */
+
+.sidebar{
+  background-color: var(--color-chrome-bg);
+  border-right: 1px solid var(--color-chrome-border-subtle);
 }
 
-.lineaCustom {
-    border: none;
-    border-top: 2px solid #f3f3f3;
-    width: 100%;
-    margin: 20px auto;
-  }
-
-div.brand {
-    border: 0.25rem solid red;
+.brandKicker, .menuTitle, .appearanceTitle, .sidebarFooterText {
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-widest);
+  text-transform: uppercase;
+  font-size: var(--font-size-sm);
 }
 
-
-
-nav.menu {
-    border: 0.25rem solid red;
+.brandName {
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-wide);
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
 }
 
-.sidebarSecondary {
-    border: 0.25rem solid red;
+.brandMeta {
+  line-height: var(--line-height-display);
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  color: var(--color-yellow-bright);
 }
 
 .menuList {
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  gap: var(--menu-gap);
 }
 
+.menuItem {
+  padding: var(--menu-item-padding-x);
+  font-size: var(--font-size-base);
+  text-decoration: none;
+  width: 100%;
+  min-height: 2rem;
+  cursor: pointer;
+
+}
+
+.menuItem:hover {
+  background: var(--color-chrome-border);
+  color: var(--color-text);
+}
+
+.lineaCustom {
+  border: none;
+  border-top: 1px solid var(--color-chrome-border-subtle);
+  width: 100%;
+  margin: 20px auto;
+}
+
+.menuList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menuItem a, .footerItem a {
+  text-decoration: none;
+  color: var(--color-text-secondary);
+}
+
+.appearanceTitle {
+  margin: 2rem 0 var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-widest);
+  text-transform: uppercase;
+  color: var(--color-chrome-text-muted);
+}
 
 .appearance {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: start;
-    justify-content: center;
-    gap: 10px;
-    border: 0.25rem solid red;
+  display: flex;
+  gap: var(--space-1);
+}
+
+.appearanceButton {
+  flex: 1;                 
+  min-height: 30px;
+  padding: var(--space-2) var(--space-1);
+  background: transparent;
+  border: var(--border-width-thin) solid #444444; 
+  border-radius: var(--radius-none);
+  font-family: var(--font-body);
+  font-size: var(--font-size-2xs);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  color: var(--color-chrome-text-muted);
+  cursor: pointer;
+}
+
+.appearanceButton:hover {
+  background: var(--color-chrome-border);
+  color: var(--color-text);
 }
 
 .appearanceButtonLight,
 .appearanceButtonDark {
-    min-width: 1rem;
+  min-width: 1rem;
+  margin-bottom: 2rem;
 }
 
 
-.sidebarFooter {
-    border: 0.25rem solid red;
-}
-
+/* Estilos del Main y comportamiento de todas las secciones*/
 
 .main {
-    min-width: 0;
+  min-width: 0;
+  padding-top: var(--space-6);
 }
 
 .mainToolbar {
@@ -172,40 +237,93 @@ nav.menu {
     border: 0.25rem solid red;
 }
 
+/* estilos y comportamineto del footer */
+
+.footer {
+  margin: 0 var(--space-8);
+}
+
 .footerContainer {
-    display: grid;
-    grid-template-columns: 1fr 2fr 1fr;
-    gap: 10px;
-    border: 0.25rem solid red;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 10px;
 }
 
 .footerMenu {
-    border: 0.25rem solid red;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .footerList {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    border: 0.25rem solid red;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
 }
 
 li.footerItem {
-    list-style: none;
+  list-style: none;
+  text-decoration: none;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+}
+
+.footerText {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+}
+
+.caps {
+  text-transform: uppercase;
 }
 
 .alignCenter {
-    text-align: center;
-    align-items: center;
+  text-align: center;
+  align-items: center;
 }
 
 .alignEnd {
 
-    text-align: end;
-    align-content: center;
+  text-align: end;
+  align-content: center;
+}
+
+.author {
+  text-decoration: none;
+  color: var(--color-cyan);
+}
+
+/* Comportamiento de la barra de color*/
+
+.bottomBar {
+  display: flex;
+  width: 100%;
+  height: 8px;
+}
+
+.bottomBarSeg {
+  flex: 1; 
+  display: block;
+}
+
+.black {
+  background-color: var(--color-black);
+}
+
+.red {
+  background-color: var(--color-red);
+}
+
+.white {
+  background-color: var(--color-white);
+}
+
+.cyan {
+  background-color: var(--color-cyan);
+}
+
+.yellow {
+  background-color: var(--color-yellow);
 }

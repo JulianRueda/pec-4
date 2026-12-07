@@ -1,3 +1,5 @@
+
+
 *,
 *::before,
 *::after {
@@ -14,6 +16,8 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
 }
+
+/* Crea el espacio del menu lateral y sus estilos junto con unos comportamientos sencillos  */
 
 .app {
   display: grid;
@@ -37,6 +41,13 @@ h1, h2, h3, h4, h5, h6 {
 .sidebarPrimary {
   position: sticky;
   top: 0;
+}
+
+/* Estulos de la barra lateral del menu  */
+
+.sidebar{
+  background-color: var(--color-chrome-bg);
+  border-right: 1px solid var(--color-chrome-border-subtle);
 }
 
 .brandKicker, .menuTitle, .appearanceTitle, .sidebarFooterText {
@@ -85,7 +96,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .lineaCustom {
   border: none;
-  border-top: 1px solid var(--color-white);
+  border-top: 1px solid var(--color-chrome-border-subtle);
   width: 100%;
   margin: 20px auto;
 }
@@ -96,7 +107,7 @@ h1, h2, h3, h4, h5, h6 {
   list-style: none;
 }
 
-.menuItem a {
+.menuItem a, .footerItem a {
   text-decoration: none;
   color: var(--color-text-secondary);
 }
@@ -143,8 +154,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 
+/* Estilos del Main y comportamiento de todas las secciones*/
+
 .main {
   min-width: 0;
+  padding-top: var(--space-6);
 }
 
 .mainToolbar {
@@ -248,6 +262,12 @@ h1, h2, h3, h4, h5, h6 {
   padding: 5rem;
 }
 
+/* estilos y comportamineto del footer */
+
+.footer {
+  margin: 0 var(--space-8);
+}
+
 .footerContainer {
   display: grid;
   grid-template-columns: 1fr 2fr 1fr;
@@ -270,6 +290,18 @@ h1, h2, h3, h4, h5, h6 {
 
 li.footerItem {
   list-style: none;
+  text-decoration: none;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+}
+
+.footerText {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+}
+
+.caps {
+  text-transform: uppercase;
 }
 
 .alignCenter {
@@ -281,4 +313,42 @@ li.footerItem {
 
   text-align: end;
   align-content: center;
+}
+
+.author {
+  text-decoration: none;
+  color: var(--color-cyan);
+}
+
+/* Comportamiento de la barra de color*/
+
+.bottomBar {
+  display: flex;
+  width: 100%;
+  height: 8px;
+}
+
+.bottomBarSeg {
+  flex: 1; 
+  display: block;
+}
+
+.black {
+  background-color: var(--color-black);
+}
+
+.red {
+  background-color: var(--color-red);
+}
+
+.white {
+  background-color: var(--color-white);
+}
+
+.cyan {
+  background-color: var(--color-cyan);
+}
+
+.yellow {
+  background-color: var(--color-yellow);
 }

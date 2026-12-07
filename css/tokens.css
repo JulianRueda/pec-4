@@ -23,10 +23,6 @@
   --color-text-muted: #777777;     /* color de metadatos y etiquetas pequeñas */
   --color-border: #3a3a3a;         /* border de tarjetas, secciones y separadores */
   --color-border-strong: #f3f3f3;  /* border del botón secundario ("Abrir archivos") */
-  --color-accent: var(--color-red);       /* botón principal, sombra desplazada, indicadores */
-  --color-on-accent: var(--color-white);  /* color del texto encima de --color-accent */
-  --color-signal: var(--color-cyan-bright);      /* antetítulos, borde y cabecera de la ventana de log */
-  --color-highlight: var(--color-yellow-bright); /* detalles amarillos, selector de tema activo */
 
   /* ---------- Zonas siempre oscuras: sidebar, hero, footer ----------
      No cambian en el tema claro. */
