@@ -66,3 +66,50 @@ No se usan guiones, doble guion ni guiones bajos en los nombres de clases. La es
 ## Cómo verlo
 
 Abre `index.html` en el navegador. No necesita instalación.
+
+## Bitácora
+
+De lo más reciente a lo más antiguo, según el historial de `main`.
+
+### En progreso (sin commit)
+
+- Selector de tema claro / oscuro en `js/index.js`, con la clase `appearanceIsActive` en el botón elegido.
+- Menú lateral que se abre y se cierra con dos botones (iconos en `assets/`) usando la clase `isOpen`.
+- Ajustes de `css/index.css` e `index.html` para el menú, el separador del footer y el desbordamiento horizontal.
+- Pendiente: guardar el tema, estado inicial del menú según el tamaño de pantalla, estilos responsive y accesibilidad de los botones.
+
+### 2026-12-06
+
+- Estilos del menú y del footer en las páginas. (`9885f81`)
+- Pruebas del header hechas con IA (carpetas `dema-hero-*` y sus `.zip`). (`9885f81`)
+
+### 2026-12-05
+
+- Correcciones menores e inicio de los estilos de la página; ajustes en `tokens.css`. (`6559246`)
+- Se añadió `preguntas-a-edu.md` con las dudas pendientes. (`6559246`)
+
+### 2026-12-01
+
+- Se añadieron los design tokens (`css/tokens.css`) y se enlazaron en las páginas. (`4f11bf1`)
+- Cambio menor en `archives.html`. (`c9c8646`)
+
+### 2026-11-30
+
+- Los nombres de clases pasaron a lower camelCase. (`74fedd4`)
+
+### 2026-11-28
+
+- Terminadas las páginas de Diccionario y Eras. (`322268f`)
+
+### 2026-11-26 y 27
+
+- Correcciones menores y desarrollo de la página de Línea de tiempo. (`d3c23b1`)
+- Creación y desarrollo de la página de Diccionario. (`6a250eb`, `4d7f37f`)
+
+### 2026-11-24
+
+- Eduardo Fierro (Escuela CEI) ajustó el título del README. (`ab8ae43`, `347482f`)
+
+### 2026-11-22
+
+- Primera versión: páginas, estilos, README con diagramas Mermaid y capturas de Figma. (`6f0a51b`)
