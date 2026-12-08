@@ -9,14 +9,14 @@ Haz doble clic en `index.html`. No necesita servidor ni instalación.
 ## Cómo incrustarlo en tu página
 
 1. **Tokens:** tu web ya carga los tokens, así que no incluyas `css/tokens.css`.
-2. **Estilos:** añade `<link rel="stylesheet" href="css/styles.css">`. Todas las reglas van dentro de `.dema-hero`, de modo que no cambian el resto de tu página.
-3. **HTML:** copia el bloque `<div class="dema-hero" id="dema-hero"> … </div>` de `index.html`. Están marcados el comienzo y el final.
+2. **Estilos:** añade `<link rel="stylesheet" href="css/styles.css">`. Todas las reglas van dentro de `.demaHero`, de modo que no cambian el resto de tu página.
+3. **HTML:** copia el bloque `<div class="demaHero" id="dema-hero"> … </div>` de `index.html`. Están marcados el comienzo y el final.
 4. **Scripts:** antes de `</body>`, añade `js/config.js` y después `js/main.js`, en ese orden.
 
 Detalles útiles al incrustarlo:
 - El hero es una zona siempre oscura. Usa `--color-chrome-*` y las versiones *bright* del cian y del amarillo, así que no cambia con `[data-theme="light"]`.
 - El 3D lee los colores de tus tokens al arrancar (`--color-red`, `--color-cyan-bright`, `--color-yellow-bright` y `--color-white`). Si cambias un token, la ciudad cambia con él.
-- Durante el juego, el scroll se bloquea con la clase `dema-locked` en `<html>`.
+- Durante el juego, el scroll se bloquea con la clase `demaLocked` en `<html>`.
 - Los atajos de teclado (1–9, E y Esc) solo funcionan mientras el hero está en pantalla. Se ignoran dentro de formularios y cuando se pulsa Ctrl, Cmd o Alt.
 
 ## Estructura

@@ -25,15 +25,15 @@ window.DEMA_CONFIG = {
      (las torres se colocan en los nodos del anillo 3, cada 40°).
      ------------------------------------------------------------------- */
   bishops: [
-    { id:'01', name:'NICO',     c:'red',    status:'ACTIVO',      note:'Líder de los nueve. En las cartas aparece con su nombre completo: Nicolas Bourbaki.' },
-    { id:'02', name:'ANDRE',    c:'blue',   status:'VIGILANDO',   note:'Custodia el sector norte de la muralla. Registro parcialmente censurado.' },
-    { id:'03', name:'LISDEN',   c:'yellow', status:'VIGILANDO',   note:'Su torre domina los canales por donde circula la doctrina de Vialism.' },
-    { id:'04', name:'KEONS',    c:'red',    status:'DESCONOCIDO', note:'El obispo que mostró compasión. Su torre lleva demasiado tiempo en silencio.' },
-    { id:'05', name:'REISDRO',  c:'blue',   status:'VIGILANDO',   note:'Sector oriental. Sus campanas marcan el ritmo de toda la ciudad.' },
-    { id:'06', name:'SACARVER', c:'yellow', status:'ALERTA',      note:'Su distrito colinda con la grieta de la muralla. Patrullas dobles cada noche.' },
-    { id:'07', name:'NILLS',    c:'red',    status:'VIGILANDO',   note:'Guarda el archivo de fugitivos recapturados. Acceso nivel 3.' },
-    { id:'08', name:'VETOMO',   c:'blue',   status:'VIGILANDO',   note:'Controla el alumbrado de la ciudad. Las luces de DEMA nunca se apagan.' },
-    { id:'09', name:'LISTO',    c:'yellow', status:'VIGILANDO',   note:'Supervisa la frecuencia del neon gospel. Transmisión constante.' }
+    { id: '01', name: 'NICO', c: 'red', status: 'ACTIVO', note: 'Líder de los nueve. En las cartas aparece con su nombre completo: Nicolas Bourbaki.' },
+    { id: '02', name: 'ANDRE', c: 'blue', status: 'VIGILANDO', note: 'Custodia el sector norte de la muralla. Registro parcialmente censurado.' },
+    { id: '03', name: 'LISDEN', c: 'yellow', status: 'VIGILANDO', note: 'Su torre domina los canales por donde circula la doctrina de Vialism.' },
+    { id: '04', name: 'KEONS', c: 'red', status: 'DESCONOCIDO', note: 'El obispo que mostró compasión. Su torre lleva demasiado tiempo en silencio.' },
+    { id: '05', name: 'REISDRO', c: 'blue', status: 'VIGILANDO', note: 'Sector oriental. Sus campanas marcan el ritmo de toda la ciudad.' },
+    { id: '06', name: 'SACARVER', c: 'yellow', status: 'ALERTA', note: 'Su distrito colinda con la grieta de la muralla. Patrullas dobles cada noche.' },
+    { id: '07', name: 'NILLS', c: 'red', status: 'VIGILANDO', note: 'Guarda el archivo de fugitivos recapturados. Acceso nivel 3.' },
+    { id: '08', name: 'VETOMO', c: 'blue', status: 'VIGILANDO', note: 'Controla el alumbrado de la ciudad. Las luces de DEMA nunca se apagan.' },
+    { id: '09', name: 'LISTO', c: 'yellow', status: 'VIGILANDO', note: 'Supervisa la frecuencia del neon gospel. Transmisión constante.' }
   ],
 
   /* -------------------------------------------------------------------
@@ -45,10 +45,10 @@ window.DEMA_CONFIG = {
      ("blue" es el cian de tu paleta; se llama así por compatibilidad)
      ------------------------------------------------------------------- */
   colors: {
-    red:    [.898, .145, .165],   // --color-red          #e5252a
-    blue:   [.373, .851, .933],   // --color-cyan-bright  #5fd9ee
+    red: [.898, .145, .165],   // --color-red          #e5252a
+    blue: [.373, .851, .933],   // --color-cyan-bright  #5fd9ee
     yellow: [.957, .871, 0],      // --color-yellow-bright #f4de00
-    white:  [.953, .953, .953]    // --color-white        #f3f3f3
+    white: [.953, .953, .953]    // --color-white        #f3f3f3
   },
 
   /* -------------------------------------------------------------------
@@ -66,7 +66,7 @@ window.DEMA_CONFIG = {
                    Con 36 sectores, el 18 queda justo frente a la cámara inicial.
      ------------------------------------------------------------------- */
   city: {
-    rings:   [4.6, 8.48, 12.36, 16.24, 20.12, 24],
+    rings: [4.6, 8.48, 12.36, 16.24, 20.12, 24],
     sectors: [9, 18, 18, 36, 36],
     towerRing: 3,
     exitSector: 18,
@@ -98,10 +98,10 @@ window.DEMA_CONFIG = {
        - ph:   fase del vaivén radial (para que no se muevan sincronizados)
        Para hacerlo más fácil, borra entradas o baja "w". */
     patrols: [
-      { ring: 1, a: 0.6, w:  .21,  ph: 0   },
-      { ring: 2, a: 2.4, w: -.16,  ph: 1.3 },
-      { ring: 3, a: 4.1, w:  .12,  ph: 2.1 },
-      { ring: 4, a: 1.2, w: -.095, ph: .7  }
+      { ring: 1, a: 0.6, w: .21, ph: 0 },
+      { ring: 2, a: 2.4, w: -.16, ph: 1.3 },
+      { ring: 3, a: 4.1, w: .12, ph: 2.1 },
+      { ring: 4, a: 1.2, w: -.095, ph: .7 }
     ]
   },
 

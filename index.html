@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="theme">
 
 <head>
     <meta charset="UTF-8" />
@@ -8,7 +8,7 @@
     <link rel="icon" type="image/x-icon" href="#" />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/index.css" />
-    <script src="js\index.js"></script>
+    <script src="js\index.js" defer></script>
 </head>
 
 <body>
@@ -19,16 +19,16 @@
                 <div class="sidebarPrimary">
                     <div>
                         <div class="brand">
+                            <div class="brandContainer">
                             <p class="brandKicker">Sidebarframes</p>
+                            <button class="headerSpan headerSpanClose"><img src="assets/close-menu.svg"></button>
+                            </div>
                             <h3 class="brandName">Lore TØP</h3>
                             <p class="brandMeta">Archivo Interactivo / V.02</p>
                             <hr class="lineaCustom">
 
                         </div>
-                        <button class="Header-button-mobile">
-                            <span class="Header-span Header-span--open">Menu</span>
-                            <span class="Header-span Header-span--close">Cerrar</span>
-                        </button>
+                        
                         <nav class="menu" aria-label="Navegacion principal">
                             <h3 class="menuTitle">Menu</h3>
                             <ul class="menuList">
@@ -65,6 +65,7 @@
 
         <main class="main">
             <span class="brandName">Lore TØP</span>
+            <button class="headerSpan headerSpanOpen"><img src="assets/open-menu.svg"></button>
             <div class="mainToolbar">
 
                 <div class="breadcrumbs">
@@ -225,8 +226,11 @@
                     </div>
                 </div>
             </section>
+            
         </main>
+        
     </div>
+    <hr class="footerCustom">
     <footer class="footer">
         <div class="footerContainer">
             <div class="footerLogo">
@@ -250,7 +254,7 @@
                 </p>
             </div>
         </div>
-        <hr class="lineaCustom">
+        <hr class="footerCustom">
         <div class="footerContainer">
             <div>
                 <p class="footerText">© 2026 Archivo TØP. Proyecto Conceptual No Oficial.</p>

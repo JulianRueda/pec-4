@@ -9,6 +9,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: var(--font-body);
+  transition: all 0.5s ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -19,15 +20,11 @@ h1, h2, h3, h4, h5, h6 {
 
 .app {
   display: grid;
-  grid-template-columns: 250px 1fr;
   gap: 20px;
-  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--space-5);
 }
 
-
-.sidebar {
-  padding: 20px;
-}
 
 .sidebarHeader {
   display: flex;
@@ -44,8 +41,35 @@ h1, h2, h3, h4, h5, h6 {
 /* Estulos de la barra lateral del menu  */
 
 .sidebar{
-  background-color: var(--color-chrome-bg);
+  background-color: var(--color-bg);
   border-right: 1px solid var(--color-chrome-border-subtle);
+  padding: 20px;
+  position: fixed;
+  overflow-y: auto;
+  transform: translateX(-300px);
+  height: 100dvh;
+  transition: all 0.5s ease;
+  top: 0;
+  left: 0;
+}
+
+.isOpen {
+  transform: translateX(0px);
+
+}
+
+.headerSpan {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  padding: var(--space-1);
+}
+
+.brandContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-content: center;
 }
 
 .brandKicker, .menuTitle, .appearanceTitle, .sidebarFooterText {
@@ -145,11 +169,18 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-text);
 }
 
+.appearanceIsActive {
+  color: var(--color-yellow);
+  border: var(--border-width-thin) solid var(--color-yellow);
+  transition: all 0.5s ease;
+}
+
 .appearanceButtonLight,
 .appearanceButtonDark {
   min-width: 1rem;
   margin-bottom: 2rem;
 }
+
 
 
 /* Estilos del Main y comportamiento de todas las secciones*/
@@ -238,6 +269,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* estilos y comportamineto del footer */
+.footerCustom {
+  border: none;
+  border-top: 1px solid var(--color-chrome-border-subtle);
+  margin-top: 0;
+  padding-top: 0;
+}
 
 .footer {
   margin: 0 var(--space-8);
@@ -258,9 +295,11 @@ h1, h2, h3, h4, h5, h6 {
 .footerList {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 20px;
+  padding: 0;
 }
 
 li.footerItem {
@@ -281,7 +320,7 @@ li.footerItem {
 
 .alignCenter {
   text-align: center;
-  align-items: center;
+  align-content: center;
 }
 
 .alignEnd {
@@ -326,4 +365,50 @@ li.footerItem {
 
 .yellow {
   background-color: var(--color-yellow);
+}
+
+
+/*Responsive del footer*/
+
+@media (max-width: 768px) {
+
+  .footerContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-content: center;
+  justify-content: center;
+}
+
+.footerLogo {
+  text-align: center;
+}
+
+.footerMenu {
+  display: flex;
+  justify-content: center;
+  align-content: center;
+}
+
+.footerList {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 20px;
+  padding: 0;
+}
+
+.alignEnd {
+
+  text-align: center;
+  align-content: center;
+}
+
+.footerText {
+  text-align: center;
+  align-content: center;
+}
+
 }

@@ -3,7 +3,7 @@
    Hoja de estilos (usa los design tokens de tokens.css)
    ---------------------------------------------------------------------
    IMPORTANTE PARA INCRUSTAR
-   · Todo está dentro de .dema-hero: no afecta al resto de tu página.
+   · Todo está dentro de .demaHero: no afecta al resto de tu página.
    · Los colores, fuentes, tamaños y espaciados salen de tus tokens
      (tokens.css). Si cambias un token, el hero cambia con él, incluido
      el 3D (main.js lee los colores de aquí al arrancar).
@@ -25,9 +25,9 @@
     10. Responsive
     11. Accesibilidad: reducir movimiento
 
-   Clases de estado que JS pone en .dema-hero:
-     .ready  .no3d  .focus  .has-sel  .game  .brief  .play  .won  .near  .caught
-   Y en <html>: .dema-locked (bloquea el scroll de la página durante el juego)
+   Clases de estado que JS pone en .demaHero:
+     .ready  .no3d  .focus  .hasSel  .game  .brief  .play  .won  .near  .caught
+   Y en <html>: .demaLocked (bloquea el scroll de la página durante el juego)
    Y en .stage: .scrolled y las variables --p / --p2 (progreso de scroll 0 → 1)
    ===================================================================== */
 
@@ -38,61 +38,90 @@
    respaldo por si el hero se abre sin tokens.css.
    main.js lee --dh-red, --dh-cyan, --dh-yellow y --dh-white para el 3D.
    --------------------------------------------------------------------- */
-.dema-hero{
+.demaHero {
   /* colores de marca (versiones fijas: el hero no cambia con el tema claro) */
-  --dh-red:    var(--color-red, #e5252a);
-  --dh-cyan:   var(--color-cyan-bright, #5fd9ee);
+  --dh-red: var(--color-red, #e5252a);
+  --dh-cyan: var(--color-cyan-bright, #5fd9ee);
   --dh-yellow: var(--color-yellow-bright, #f4de00);
-  --dh-white:  var(--color-white, #f3f3f3);
-  --dh-ink:    var(--color-ink, #050505);            /* texto sobre amarillo / cian */
+  --dh-white: var(--color-white, #f3f3f3);
+  --dh-ink: var(--color-ink, #050505);
+  /* texto sobre amarillo / cian */
   /* zona oscura */
-  --dh-bg:        var(--color-chrome-bg, #050505);
-  --dh-raised:    var(--color-chrome-active, #191919);
-  --dh-text:      var(--color-chrome-text, #f3f3f3);
-  --dh-muted:     var(--color-chrome-text-muted, #888888);
-  --dh-border:    var(--color-chrome-border, #333333);
-  --dh-border-2:  var(--color-chrome-border-subtle, #292929);
-  --dh-overlay:   var(--color-chrome-overlay, #0b0b0be8);
+  --dh-bg: var(--color-chrome-bg, #050505);
+  --dh-raised: var(--color-chrome-active, #191919);
+  --dh-text: var(--color-chrome-text, #f3f3f3);
+  --dh-muted: var(--color-chrome-text-muted, #888888);
+  --dh-border: var(--color-chrome-border, #333333);
+  --dh-border-2: var(--color-chrome-border-subtle, #292929);
+  --dh-overlay: var(--color-chrome-overlay, #0b0b0be8);
   /* tipografía */
   --dh-display: var(--font-display, "Dela Gothic One", sans-serif);
-  --dh-body:    var(--font-body, "Nunito Sans", system-ui, sans-serif);
+  --dh-body: var(--font-body, "Nunito Sans", system-ui, sans-serif);
   /* margen lateral fluido del hero */
   --dh-pad: clamp(var(--space-4, 16px), 4.4vw, var(--space-10, 80px));
 
-  position:relative;
-  background:var(--dh-bg);
-  color:var(--dh-text);
-  font-family:var(--dh-body);
-  font-weight:var(--font-weight-regular, 400);
-  -webkit-font-smoothing:antialiased;
+  position: relative;
+  background: var(--dh-bg);
+  color: var(--dh-text);
+  font-family: var(--dh-body);
+  font-weight: var(--font-weight-regular, 400);
+  -webkit-font-smoothing: antialiased;
 }
 
 
 /* ---------------------------------------------------------------------
    1. BASE (solo dentro del hero)
    --------------------------------------------------------------------- */
-.dema-hero *,.dema-hero *::before,.dema-hero *::after{box-sizing:border-box}
-.dema-hero :where(h1,h2,h3,p,ol,dl,dd){margin:0;padding:0}
-.dema-hero button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:var(--radius-none, 0)}
-.dema-hero em{font-style:italic}
+body.demaPage {
+  margin: 0;
+  background: var(--color-chrome-bg)
+}
+
+.demaHero *,
+.demaHero *::before,
+.demaHero *::after {
+  box-sizing: border-box
+}
+
+.demaHero :where(h1, h2, h3, p, ol, dl, dd) {
+  margin: 0;
+  padding: 0
+}
+
+.demaHero button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  border-radius: var(--radius-none, 0)
+}
+
+.demaHero em {
+  font-style: italic
+}
+
 /* Bloqueo de scroll de la página durante el juego */
-html.dema-locked,html.dema-locked body{overflow:hidden}
+html.demaLocked,
+html.demaLocked body {
+  overflow: hidden
+}
 
 /* Etiqueta pequeña en mayúsculas (sustituye a la antigua fuente mono) */
-.dema-hero .k,
-.dema-hero .ld,
-.dema-hero .coords,
-.dema-hero .hint,
-.dema-hero .p-label,
-.dema-hero .p-body dt,
-.dema-hero .clock,
-.dema-hero .top nav{
-  font-family:var(--dh-body);
-  font-weight:var(--font-weight-extrabold, 800);
-  font-size:var(--font-size-xs, .5625rem);
-  letter-spacing:var(--letter-spacing-widest, .18em);
-  text-transform:uppercase;
-  color:var(--dh-muted);
+.demaHero .k,
+.demaHero .ld,
+.demaHero .coords,
+.demaHero .hint,
+.demaHero .pLabel,
+.demaHero .pBody dt,
+.demaHero .clock,
+.demaHero .top nav {
+  font-family: var(--dh-body);
+  font-weight: var(--font-weight-extrabold, 800);
+  font-size: var(--font-size-xs, .5625rem);
+  letter-spacing: var(--letter-spacing-widest, .18em);
+  text-transform: uppercase;
+  color: var(--dh-muted);
 }
 
 
@@ -101,320 +130,1347 @@ html.dema-locked,html.dema-locked body{overflow:hidden}
    .hero mide 230vh para dar recorrido al scroll; .stage queda pegado
    (sticky) arriba mientras JS mueve la cámara según el scroll.
    --------------------------------------------------------------------- */
-.dema-hero .hero{position:relative;height:230vh}
-.dema-hero .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--p:0;--p2:0;
-  background:radial-gradient(ellipse 60% 70% at 68% 50%,color-mix(in srgb,var(--dh-red) 10%,var(--dh-bg)) 0%,var(--dh-bg) 70%)}
+.demaHero .hero {
+  position: relative;
+  height: 230vh
+}
+
+.demaHero .stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  --p: 0;
+  --p2: 0;
+  background: radial-gradient(ellipse 60% 70% at 68% 50%, color-mix(in srgb, var(--dh-red) 10%, var(--dh-bg)) 0%, var(--dh-bg) 70%)
+}
 
 /* Pantalla de carga (dentro del escenario, no tapa tu página) */
-.dema-hero .loader{position:absolute;inset:0;z-index:60;background:var(--dh-bg);display:grid;place-items:center;
-  transition:opacity .9s ease .2s,visibility 0s linear 1.1s}
-.dema-hero.ready .loader{opacity:0;visibility:hidden}
-.dema-hero .ld{width:min(340px,80vw);line-height:var(--line-height-relaxed, 1.6)}
-.dema-hero .ld b{color:var(--dh-text);font-weight:inherit}
-.dema-hero .ld-bar{height:2px;background:var(--dh-border-2);margin:var(--space-4, 16px) 0 var(--space-3, 12px);overflow:hidden}
-.dema-hero .ld-bar i{display:block;height:100%;width:0;background:var(--dh-red);animation:dh-ld 1.6s cubic-bezier(.6,0,.2,1) forwards}
-@keyframes dh-ld{to{width:94%}}
-.dema-hero .no3d-msg{display:none;position:absolute;right:var(--dh-pad);top:50%;max-width:320px;font-size:var(--font-size-md, .6875rem);line-height:var(--line-height-relaxed, 1.6);color:var(--dh-muted);letter-spacing:var(--letter-spacing-wide, .08em)}
-.dema-hero.no3d .no3d-msg{display:block}
+.demaHero .loader {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: var(--dh-bg);
+  display: grid;
+  place-items: center;
+  transition: opacity .9s ease .2s, visibility 0s linear 1.1s
+}
+
+.demaHero.ready .loader {
+  opacity: 0;
+  visibility: hidden
+}
+
+.demaHero .ld {
+  width: min(340px, 80vw);
+  line-height: var(--line-height-relaxed, 1.6)
+}
+
+.demaHero .ld b {
+  color: var(--dh-text);
+  font-weight: inherit
+}
+
+.demaHero .ldBar {
+  height: 2px;
+  background: var(--dh-border-2);
+  margin: var(--space-4, 16px) 0 var(--space-3, 12px);
+  overflow: hidden
+}
+
+.demaHero .ldBar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--dh-red);
+  animation: dh-ld 1.6s cubic-bezier(.6, 0, .2, 1) forwards
+}
+
+@keyframes dh-ld {
+  to {
+    width: 94%
+  }
+}
+
+.demaHero .no3dMsg {
+  display: none;
+  position: absolute;
+  right: var(--dh-pad);
+  top: 50%;
+  max-width: 320px;
+  font-size: var(--font-size-md, .6875rem);
+  line-height: var(--line-height-relaxed, 1.6);
+  color: var(--dh-muted);
+  letter-spacing: var(--letter-spacing-wide, .08em)
+}
+
+.demaHero.no3d .no3dMsg {
+  display: block
+}
 
 /* Canvas del motor 3D */
-.dema-hero #dema{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;outline:none}
-.dema-hero #dema.dragging{cursor:grabbing}
-.dema-hero #dema.hovering{cursor:pointer}
-.dema-hero.game #dema{touch-action:none;cursor:crosshair}
+.demaHero #dema {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+  outline: none
+}
+
+.demaHero #dema.dragging {
+  cursor: grabbing
+}
+
+.demaHero #dema.hovering {
+  cursor: pointer
+}
+
+.demaHero.game #dema {
+  touch-action: none;
+  cursor: crosshair
+}
 
 /* Capas de efectos (no reciben clics) */
-.dema-hero .fx{position:absolute;inset:0;pointer-events:none}
-.dema-hero .fx-shade{transition:opacity .8s;background:
-  linear-gradient(90deg,color-mix(in srgb,var(--dh-bg) 92%,transparent) 0%,color-mix(in srgb,var(--dh-bg) 55%,transparent) 30%,transparent 55%),
-  radial-gradient(ellipse at 60% 50%,transparent 45%,color-mix(in srgb,var(--dh-bg) 60%,transparent) 85%,color-mix(in srgb,var(--dh-bg) 92%,transparent) 100%)}
-.dema-hero.game .fx-shade{opacity:.4}
-.dema-hero .fx-scan{background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
-.dema-hero .fx-grain{inset:-50%;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:dh-grain 1.2s steps(6) infinite}
-@keyframes dh-grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}}
+.demaHero .fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none
+}
+
+.demaHero .fxShade {
+  transition: opacity .8s;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--dh-bg) 92%, transparent) 0%, color-mix(in srgb, var(--dh-bg) 55%, transparent) 30%, transparent 55%),
+    radial-gradient(ellipse at 60% 50%, transparent 45%, color-mix(in srgb, var(--dh-bg) 60%, transparent) 85%, color-mix(in srgb, var(--dh-bg) 92%, transparent) 100%)
+}
+
+.demaHero.game .fxShade {
+  opacity: .4
+}
+
+.demaHero .fxScan {
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay
+}
+
+.demaHero .fxGrain {
+  inset: -50%;
+  opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: dh-grain 1.2s steps(6) infinite
+}
+
+@keyframes dh-grain {
+
+  0%,
+  100% {
+    transform: translate(0, 0)
+  }
+
+  20% {
+    transform: translate(-4%, 3%)
+  }
+
+  40% {
+    transform: translate(3%, -5%)
+  }
+
+  60% {
+    transform: translate(-6%, -2%)
+  }
+
+  80% {
+    transform: translate(5%, 4%)
+  }
+}
+
 /* Alarma roja: foco cerca / detectado */
-.dema-hero .fx-alarm{opacity:0;transition:opacity .3s;box-shadow:inset 0 0 160px color-mix(in srgb,var(--dh-red) 50%,transparent)}
-.dema-hero.near .fx-alarm{opacity:.8;animation:dh-alarm 1s ease-in-out infinite}
-.dema-hero.caught .fx-alarm{opacity:1;box-shadow:inset 0 0 260px color-mix(in srgb,var(--dh-red) 90%,transparent);animation:none}
-@keyframes dh-alarm{50%{opacity:.3}}
+.demaHero .fxAlarm {
+  opacity: 0;
+  transition: opacity .3s;
+  box-shadow: inset 0 0 160px color-mix(in srgb, var(--dh-red) 50%, transparent)
+}
+
+.demaHero.near .fxAlarm {
+  opacity: .8;
+  animation: dh-alarm 1s ease-in-out infinite
+}
+
+.demaHero.caught .fxAlarm {
+  opacity: 1;
+  box-shadow: inset 0 0 260px color-mix(in srgb, var(--dh-red) 90%, transparent);
+  animation: none
+}
+
+@keyframes dh-alarm {
+  50% {
+    opacity: .3
+  }
+}
 
 
 /* ---------------------------------------------------------------------
    3. ETIQUETAS DE LAS TORRES
-   JS crea un <button class="tl c-red|c-blue|c-yellow"> por torre.
+   JS crea un <button class="tl cRed|cBlue|cYellow"> por torre.
    --c es el color del aro. Usa --shadow-ring-black de tus tokens.
    --------------------------------------------------------------------- */
-.dema-hero #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.dema-hero .tl{--c:var(--dh-red);position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:var(--radius-full, 50%);
-  background:var(--dh-bg);border:var(--border-width-medium, 2px) solid var(--c);display:grid;place-items:center;pointer-events:auto;
-  font:var(--font-weight-black, 900) var(--font-size-2xs, .5rem)/1 var(--dh-body);color:var(--dh-text);letter-spacing:var(--letter-spacing-wide, .08em);will-change:transform;
-  box-shadow:var(--shadow-ring-black, 0 0 0 5px #1a1a1a),0 0 22px -6px var(--c);transition:opacity .4s,background .25s,color .25s,width .25s,height .25s,margin .25s}
-.dema-hero .tl.c-blue{--c:var(--dh-cyan)} .dema-hero .tl.c-yellow{--c:var(--dh-yellow)}
-.dema-hero .tl em{position:absolute;left:calc(100% + 10px);top:50%;transform:translate(-6px,-50%);opacity:0;white-space:nowrap;
-  font:var(--font-weight-extrabold, 800) var(--font-size-xs, .5625rem)/1 var(--dh-body);font-style:normal;letter-spacing:var(--letter-spacing-widest, .18em);
-  color:var(--dh-text);background:var(--dh-overlay);padding:6px var(--space-2, 8px);border-left:var(--border-width-medium, 2px) solid var(--c);transition:.25s;pointer-events:none}
-.dema-hero .tl:hover em,.dema-hero .tl.hover em,.dema-hero .tl.active em{opacity:1;transform:translate(0,-50%)}
-.dema-hero .tl.active,.dema-hero .tl:hover,.dema-hero .tl.hover{background:var(--c);color:var(--dh-ink)}
-.dema-hero .tl.c-red.active,.dema-hero .tl.c-red:hover,.dema-hero .tl.c-red.hover{color:var(--dh-white)}   /* texto blanco sobre rojo */
-.dema-hero .tl.active{width:40px;height:40px;margin:-20px 0 0 -20px}
-.dema-hero .tl.off{opacity:0;pointer-events:none}
-.dema-hero.game .tl{opacity:.3;pointer-events:none;width:24px;height:24px;margin:-12px 0 0 -12px;font-size:var(--font-size-3xs, .4375rem)}
-.dema-hero.game .tl em{display:none}
+.demaHero #labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden
+}
+
+.demaHero .tl {
+  --c: var(--dh-red);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: var(--radius-full, 50%);
+  background: var(--dh-bg);
+  border: var(--border-width-medium, 2px) solid var(--c);
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  font: var(--font-weight-black, 900) var(--font-size-2xs, .5rem)/1 var(--dh-body);
+  color: var(--dh-text);
+  letter-spacing: var(--letter-spacing-wide, .08em);
+  will-change: transform;
+  box-shadow: var(--shadow-ring-black, 0 0 0 5px #1a1a1a), 0 0 22px -6px var(--c);
+  transition: opacity .4s, background .25s, color .25s, width .25s, height .25s, margin .25s
+}
+
+.demaHero .tl.cBlue {
+  --c: var(--dh-cyan)
+}
+
+.demaHero .tl.cYellow {
+  --c: var(--dh-yellow)
+}
+
+.demaHero .tl em {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translate(-6px, -50%);
+  opacity: 0;
+  white-space: nowrap;
+  font: var(--font-weight-extrabold, 800) var(--font-size-xs, .5625rem)/1 var(--dh-body);
+  font-style: normal;
+  letter-spacing: var(--letter-spacing-widest, .18em);
+  color: var(--dh-text);
+  background: var(--dh-overlay);
+  padding: 6px var(--space-2, 8px);
+  border-left: var(--border-width-medium, 2px) solid var(--c);
+  transition: .25s;
+  pointer-events: none
+}
+
+.demaHero .tl:hover em,
+.demaHero .tl.hover em,
+.demaHero .tl.active em {
+  opacity: 1;
+  transform: translate(0, -50%)
+}
+
+.demaHero .tl.active,
+.demaHero .tl:hover,
+.demaHero .tl.hover {
+  background: var(--c);
+  color: var(--dh-ink)
+}
+
+.demaHero .tl.cRed.active,
+.demaHero .tl.cRed:hover,
+.demaHero .tl.cRed.hover {
+  color: var(--dh-white)
+}
+
+/* texto blanco sobre rojo */
+.demaHero .tl.active {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px
+}
+
+.demaHero .tl.off {
+  opacity: 0;
+  pointer-events: none
+}
+
+.demaHero.game .tl {
+  opacity: .3;
+  pointer-events: none;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  font-size: var(--font-size-3xs, .4375rem)
+}
+
+.demaHero.game .tl em {
+  display: none
+}
 
 
 /* ---------------------------------------------------------------------
    4. BARRA SUPERIOR
    --------------------------------------------------------------------- */
-.dema-hero .top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;
-  padding:var(--space-6, 24px) var(--dh-pad);z-index:5}
-.dema-hero .brand{display:flex;align-items:center;gap:var(--space-3, 12px);font:var(--font-weight-regular, 400) var(--font-size-md, .6875rem)/1 var(--dh-display);letter-spacing:var(--letter-spacing-widest, .18em);color:var(--dh-text)}
-.dema-hero .brand i{width:9px;height:9px;background:var(--dh-red);box-shadow:0 0 12px var(--dh-red);animation:dh-blink 2.2s steps(1) infinite}
-@keyframes dh-blink{50%{opacity:.25}}
-.dema-hero .top nav{display:flex;gap:var(--space-7, 28px)}
-.dema-hero .top nav a{color:inherit;text-decoration:none;transition:color .2s}
-.dema-hero .top nav a:hover{color:var(--dh-text)}
-.dema-hero .clock b{color:var(--dh-text);font-weight:inherit;font-variant-numeric:tabular-nums}
-.dema-hero.game .top nav,.dema-hero.game .clock{opacity:0;pointer-events:none}
+.demaHero .top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-6, 24px) var(--dh-pad);
+  z-index: 5
+}
+
+.demaHero .brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 12px);
+  font: var(--font-weight-regular, 400) var(--font-size-md, .6875rem)/1 var(--dh-display);
+  letter-spacing: var(--letter-spacing-widest, .18em);
+  color: var(--dh-text)
+}
+
+.demaHero .brand i {
+  width: 9px;
+  height: 9px;
+  background: var(--dh-red);
+  box-shadow: 0 0 12px var(--dh-red);
+  animation: dh-blink 2.2s steps(1) infinite
+}
+
+@keyframes dh-blink {
+  50% {
+    opacity: .25
+  }
+}
+
+.demaHero .top nav {
+  display: flex;
+  gap: var(--space-7, 28px)
+}
+
+.demaHero .top nav a {
+  color: inherit;
+  text-decoration: none;
+  transition: color .2s
+}
+
+.demaHero .top nav a:hover {
+  color: var(--dh-text)
+}
+
+.demaHero .clock b {
+  color: var(--dh-text);
+  font-weight: inherit;
+  font-variant-numeric: tabular-nums
+}
+
+.demaHero.game .top nav,
+.demaHero.game .clock {
+  opacity: 0;
+  pointer-events: none
+}
 
 
 /* ---------------------------------------------------------------------
    5. TEXTO PRINCIPAL Y CAPA 2
    La intro se desvanece y sube con --p (scroll). La capa 2 aparece con --p2.
    --------------------------------------------------------------------- */
-.dema-hero .intro{position:absolute;left:var(--dh-pad);top:50%;width:min(560px,46%);
-  transform:translateY(calc(-50% - var(--p) * 120px));opacity:calc(1 - var(--p) * 2.6);z-index:4}
-.dema-hero .intro-in{transition:opacity .6s,transform .6s}
-.dema-hero.focus .intro-in{opacity:.35}
-.dema-hero.game .intro-in{opacity:0;transform:translateX(-30px);pointer-events:none}
-.dema-hero .scrolled .intro{pointer-events:none}
+.demaHero .intro {
+  position: absolute;
+  left: var(--dh-pad);
+  top: 50%;
+  width: min(560px, 46%);
+  transform: translateY(calc(-50% - var(--p) * 120px));
+  opacity: calc(1 - var(--p) * 2.6);
+  z-index: 4
+}
+
+.demaHero .introIn {
+  transition: opacity .6s, transform .6s
+}
+
+.demaHero.focus .introIn {
+  opacity: .35
+}
+
+.demaHero.game .introIn {
+  opacity: 0;
+  transform: translateX(-30px);
+  pointer-events: none
+}
+
+.demaHero .scrolled .intro {
+  pointer-events: none
+}
 
 /* Animación de entrada: cada .reveal sube su <span> hijo al cargar (retardo con --d) */
-.dema-hero .reveal{display:block;overflow:hidden}
-.dema-hero .reveal>span{display:block;transform:translateY(108%);transition:transform 1.2s cubic-bezier(.16,.84,.2,1) var(--d,0s)}
-.dema-hero.ready .reveal>span{transform:none}
+.demaHero .reveal {
+  display: block;
+  overflow: hidden
+}
+
+.demaHero .reveal>span {
+  display: block;
+  transform: translateY(108%);
+  transition: transform 1.2s cubic-bezier(.16, .84, .2, 1) var(--d, 0s)
+}
+
+.demaHero .intro .case>span {
+  --d: .15s
+}
+
+.demaHero .intro h1>span {
+  --d: .25s
+}
+
+.demaHero .intro .lead>span {
+  --d: .4s
+}
+
+.demaHero .intro .body>span {
+  --d: .5s
+}
+
+.demaHero .intro .ctas>span {
+  --d: .62s
+}
+
+.demaHero.ready .reveal>span {
+  transform: none
+}
 
 /* Antetítulo "CASO 15398642_14 ..." */
-.dema-hero .case{font:var(--font-weight-extrabold, 800) var(--font-size-md, .6875rem)/var(--line-height-heading, 1.4) var(--dh-body);
-  letter-spacing:var(--letter-spacing-widest, .18em);text-transform:uppercase;color:var(--dh-cyan)}
+.demaHero .case {
+  font: var(--font-weight-extrabold, 800) var(--font-size-md, .6875rem)/var(--line-height-heading, 1.4) var(--dh-body);
+  letter-spacing: var(--letter-spacing-widest, .18em);
+  text-transform: uppercase;
+  color: var(--dh-cyan)
+}
 
 /* Título DEMA (token --font-size-display; se reduce en pantallas estrechas) */
-.dema-hero .title{display:block;font-family:var(--dh-display);font-weight:var(--font-weight-regular, 400);
-  font-size:min(var(--font-size-display, 7.02rem), 17vw);line-height:var(--line-height-display, .8);
-  letter-spacing:var(--letter-spacing-display, -.06em);color:var(--dh-text);
-  padding-top:.08em;margin:var(--space-3, 12px) 0 var(--space-6, 24px)}
+.demaHero .title {
+  display: block;
+  font-family: var(--dh-display);
+  font-weight: var(--font-weight-regular, 400);
+  font-size: min(var(--font-size-display, 7.02rem), 17vw);
+  line-height: var(--line-height-display, .8);
+  letter-spacing: var(--letter-spacing-display, -.06em);
+  color: var(--dh-text);
+  padding-top: .08em;
+  margin: var(--space-3, 12px) 0 var(--space-6, 24px)
+}
 
 /* Entradilla y párrafo */
-.dema-hero .lead{font:var(--font-weight-bold, 700) var(--font-size-xl, 1.125rem)/var(--line-height-heading, 1.4) var(--dh-body);
-  text-transform:uppercase;letter-spacing:var(--letter-spacing-wide, .08em);color:var(--dh-text);max-width:30ch}
-.dema-hero .body{font:var(--font-weight-regular, 400) var(--font-size-base, .8rem)/var(--line-height-relaxed, 1.6) var(--dh-body);
-  text-transform:uppercase;letter-spacing:var(--letter-spacing-wide, .08em);color:var(--dh-muted);max-width:52ch;margin-top:var(--space-6, 24px)}
-.dema-hero .body em{color:var(--dh-text)}
+.demaHero .lead {
+  font: var(--font-weight-bold, 700) var(--font-size-xl, 1.125rem)/var(--line-height-heading, 1.4) var(--dh-body);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide, .08em);
+  color: var(--dh-text);
+  max-width: 30ch
+}
+
+.demaHero .body {
+  font: var(--font-weight-regular, 400) var(--font-size-base, .8rem)/var(--line-height-relaxed, 1.6) var(--dh-body);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide, .08em);
+  color: var(--dh-muted);
+  max-width: 52ch;
+  margin-top: var(--space-6, 24px)
+}
+
+.demaHero .body em {
+  color: var(--dh-text)
+}
 
 /* Capa 2: aparece al hacer scroll */
-.dema-hero .layer2{position:absolute;left:var(--dh-pad);bottom:clamp(90px,16vh,170px);width:min(520px,80%);opacity:var(--p2);
-  transform:translateY(calc((1 - var(--p2)) * 40px));pointer-events:none;z-index:4}
-.dema-hero .scrolled .layer2{pointer-events:auto}
-.dema-hero.game .layer2{opacity:0!important;pointer-events:none}
-.dema-hero .layer2 h2{font:var(--font-weight-regular, 400) var(--font-size-4xl, 2.875rem)/var(--line-height-tight, 1) var(--dh-display);
-  letter-spacing:-.02em;margin:var(--space-3, 12px) 0 var(--space-5, 18px)}
-.dema-hero .layer2 h2 span{color:var(--dh-yellow)}
-.dema-hero .layer2 .body{margin-top:0}
+.demaHero .layer2 {
+  position: absolute;
+  left: var(--dh-pad);
+  bottom: clamp(90px, 16vh, 170px);
+  width: min(520px, 80%);
+  opacity: var(--p2);
+  transform: translateY(calc((1 - var(--p2)) * 40px));
+  pointer-events: none;
+  z-index: 4
+}
+
+.demaHero .scrolled .layer2 {
+  pointer-events: auto
+}
+
+.demaHero.game .layer2 {
+  opacity: 0 !important;
+  pointer-events: none
+}
+
+.demaHero .layer2 h2 {
+  font: var(--font-weight-regular, 400) var(--font-size-4xl, 2.875rem)/var(--line-height-tight, 1) var(--dh-display);
+  letter-spacing: -.02em;
+  margin: var(--space-3, 12px) 0 var(--space-5, 18px)
+}
+
+.demaHero .layer2 h2 span {
+  color: var(--dh-yellow)
+}
+
+.demaHero .layer2 .body {
+  margin-top: 0
+}
 
 
 /* ---------------------------------------------------------------------
    6. BOTONES (esquinas rectas: --radius-none)
    --------------------------------------------------------------------- */
-.dema-hero .ctas{margin-top:var(--space-7, 28px)}
-.dema-hero .ctas,.dema-hero .ctas>span{display:flex;flex-wrap:wrap;gap:var(--space-3, 12px)}
-.dema-hero .btn{display:inline-flex;align-items:center;gap:var(--space-3, 12px);height:44px;padding:0 var(--space-6, 24px);
-  font:var(--font-weight-extrabold, 800) var(--font-size-sm, .625rem)/1 var(--dh-body);letter-spacing:var(--letter-spacing-wider, .12em);text-transform:uppercase;
-  border:var(--border-width-thin, 1px) solid var(--dh-text);border-radius:var(--radius-none, 0);
-  transition:background .25s,color .25s,border-color .25s,box-shadow .25s;text-decoration:none;color:var(--dh-text)}
-.dema-hero .btn:hover{background:var(--dh-text);color:var(--dh-ink)}
+.demaHero .ctas {
+  margin-top: var(--space-7, 28px)
+}
+
+.demaHero .ctas,
+.demaHero .ctas>span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3, 12px)
+}
+
+.demaHero .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3, 12px);
+  height: 44px;
+  padding: 0 var(--space-6, 24px);
+  font: var(--font-weight-extrabold, 800) var(--font-size-sm, .625rem)/1 var(--dh-body);
+  letter-spacing: var(--letter-spacing-wider, .12em);
+  text-transform: uppercase;
+  border: var(--border-width-thin, 1px) solid var(--dh-text);
+  border-radius: var(--radius-none, 0);
+  transition: background .25s, color .25s, border-color .25s, box-shadow .25s;
+  text-decoration: none;
+  color: var(--dh-text)
+}
+
+.demaHero .btn:hover {
+  background: var(--dh-text);
+  color: var(--dh-ink)
+}
+
 /* Principal: amarillo, con la sombra roja desplazada de tus tokens al pasar el ratón */
-.dema-hero .btn-y{background:var(--dh-yellow);color:var(--dh-ink);border-color:var(--dh-yellow)}
-.dema-hero .btn-y:hover{background:var(--dh-yellow);color:var(--dh-ink);box-shadow:4px 4px 0 var(--dh-red)}
-.dema-hero kbd{font:var(--font-weight-black, 900) var(--font-size-2xs, .5rem)/1 var(--dh-body);padding:3px 6px;border:var(--border-width-thin, 1px) solid currentColor;opacity:.75}
+.demaHero .btnY {
+  background: var(--dh-yellow);
+  color: var(--dh-ink);
+  border-color: var(--dh-yellow)
+}
+
+.demaHero .btnY:hover {
+  background: var(--dh-yellow);
+  color: var(--dh-ink);
+  box-shadow: 4px 4px 0 var(--dh-red)
+}
+
+.demaHero kbd {
+  font: var(--font-weight-black, 900) var(--font-size-2xs, .5rem)/1 var(--dh-body);
+  padding: 3px 6px;
+  border: var(--border-width-thin, 1px) solid currentColor;
+  opacity: .75
+}
 
 
 /* ---------------------------------------------------------------------
    7. UI INFERIOR
    --------------------------------------------------------------------- */
-.dema-hero .coords{position:absolute;left:var(--dh-pad);bottom:34px;z-index:4}
-.dema-hero .coords b{color:var(--dh-red);font-weight:inherit}
-.dema-hero .hint{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);color:color-mix(in srgb,var(--dh-muted) 70%,transparent);white-space:nowrap;z-index:4;transition:opacity .4s}
-.dema-hero.game .hint,.dema-hero.game .coords{opacity:0}
+.demaHero .coords {
+  position: absolute;
+  left: var(--dh-pad);
+  bottom: 34px;
+  z-index: 4
+}
+
+.demaHero .coords b {
+  color: var(--dh-red);
+  font-weight: inherit
+}
+
+.demaHero .hint {
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  transform: translateX(-50%);
+  color: color-mix(in srgb, var(--dh-muted) 70%, transparent);
+  white-space: nowrap;
+  z-index: 4;
+  transition: opacity .4s
+}
+
+.demaHero.game .hint,
+.demaHero.game .coords {
+  opacity: 0
+}
 
 /* Barra de eras: rojo · blanco · cian · amarillo */
-.dema-hero .erabar{position:absolute;left:21%;right:0;bottom:0;height:5px;display:flex;z-index:4}
-.dema-hero .erabar i{flex:1;transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.7,0,.2,1)}
-.dema-hero.ready .erabar i{transform:none}
-.dema-hero .erabar i:nth-child(1){background:var(--dh-red);transition-delay:.5s}
-.dema-hero .erabar i:nth-child(2){background:var(--dh-white);transition-delay:.65s}
-.dema-hero .erabar i:nth-child(3){background:var(--dh-cyan);transition-delay:.8s}
-.dema-hero .erabar i:nth-child(4){background:var(--dh-yellow);transition-delay:.95s}
-.dema-hero.won .erabar i{background:var(--dh-yellow);animation:dh-flash .6s steps(2) 4}
-@keyframes dh-flash{50%{opacity:.2}}
+.demaHero .erabar {
+  position: absolute;
+  left: 21%;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  display: flex;
+  z-index: 4
+}
+
+.demaHero .erabar i {
+  flex: 1;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1.2s cubic-bezier(.7, 0, .2, 1)
+}
+
+.demaHero.ready .erabar i {
+  transform: none
+}
+
+.demaHero .erabar i:nth-child(1) {
+  background: var(--dh-red);
+  transition-delay: .5s
+}
+
+.demaHero .erabar i:nth-child(2) {
+  background: var(--dh-white);
+  transition-delay: .65s
+}
+
+.demaHero .erabar i:nth-child(3) {
+  background: var(--dh-cyan);
+  transition-delay: .8s
+}
+
+.demaHero .erabar i:nth-child(4) {
+  background: var(--dh-yellow);
+  transition-delay: .95s
+}
+
+.demaHero.won .erabar i {
+  background: var(--dh-yellow);
+  animation: dh-flash .6s steps(2) 4
+}
+
+@keyframes dh-flash {
+  50% {
+    opacity: .2
+  }
+}
 
 /* Panel "DISTRITO SELECCIONADO" — fondo --color-chrome-overlay; --pc = color de la torre */
-.dema-hero .panel{--pc:var(--dh-cyan);position:absolute;right:var(--dh-pad);bottom:66px;width:300px;z-index:6;
-  border-left:var(--border-width-thick, 3px) solid var(--pc);background:var(--dh-overlay);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  padding:var(--space-4, 16px) var(--space-5, 18px);transition:border-color .3s,opacity .4s,transform .4s}
-.dema-hero.game .panel{opacity:0;transform:translateX(20px);pointer-events:none}
-.dema-hero .p-name{font:var(--font-weight-black, 900) var(--font-size-base, .8rem)/var(--line-height-heading, 1.4) var(--dh-body);
-  letter-spacing:var(--letter-spacing-wider, .12em);text-transform:uppercase;margin-top:var(--space-1, 4px)}
-.dema-hero .p-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
-.dema-hero .p-body>div{overflow:hidden}
-.dema-hero.has-sel .p-body{grid-template-rows:1fr}
-.dema-hero .p-body dl{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3, 12px);margin:var(--space-4, 16px) 0 var(--space-3, 12px);padding-top:var(--space-3, 12px);border-top:var(--border-width-thin, 1px) solid var(--dh-border)}
-.dema-hero .p-body dt{font-size:var(--font-size-2xs, .5rem)}
-.dema-hero .p-body dd{font:var(--font-weight-black, 900) var(--font-size-sm, .625rem)/1.3 var(--dh-body);letter-spacing:var(--letter-spacing-wide, .08em);margin-top:var(--space-1, 4px)}
-.dema-hero .p-note{font:var(--font-weight-regular, 400) var(--font-size-md, .6875rem)/var(--line-height-relaxed, 1.6) var(--dh-body);color:var(--dh-muted)}
-.dema-hero .p-actions{display:flex;gap:var(--space-1, 4px);margin-top:var(--space-4, 16px)}
-.dema-hero .p-actions button{height:30px;padding:0 var(--menu-item-padding-x, 10px);border:var(--border-width-thin, 1px) solid var(--dh-border);
-  font:var(--font-weight-extrabold, 800) var(--font-size-2xs, .5rem)/1 var(--dh-body);letter-spacing:var(--letter-spacing-wider, .12em);color:var(--dh-muted);transition:.2s}
-.dema-hero .p-actions button:hover{color:var(--dh-text);border-color:var(--dh-text)}
-.dema-hero .p-actions .grow{flex:1}
+.demaHero .panel {
+  --pc: var(--dh-cyan);
+  position: absolute;
+  right: var(--dh-pad);
+  bottom: 66px;
+  width: 300px;
+  z-index: 6;
+  border-left: var(--border-width-thick, 3px) solid var(--pc);
+  background: var(--dh-overlay);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: var(--space-4, 16px) var(--space-5, 18px);
+  transition: border-color .3s, opacity .4s, transform .4s
+}
+
+.demaHero.game .panel {
+  opacity: 0;
+  transform: translateX(20px);
+  pointer-events: none
+}
+
+.demaHero .pName {
+  font: var(--font-weight-black, 900) var(--font-size-base, .8rem)/var(--line-height-heading, 1.4) var(--dh-body);
+  letter-spacing: var(--letter-spacing-wider, .12em);
+  text-transform: uppercase;
+  margin-top: var(--space-1, 4px)
+}
+
+.demaHero .pBody {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .45s cubic-bezier(.2, .8, .2, 1)
+}
+
+.demaHero .pBody>div {
+  overflow: hidden
+}
+
+.demaHero.hasSel .pBody {
+  grid-template-rows: 1fr
+}
+
+.demaHero .pBody dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3, 12px);
+  margin: var(--space-4, 16px) 0 var(--space-3, 12px);
+  padding-top: var(--space-3, 12px);
+  border-top: var(--border-width-thin, 1px) solid var(--dh-border)
+}
+
+.demaHero .pBody dt {
+  font-size: var(--font-size-2xs, .5rem)
+}
+
+.demaHero .pBody dd {
+  font: var(--font-weight-black, 900) var(--font-size-sm, .625rem)/1.3 var(--dh-body);
+  letter-spacing: var(--letter-spacing-wide, .08em);
+  margin-top: var(--space-1, 4px)
+}
+
+.demaHero .pNote {
+  font: var(--font-weight-regular, 400) var(--font-size-md, .6875rem)/var(--line-height-relaxed, 1.6) var(--dh-body);
+  color: var(--dh-muted)
+}
+
+.demaHero .pActions {
+  display: flex;
+  gap: var(--space-1, 4px);
+  margin-top: var(--space-4, 16px)
+}
+
+.demaHero .pActions button {
+  height: 30px;
+  padding: 0 var(--menu-item-padding-x, 10px);
+  border: var(--border-width-thin, 1px) solid var(--dh-border);
+  font: var(--font-weight-extrabold, 800) var(--font-size-2xs, .5rem)/1 var(--dh-body);
+  letter-spacing: var(--letter-spacing-wider, .12em);
+  color: var(--dh-muted);
+  transition: .2s
+}
+
+.demaHero .pActions button:hover {
+  color: var(--dh-text);
+  border-color: var(--dh-text)
+}
+
+.demaHero .pActions .grow {
+  flex: 1
+}
 
 
 /* ---------------------------------------------------------------------
    8. JUEGO
    --------------------------------------------------------------------- */
-.dema-hero .hud{position:absolute;left:var(--dh-pad);top:76px;z-index:7;opacity:0;transform:translateY(-10px);transition:.5s;pointer-events:none;display:flex;flex-direction:column;gap:var(--space-3, 12px)}
-.dema-hero.play .hud,.dema-hero.won .hud{opacity:1;transform:none}
-.dema-hero .box{background:var(--dh-overlay);border-left:var(--border-width-thick, 3px) solid var(--dh-yellow);padding:var(--space-4, 16px) var(--space-5, 18px);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.dema-hero .k b{color:var(--dh-yellow);font-weight:inherit}
+.demaHero .hud {
+  position: absolute;
+  left: var(--dh-pad);
+  top: 76px;
+  z-index: 7;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: .5s;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px)
+}
+
+.demaHero.play .hud,
+.demaHero.won .hud {
+  opacity: 1;
+  transform: none
+}
+
+.demaHero .box {
+  background: var(--dh-overlay);
+  border-left: var(--border-width-thick, 3px) solid var(--dh-yellow);
+  padding: var(--space-4, 16px) var(--space-5, 18px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px)
+}
+
+.demaHero .k b {
+  color: var(--dh-yellow);
+  font-weight: inherit
+}
+
 /* Valores grandes del HUD (tiempo, estado de la grieta…) */
-.dema-hero .v{font:var(--font-weight-regular, 400) var(--font-size-2xl, 1.5rem)/1.1 var(--dh-display);margin-top:var(--space-1, 4px);font-variant-numeric:tabular-nums}
-.dema-hero .stats{display:grid;grid-template-columns:auto auto;gap:var(--space-4, 16px) var(--space-7, 28px);min-width:260px}
-.dema-hero .pips{display:flex;gap:6px;margin-top:var(--space-2, 8px)}
-.dema-hero .pips i{width:22px;height:8px;border:var(--border-width-thin, 1px) solid var(--dh-yellow);transition:background .3s}
-.dema-hero .pips i.on{background:var(--dh-yellow);box-shadow:0 0 10px var(--dh-yellow)}
-.dema-hero #gapState{color:var(--dh-red)} .dema-hero #gapState.open{color:var(--dh-yellow)}
-.dema-hero .mapbox{padding:var(--space-3, 12px);border-left-color:var(--dh-cyan);width:max-content}
-.dema-hero #minimap{display:block;width:190px;height:190px}
-.dema-hero .keys-hint{font:var(--font-weight-extrabold, 800) var(--font-size-2xs, .5rem)/2 var(--dh-body);letter-spacing:var(--letter-spacing-wide, .08em);color:var(--dh-muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:300px}
-.dema-hero .touch-only{display:none}
+.demaHero .v {
+  font: var(--font-weight-regular, 400) var(--font-size-2xl, 1.5rem)/1.1 var(--dh-display);
+  margin-top: var(--space-1, 4px);
+  font-variant-numeric: tabular-nums
+}
+
+.demaHero .stats {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: var(--space-4, 16px) var(--space-7, 28px);
+  min-width: 260px
+}
+
+.demaHero .hud .box>.stats {
+  margin-top: 12px
+}
+
+.demaHero .pips {
+  display: flex;
+  gap: 6px;
+  margin-top: var(--space-2, 8px)
+}
+
+.demaHero .pips i {
+  width: 22px;
+  height: 8px;
+  border: var(--border-width-thin, 1px) solid var(--dh-yellow);
+  transition: background .3s
+}
+
+.demaHero .pips i.on {
+  background: var(--dh-yellow);
+  box-shadow: 0 0 10px var(--dh-yellow)
+}
+
+.demaHero #gapState {
+  color: var(--dh-red)
+}
+
+.demaHero #gapState.open {
+  color: var(--dh-yellow)
+}
+
+.demaHero .mapbox {
+  padding: var(--space-3, 12px);
+  border-left-color: var(--dh-cyan);
+  width: max-content
+}
+
+.demaHero #minimap {
+  display: block;
+  width: 190px;
+  height: 190px
+}
+
+.demaHero .keysHint {
+  font: var(--font-weight-extrabold, 800) var(--font-size-2xs, .5rem)/2 var(--dh-body);
+  letter-spacing: var(--letter-spacing-wide, .08em);
+  color: var(--dh-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  max-width: 300px
+}
+
+.demaHero .touchOnly {
+  display: none
+}
 
 /* Mensaje temporal (amarillo; rojo con .red) */
-.dema-hero .msg{position:absolute;left:50%;top:78px;transform:translate(-50%,-8px);z-index:8;
-  font:var(--font-weight-black, 900) var(--font-size-sm, .625rem)/1 var(--dh-body);letter-spacing:var(--letter-spacing-widest, .18em);text-transform:uppercase;
-  color:var(--dh-ink);background:var(--dh-yellow);padding:var(--space-3, 12px) var(--space-4, 16px);opacity:0;transition:.35s;white-space:nowrap;pointer-events:none}
-.dema-hero .msg.show{opacity:1;transform:translate(-50%,0)}
-.dema-hero .msg.red{background:var(--dh-red);color:var(--dh-white)}
+.demaHero .msg {
+  position: absolute;
+  left: 50%;
+  top: 78px;
+  transform: translate(-50%, -8px);
+  z-index: 8;
+  font: var(--font-weight-black, 900) var(--font-size-sm, .625rem)/1 var(--dh-body);
+  letter-spacing: var(--letter-spacing-widest, .18em);
+  text-transform: uppercase;
+  color: var(--dh-ink);
+  background: var(--dh-yellow);
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  opacity: 0;
+  transition: .35s;
+  white-space: nowrap;
+  pointer-events: none
+}
+
+.demaHero .msg.show {
+  opacity: 1;
+  transform: translate(-50%, 0)
+}
+
+.demaHero .msg.red {
+  background: var(--dh-red);
+  color: var(--dh-white)
+}
 
 /* ---------- Controles táctiles ----------
    Se muestran solo con .touch (pantalla táctil detectada por JS) y durante la partida (.play).
    Respetan el notch / barra de gestos con env(safe-area-inset-*). */
-.dema-hero .touchpad{display:none;position:absolute;inset:auto 0 0 0;z-index:8;pointer-events:none;
-  padding:0 max(var(--space-5, 18px),env(safe-area-inset-right)) max(var(--space-6, 24px),env(safe-area-inset-bottom)) max(var(--space-5, 18px),env(safe-area-inset-left));
-  justify-content:space-between;align-items:flex-end;flex-wrap:wrap;
-  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.dema-hero.touch.play .touchpad{display:flex}
+.demaHero .touchpad {
+  display: none;
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 8;
+  pointer-events: none;
+  padding: 0 max(var(--space-5, 18px), env(safe-area-inset-right)) max(var(--space-6, 24px), env(safe-area-inset-bottom)) max(var(--space-5, 18px), env(safe-area-inset-left));
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none
+}
 
-/* Joystick: aro exterior + mando que sigue al dedo (JS mueve .joy-knob con transform) */
-.dema-hero .joy{--joy-size:132px;position:relative;width:var(--joy-size);height:var(--joy-size);pointer-events:auto;touch-action:none;border-radius:var(--radius-full, 50%)}
-.dema-hero .joy-ring{position:absolute;inset:0;border-radius:var(--radius-full, 50%);
-  border:var(--border-width-medium, 2px) solid color-mix(in srgb,var(--dh-yellow) 55%,transparent);
-  background:radial-gradient(circle,color-mix(in srgb,var(--dh-yellow) 10%,transparent) 0%,var(--dh-overlay) 70%);
-  box-shadow:var(--shadow-ring-black, 0 0 0 5px #1a1a1a);transition:border-color .2s}
+.demaHero.touch.play .touchpad {
+  display: flex
+}
+
+/* Joystick: aro exterior + mando que sigue al dedo (JS mueve .joyKnob con transform) */
+.demaHero .joy {
+  --joy-size: 132px;
+  position: relative;
+  width: var(--joy-size);
+  height: var(--joy-size);
+  pointer-events: auto;
+  touch-action: none;
+  border-radius: var(--radius-full, 50%)
+}
+
+.demaHero .joyRing {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full, 50%);
+  border: var(--border-width-medium, 2px) solid color-mix(in srgb, var(--dh-yellow) 55%, transparent);
+  background: radial-gradient(circle, color-mix(in srgb, var(--dh-yellow) 10%, transparent) 0%, var(--dh-overlay) 70%);
+  box-shadow: var(--shadow-ring-black, 0 0 0 5px #1a1a1a);
+  transition: border-color .2s
+}
+
 /* marcas de dirección en el aro */
-.dema-hero .joy-ring::before{content:"";position:absolute;inset:12px;border-radius:inherit;border:var(--border-width-thin, 1px) dashed color-mix(in srgb,var(--dh-text) 18%,transparent)}
-.dema-hero .joy-knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:var(--radius-full, 50%);
-  background:var(--dh-yellow);box-shadow:0 0 0 4px color-mix(in srgb,var(--dh-yellow) 25%,transparent),0 0 24px color-mix(in srgb,var(--dh-yellow) 60%,transparent);
-  transition:transform .18s cubic-bezier(.2,.8,.2,1)}
-.dema-hero .joy.on .joy-ring{border-color:var(--dh-yellow)}
-.dema-hero .joy.on .joy-knob{transition:none}                     /* sin retardo mientras se arrastra */
-.dema-hero .joy.fast .joy-knob{background:var(--dh-red);box-shadow:0 0 0 4px color-mix(in srgb,var(--dh-red) 30%,transparent),0 0 24px var(--dh-red)}   /* corriendo */
+.demaHero .joyRing::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: inherit;
+  border: var(--border-width-thin, 1px) dashed color-mix(in srgb, var(--dh-text) 18%, transparent)
+}
+
+.demaHero .joyKnob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border-radius: var(--radius-full, 50%);
+  background: var(--dh-yellow);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--dh-yellow) 25%, transparent), 0 0 24px color-mix(in srgb, var(--dh-yellow) 60%, transparent);
+  transition: transform .18s cubic-bezier(.2, .8, .2, 1)
+}
+
+.demaHero .joy.on .joyRing {
+  border-color: var(--dh-yellow)
+}
+
+.demaHero .joy.on .joyKnob {
+  transition: none
+}
+
+/* sin retardo mientras se arrastra */
+.demaHero .joy.fast .joyKnob {
+  background: var(--dh-red);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--dh-red) 30%, transparent), 0 0 24px var(--dh-red)
+}
+
+/* corriendo */
 
 /* Botones de la derecha */
-.dema-hero .touch-btns{display:flex;gap:var(--space-2, 8px);pointer-events:auto}
-.dema-hero .touch-btns button{min-width:52px;height:52px;padding:0 var(--space-3, 12px);touch-action:manipulation;
-  border:var(--border-width-thin, 1px) solid var(--dh-border);background:var(--dh-overlay);color:var(--dh-text);
-  font:var(--font-weight-black, 900) var(--font-size-xl, 1.125rem)/1 var(--dh-body);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.dema-hero .touch-btns button:active{background:var(--dh-raised)}
-.dema-hero .touch-btns .run{font-size:var(--font-size-2xs, .5rem);letter-spacing:var(--letter-spacing-wider, .12em)}
-.dema-hero .touch-btns .run.on{background:var(--dh-red);border-color:var(--dh-red);color:var(--dh-white)}
-.dema-hero .touch-hint{flex-basis:100%;order:-1;margin-bottom:var(--space-3, 12px);text-align:center;
-  font:var(--font-weight-extrabold, 800) var(--font-size-2xs, .5rem)/1.4 var(--dh-body);letter-spacing:var(--letter-spacing-wide, .08em);color:var(--dh-muted);
-  transition:opacity .6s}
-.dema-hero .touch-hint.hide{opacity:0}
+.demaHero .touchBtns {
+  display: flex;
+  gap: var(--space-2, 8px);
+  pointer-events: auto
+}
+
+.demaHero .touchBtns button {
+  min-width: 52px;
+  height: 52px;
+  padding: 0 var(--space-3, 12px);
+  touch-action: manipulation;
+  border: var(--border-width-thin, 1px) solid var(--dh-border);
+  background: var(--dh-overlay);
+  color: var(--dh-text);
+  font: var(--font-weight-black, 900) var(--font-size-xl, 1.125rem)/1 var(--dh-body);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px)
+}
+
+.demaHero .touchBtns button:active {
+  background: var(--dh-raised)
+}
+
+.demaHero .touchBtns .run {
+  font-size: var(--font-size-2xs, .5rem);
+  letter-spacing: var(--letter-spacing-wider, .12em)
+}
+
+.demaHero .touchBtns .run.on {
+  background: var(--dh-red);
+  border-color: var(--dh-red);
+  color: var(--dh-white)
+}
+
+.demaHero .touchHint {
+  flex-basis: 100%;
+  order: -1;
+  margin-bottom: var(--space-3, 12px);
+  text-align: center;
+  font: var(--font-weight-extrabold, 800) var(--font-size-2xs, .5rem)/1.4 var(--dh-body);
+  letter-spacing: var(--letter-spacing-wide, .08em);
+  color: var(--dh-muted);
+  transition: opacity .6s
+}
+
+.demaHero .touchHint.hide {
+  opacity: 0
+}
 
 /* En táctil: fuera la ayuda de teclado y el mensaje sube para no chocar con los controles */
-.dema-hero.touch .desk-only{display:none}
-.dema-hero.touch .msg{top:auto;bottom:210px}
+.demaHero.touch .deskOnly {
+  display: none
+}
+
+.demaHero.touch .msg {
+  top: auto;
+  bottom: 210px
+}
 
 /* Tarjetas: instrucciones (#brief) y victoria (#win) */
-.dema-hero .card{position:absolute;left:50%;top:50%;z-index:9;transform:translate(-50%,-44%);opacity:0;pointer-events:none;transition:.6s cubic-bezier(.2,.8,.2,1);
-  width:min(520px,90%);background:var(--dh-overlay);border-left:var(--border-width-thick, 3px) solid var(--dh-yellow);padding:var(--space-7, 28px) var(--space-7, 28px);
-  box-shadow:var(--shadow-card, 0 16px 50px #1a1a1a88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.dema-hero .card h2{font:var(--font-weight-regular, 400) var(--font-size-3xl, 2rem)/var(--line-height-tight, 1) var(--dh-display);margin:var(--space-3, 12px) 0 var(--space-6, 24px)}
-.dema-hero .card h2 span{color:var(--dh-yellow)}
-.dema-hero .card ol{list-style:none;display:grid;gap:var(--space-3, 12px);margin:0 0 var(--space-6, 24px)}
-.dema-hero .card li{display:grid;grid-template-columns:22px 1fr;gap:var(--space-3, 12px);font:var(--font-weight-regular, 400) var(--font-size-base, .8rem)/var(--line-height-body, 1.5) var(--dh-body);color:var(--dh-muted)}
-.dema-hero .card li b{font-weight:var(--font-weight-black, 900)}
-.dema-hero .card li i{width:22px;height:22px;border-radius:var(--radius-full, 50%);display:grid;place-items:center;font:var(--font-weight-black, 900) var(--font-size-2xs, .5rem)/1 var(--dh-body);font-style:normal;border:var(--border-width-medium, 2px) solid var(--dh-yellow);color:var(--dh-yellow)}
-.dema-hero .card li:nth-child(2) i{border-color:var(--dh-red);color:var(--dh-red)}
-.dema-hero .card li:nth-child(3) i{border-color:var(--dh-cyan);color:var(--dh-cyan)}
-.dema-hero .card .ctas{margin-top:0}
-.dema-hero .c-y{color:var(--dh-yellow)} .dema-hero .c-r{color:var(--dh-red)} .dema-hero .c-c{color:var(--dh-cyan)}
-.dema-hero #brief{left:var(--dh-pad);transform:translate(-20px,-50%)}
-.dema-hero.brief #brief{opacity:1;transform:translate(0,-50%);pointer-events:auto}
-.dema-hero.won #win{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
-.dema-hero #win h2{color:var(--dh-yellow);font-size:var(--font-size-4xl, 2.875rem)}
-.dema-hero #win .stats{margin:var(--space-2, 8px) 0 var(--space-7, 28px)}
+.demaHero .card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 9;
+  transform: translate(-50%, -44%);
+  opacity: 0;
+  pointer-events: none;
+  transition: .6s cubic-bezier(.2, .8, .2, 1);
+  width: min(520px, 90%);
+  background: var(--dh-overlay);
+  border-left: var(--border-width-thick, 3px) solid var(--dh-yellow);
+  padding: var(--space-7, 28px) var(--space-7, 28px);
+  box-shadow: var(--shadow-card, 0 16px 50px #1a1a1a88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px)
+}
+
+.demaHero .card h2 {
+  font: var(--font-weight-regular, 400) var(--font-size-3xl, 2rem)/var(--line-height-tight, 1) var(--dh-display);
+  margin: var(--space-3, 12px) 0 var(--space-6, 24px)
+}
+
+.demaHero .card h2 span {
+  color: var(--dh-yellow)
+}
+
+.demaHero .card ol {
+  list-style: none;
+  display: grid;
+  gap: var(--space-3, 12px);
+  margin: 0 0 var(--space-6, 24px)
+}
+
+.demaHero .card li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: var(--space-3, 12px);
+  font: var(--font-weight-regular, 400) var(--font-size-base, .8rem)/var(--line-height-body, 1.5) var(--dh-body);
+  color: var(--dh-muted)
+}
+
+.demaHero .card li b {
+  font-weight: var(--font-weight-black, 900)
+}
+
+.demaHero .card li i {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full, 50%);
+  display: grid;
+  place-items: center;
+  font: var(--font-weight-black, 900) var(--font-size-2xs, .5rem)/1 var(--dh-body);
+  font-style: normal;
+  border: var(--border-width-medium, 2px) solid var(--dh-yellow);
+  color: var(--dh-yellow)
+}
+
+.demaHero .card li:nth-child(2) i {
+  border-color: var(--dh-red);
+  color: var(--dh-red)
+}
+
+.demaHero .card li:nth-child(3) i {
+  border-color: var(--dh-cyan);
+  color: var(--dh-cyan)
+}
+
+.demaHero .card .ctas {
+  margin-top: 0
+}
+
+.demaHero .cY {
+  color: var(--dh-yellow)
+}
+
+.demaHero .cR {
+  color: var(--dh-red)
+}
+
+.demaHero .cC {
+  color: var(--dh-cyan)
+}
+
+.demaHero #brief {
+  left: var(--dh-pad);
+  transform: translate(-20px, -50%)
+}
+
+.demaHero.brief #brief {
+  opacity: 1;
+  transform: translate(0, -50%);
+  pointer-events: auto
+}
+
+.demaHero.won #win {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: auto
+}
+
+.demaHero #win h2 {
+  color: var(--dh-yellow);
+  font-size: var(--font-size-4xl, 2.875rem)
+}
+
+.demaHero #win>.body {
+  margin: 0 0 var(--space-5, 18px)
+}
+
+.demaHero #win .stats {
+  margin: var(--space-2, 8px) 0 var(--space-7, 28px)
+}
 
 
 /* ---------------------------------------------------------------------
    9. SECCIÓN SIGUIENTE (ejemplo; bórrala si solo quieres el hero)
    --------------------------------------------------------------------- */
-.dema-hero .next{position:relative;padding:var(--space-10, 80px) var(--dh-pad);border-top:var(--border-width-thin, 1px) solid var(--dh-border);background:var(--dh-bg)}
-.dema-hero .next .case{margin-bottom:var(--space-4, 16px)}
-.dema-hero .next h3{font:var(--font-weight-regular, 400) var(--font-size-4xl, 2.875rem)/var(--line-height-tight, 1) var(--dh-display);margin-bottom:var(--space-8, 45px)}
-.dema-hero .roster{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:1px;background:var(--dh-border);border:var(--border-width-thin, 1px) solid var(--dh-border)}
-.dema-hero .roster button{background:var(--dh-bg);padding:var(--space-6, 24px) var(--space-3, 12px);text-align:left;transition:background .25s}
-.dema-hero .roster button:hover{background:var(--dh-raised)}
-.dema-hero .roster span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:var(--radius-full, 50%);border:var(--border-width-medium, 2px) solid var(--c);
-  font:var(--font-weight-black, 900) var(--font-size-2xs, .5rem)/1 var(--dh-body);margin-bottom:var(--space-5, 18px)}
-.dema-hero .roster b{display:block;font:var(--font-weight-black, 900) var(--font-size-md, .6875rem)/1.3 var(--dh-body);letter-spacing:var(--letter-spacing-wider, .12em)}
-.dema-hero .roster small{display:block;font:var(--font-weight-extrabold, 800) var(--font-size-3xs, .4375rem)/1.4 var(--dh-body);letter-spacing:var(--letter-spacing-wide, .08em);color:var(--dh-muted);margin-top:var(--space-1, 4px)}
+.demaHero .next {
+  position: relative;
+  padding: var(--space-10, 80px) var(--dh-pad);
+  border-top: var(--border-width-thin, 1px) solid var(--dh-border);
+  background: var(--dh-bg)
+}
+
+.demaHero .next .case {
+  margin-bottom: var(--space-4, 16px)
+}
+
+.demaHero .next h3 {
+  font: var(--font-weight-regular, 400) var(--font-size-4xl, 2.875rem)/var(--line-height-tight, 1) var(--dh-display);
+  margin-bottom: var(--space-8, 45px)
+}
+
+.demaHero .roster {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--dh-border);
+  border: var(--border-width-thin, 1px) solid var(--dh-border)
+}
+
+.demaHero .roster button {
+  background: var(--dh-bg);
+  padding: var(--space-6, 24px) var(--space-3, 12px);
+  text-align: left;
+  transition: background .25s
+}
+
+.demaHero .roster button:hover {
+  background: var(--dh-raised)
+}
+
+.demaHero .roster span {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-full, 50%);
+  border: var(--border-width-medium, 2px) solid var(--c);
+  font: var(--font-weight-black, 900) var(--font-size-2xs, .5rem)/1 var(--dh-body);
+  margin-bottom: var(--space-5, 18px)
+}
+
+.demaHero .roster b {
+  display: block;
+  font: var(--font-weight-black, 900) var(--font-size-md, .6875rem)/1.3 var(--dh-body);
+  letter-spacing: var(--letter-spacing-wider, .12em)
+}
+
+.demaHero .roster small {
+  display: block;
+  font: var(--font-weight-extrabold, 800) var(--font-size-3xs, .4375rem)/1.4 var(--dh-body);
+  letter-spacing: var(--letter-spacing-wide, .08em);
+  color: var(--dh-muted);
+  margin-top: var(--space-1, 4px)
+}
 
 
 /* ---------------------------------------------------------------------
    10. RESPONSIVE
    --------------------------------------------------------------------- */
-@media (max-width:1100px){.dema-hero .top nav{display:none}.dema-hero .hint{display:none}}
-@media (max-width:820px){
-  .dema-hero #brief{left:50%;top:auto;bottom:var(--space-4, 16px);transform:translate(-50%,20px)}
-  .dema-hero.brief #brief{transform:translate(-50%,0)}
-  .dema-hero .card{padding:var(--space-5, 18px)}
-  .dema-hero .intro{top:auto;bottom:70px;transform:translateY(calc(var(--p) * -60px));width:auto;right:var(--dh-pad)}
-  .dema-hero .title{font-size:min(var(--font-size-display, 7.02rem), 26vw)}
-  .dema-hero .lead{font-size:var(--font-size-lg, 1rem)}
-  .dema-hero .intro .body{display:none}
-  .dema-hero .layer2 h2{font-size:var(--font-size-3xl, 2rem)}
-  .dema-hero .coords{bottom:var(--space-6, 24px)}
-  .dema-hero .erabar{left:0}
-  .dema-hero .panel{left:var(--dh-pad);right:var(--dh-pad);width:auto;bottom:var(--space-5, 18px);opacity:0;transform:translateY(20px);pointer-events:none}
-  .dema-hero.has-sel .panel{opacity:1;transform:none;pointer-events:auto}
-  .dema-hero.has-sel .intro-in{opacity:0}
-  .dema-hero .clock{display:none}
-  .dema-hero .hud{left:var(--space-3, 12px);right:var(--space-3, 12px);top:58px;flex-direction:row;align-items:flex-start;justify-content:space-between}
-  .dema-hero .stats{grid-template-columns:auto;gap:var(--space-2, 8px);min-width:0}
-  .dema-hero .box{padding:var(--space-3, 12px)}
-  .dema-hero .v{font-size:var(--font-size-lg, 1rem)}
-  .dema-hero #minimap{width:120px;height:120px}
-  .dema-hero .desk-only{display:none}.dema-hero .touch-only{display:inline}
-  .dema-hero .joy{--joy-size:120px}
-  .dema-hero .msg{top:auto;bottom:90px;font-size:var(--font-size-2xs, .5rem)}
-  .dema-hero .roster{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1100px) {
+  .demaHero .top nav {
+    display: none
+  }
+
+  .demaHero .hint {
+    display: none
+  }
+}
+
+@media (max-width:820px) {
+  .demaHero #brief {
+    left: 50%;
+    top: auto;
+    bottom: var(--space-4, 16px);
+    transform: translate(-50%, 20px)
+  }
+
+  .demaHero.brief #brief {
+    transform: translate(-50%, 0)
+  }
+
+  .demaHero .card {
+    padding: var(--space-5, 18px)
+  }
+
+  .demaHero .intro {
+    top: auto;
+    bottom: 70px;
+    transform: translateY(calc(var(--p) * -60px));
+    width: auto;
+    right: var(--dh-pad)
+  }
+
+  .demaHero .title {
+    font-size: min(var(--font-size-display, 7.02rem), 26vw)
+  }
+
+  .demaHero .lead {
+    font-size: var(--font-size-lg, 1rem)
+  }
+
+  .demaHero .intro .body {
+    display: none
+  }
+
+  .demaHero .layer2 h2 {
+    font-size: var(--font-size-3xl, 2rem)
+  }
+
+  .demaHero .coords {
+    bottom: var(--space-6, 24px)
+  }
+
+  .demaHero .erabar {
+    left: 0
+  }
+
+  .demaHero .panel {
+    left: var(--dh-pad);
+    right: var(--dh-pad);
+    width: auto;
+    bottom: var(--space-5, 18px);
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none
+  }
+
+  .demaHero.hasSel .panel {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto
+  }
+
+  .demaHero.hasSel .introIn {
+    opacity: 0
+  }
+
+  .demaHero .clock {
+    display: none
+  }
+
+  .demaHero .hud {
+    left: var(--space-3, 12px);
+    right: var(--space-3, 12px);
+    top: 58px;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between
+  }
+
+  .demaHero .stats {
+    grid-template-columns: auto;
+    gap: var(--space-2, 8px);
+    min-width: 0
+  }
+
+  .demaHero .box {
+    padding: var(--space-3, 12px)
+  }
+
+  .demaHero .v {
+    font-size: var(--font-size-lg, 1rem)
+  }
+
+  .demaHero #minimap {
+    width: 120px;
+    height: 120px
+  }
+
+  .demaHero .deskOnly {
+    display: none
+  }
+
+  .demaHero .touchOnly {
+    display: inline
+  }
+
+  .demaHero .joy {
+    --joy-size: 120px
+  }
+
+  .demaHero .msg {
+    top: auto;
+    bottom: 90px;
+    font-size: var(--font-size-2xs, .5rem)
+  }
+
+  .demaHero .roster {
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+  }
 }
 
 
 /* ---------------------------------------------------------------------
    11. ACCESIBILIDAD: reducir movimiento
    --------------------------------------------------------------------- */
-@media (prefers-reduced-motion:reduce){
-  .dema-hero .fx-grain,.dema-hero .fx-alarm,.dema-hero .brand i{animation:none!important}
-  .dema-hero .reveal>span{transition:none}
+@media (prefers-reduced-motion:reduce) {
+
+  .demaHero .fxGrain,
+  .demaHero .fxAlarm,
+  .demaHero .brand i {
+    animation: none !important
+  }
+
+  .demaHero .reveal>span {
+    transition: none
+  }
 }
