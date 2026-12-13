@@ -216,7 +216,6 @@ h6 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border: 0.25rem solid red;
 }
 
 
@@ -247,21 +246,8 @@ h6 {
   justify-content: space-between;
   align-items: center;
   height: 90vh;
-  border: 0.25rem solid red;
 }
 
-.heroWelcome {
-  border: 0.25rem solid red;
-}
-
-
-.mapPreview {
-  border: 0.25rem solid red;
-}
-
-.archive {
-  border: 0.25rem solid red;
-}
 
 .archivesCards {
   display: grid;
@@ -269,7 +255,6 @@ h6 {
   grid-template-rows: 1fr 1fr;
   min-width: 80vw;
   align-content: center;
-  border: 0.25rem solid red;
 }
 
 .archievesPagesContainer {
@@ -278,7 +263,6 @@ h6 {
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  border: 0.25rem solid red;
 }
 
 
@@ -286,8 +270,6 @@ h6 {
   display: grid;
   grid-template-columns: 150px 1fr;
   gap: 20px;
-
-  border: 0.25rem solid red;
 }
 
 .translateContainer {
@@ -295,17 +277,157 @@ h6 {
   justify-content: space-between;
   align-items: center;
   margin: 0 auto;
-  border: 0.25rem solid red;
 }
 
-.mainCard {
-
-  border: 0.25rem solid red;
+.kicker {
+  color: var(--color-cyan-bright);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  font-weight: var(--font-weight-bold);
 }
 
-.encryption {
+.title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-4xl);
+  line-height: var(--line-height-tight);
+  margin: 0;
+  padding-top: 0;
+}
 
-  border: 0.25rem solid red;
+
+.text {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xl);
+  color: var(--color-text-secondary);
+  padding-right: 10%;
+}
+
+/* seccion de archivo tipo blog */
+.archive {
+  padding: var(--space-8) 0;
+}
+
+.archiveHeader {
+  margin-bottom: var(--space-6);
+}
+
+/* barra de busqueda */
+.archivesSearchbar form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: #111;
+  border: 1px solid #2a2a2a;
+  margin-bottom: var(--space-8);
+}
+
+.archivesSearchbar form:focus-within {
+  border-color: #444;
+}
+
+.archivesSearchbar input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  color: #f3f3f3;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.archivesSearchbar input::placeholder {
+  color: #666;
+}
+
+.archivesSearchbar input:focus {
+  outline: none;
+}
+
+.archivesSearchbar button {
+  background: none;
+  border: 0;
+  color: #666;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+/* tarjetas */
+.archivesCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+.archievesCard {
+  position: relative; 
+  background: #1c1c1c;
+  border: 1px solid #2a2a2a;
+  padding: var(--space-3) var(--space-3) var(--space-4);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.archievesCard:hover {
+  border-color: #555;
+  transform: translateY(-2px);
+}
+
+.archievesCardImage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 0.8;
+  object-fit: cover;
+  background: #222; 
+  border: 1px solid #333;
+  margin-bottom: var(--space-4);
+}
+
+.archievesCard::after {
+  content: "Confidencial";
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  transform: rotate(-8deg);
+  padding: 3px 6px;
+  border: 2px solid #9a9a9a;
+  background: #222;
+  color: #9a9a9a;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.archievesCardSubtitle {
+  margin: 0 0 8px;
+  font-size: 0.55rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.archievesCardTitle {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #f3f3f3;
+  text-transform: uppercase;
+}
+
+/* Responsive tarjetas */
+@media (max-width: 1024px) {
+  .archivesCards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .archivesCards {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* estilos y comportamineto del footer */
