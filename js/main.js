@@ -224,9 +224,10 @@ function coneModel(o, A, Bp, r){
    ===================================================================== */
 var api = {};   // funciones que otras partes (roster) llaman más tarde
 
-// Roster de la sección inferior: una tarjeta por obispo (se omite si no existe #roster)
-var roster = $('#roster');
-if (roster.isConnected) BISHOPS.forEach(function(b, i){
+// Roster de la sección de obispos: una tarjeta por obispo (se omite si no existe #roster).
+// Se busca en toda la página porque en el home la sección va fuera del hero.
+var roster = document.getElementById('roster');
+if (roster) BISHOPS.forEach(function(b, i){
   var el = document.createElement('button');
   el.style.setProperty('--c', 'var(--' + b.c + ')');
   el.innerHTML = '<span>' + b.id + '</span><b>' + b.name + '</b><small>DISTRITO ' + b.id + ' · ' + b.status + '</small>';
@@ -754,16 +755,6 @@ var runOn = false;                         // botón CORRER en móvil
 var VP = new Float32Array(16), PROJ = new Float32Array(16), VIEW = new Float32Array(16), MODEL = new Float32Array(16);
 // Color de fondo/niebla: normal, alarma (rojizo) y libertad (amarillento)
 var fogCol = [.024, .016, .016], FOG_BASE = [.024, .016, .016], FOG_NEAR = [.11, .016, .016], FOG_FREE = [.07, .062, .03];
-// Tema claro: la niebla toma --dh-bg (con un toque de rojo/amarillo en alarma/libertad); fogCol se acerca solo, sin saltos
-var FOG_DARK = [FOG_BASE.slice(), FOG_NEAR.slice(), FOG_FREE.slice()];
-function applyThemeFog(){
-  var bg = document.documentElement.getAttribute('data-theme') === 'light' && parseColor(getComputedStyle(ROOT).getPropertyValue('--dh-bg'));
-  [[FOG_BASE, null], [FOG_NEAR, RGB.red], [FOG_FREE, RGB.yellow]].forEach(function(f, i){
-    for (var q = 0; q < 3; q++) f[0][q] = !bg ? FOG_DARK[i][q] : f[1] ? bg[q] + (f[1][q] - bg[q]) * .18 : bg[q];
-  });
-}
-applyThemeFog();
-new MutationObserver(applyThemeFog).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
 // Focos que patrullan (copiados de config.js; x, z y src se calculan cada frame)
 var patrols = C.game.patrols.map(function(p){ return { ring: p.ring, a: p.a, w: p.w, ph: p.ph, x: 0, z: 0, src: 0 }; });

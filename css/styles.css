@@ -38,21 +38,21 @@
    respaldo por si el hero se abre sin tokens.css.
    main.js lee --dh-red, --dh-cyan, --dh-yellow y --dh-white para el 3D.
    --------------------------------------------------------------------- */
-.dema-hero{
+.dema-hero, .next{  /* .next: la sección de obispos del home, fuera del hero, con las mismas variables */
   /* colores de marca (versiones fijas: el hero no cambia con el tema claro) */
   --dh-red:    var(--color-red, #e5252a);
   --dh-cyan:   var(--color-cyan-bright, #5fd9ee);
   --dh-yellow: var(--color-yellow-bright, #f4de00);
   --dh-white:  var(--color-white, #f3f3f3);
   --dh-ink:    var(--color-ink, #050505);            /* texto sobre amarillo / cian */
-  /* zona oscura */
-  --dh-bg:        var(--color-bg);
-  --dh-raised:    var(--color-bg);
+  /* zona oscura: #1a1a1a es --color-bg del tema oscuro, fijo para que el hero no cambie con el tema claro */
+  --dh-bg:        #1a1a1a;
+  --dh-raised:    #1a1a1a;
   --dh-text:      var(--color-chrome-text, #f3f3f3);
   --dh-muted:     var(--color-chrome-text-muted, #888888);
   --dh-border:    var(--color-chrome-border, #333333);
   --dh-border-2:  var(--color-chrome-border-subtle, #292929);
-  --dh-overlay:   var(--color-bg);
+  --dh-overlay:   #1a1a1a;
   /* tipografía */
   --dh-display: var(--font-display, "Dela Gothic One", sans-serif);
   --dh-body:    var(--font-body, "Nunito Sans", system-ui, sans-serif);
@@ -68,8 +68,8 @@
   -webkit-font-smoothing:antialiased;
 }
 /* Tema claro (botón "Claro" del menú pone data-theme="light" en <html>):
-   el hero pasa a los tokens semánticos del tema claro. La niebla del 3D la cambia main.js. */
-[data-theme="light"] .dema-hero{
+   el hero se queda siempre oscuro; solo la sección de obispos pasa a los tokens del tema claro. */
+[data-theme="light"] .next{
   --dh-cyan:      var(--color-cyan, #32c7e4);
   --dh-yellow:    var(--color-yellow, #e9d400);
   --dh-bg:        var(--color-bg, #f2f2f2);
@@ -207,7 +207,7 @@ html.dema-locked,html.dema-locked body{overflow:hidden}
 .dema-hero.ready .reveal>span{transform:none}
 
 /* Antetítulo "CASO 15398642_14 ..." */
-.dema-hero .case{font:var(--font-weight-extrabold, 800) var(--font-size-md, .6875rem)/var(--line-height-heading, 1.4) var(--dh-body);
+.dema-hero .case, .next .case{font:var(--font-weight-extrabold, 800) var(--font-size-md, .6875rem)/var(--line-height-heading, 1.4) var(--dh-body);
   letter-spacing:var(--letter-spacing-widest, .18em);text-transform:uppercase;color:var(--dh-cyan)}
 
 /* Título DEMA (token --font-size-display; se reduce en pantallas estrechas) */
@@ -381,16 +381,16 @@ html.dema-locked,html.dema-locked body{overflow:hidden}
 /* ---------------------------------------------------------------------
    9. SECCIÓN SIGUIENTE (ejemplo; bórrala si solo quieres el hero)
    --------------------------------------------------------------------- */
-.dema-hero .next{position:relative;padding:var(--space-10, 80px) var(--dh-pad);border-top:var(--border-width-thin, 1px) solid var(--dh-border);background:var(--dh-bg)}
-.dema-hero .next .case{margin-bottom:var(--space-4, 16px)}
-.dema-hero .next h3{font:var(--font-weight-regular, 400) var(--font-size-4xl, 2.875rem)/var(--line-height-tight, 1) var(--dh-display);margin-bottom:var(--space-8, 45px)}
-.dema-hero .roster{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:1px;background:var(--dh-border);border:var(--border-width-thin, 1px) solid var(--dh-border)}
-.dema-hero .roster button{background:var(--dh-bg);padding:var(--space-6, 24px) var(--space-3, 12px);text-align:left;transition:background .25s}
-.dema-hero .roster button:hover{background:var(--dh-raised)}
-.dema-hero .roster span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:var(--radius-full, 50%);border:var(--border-width-medium, 2px) solid var(--c);
+.next{position:relative;padding:var(--space-10, 80px) var(--dh-pad);border-top:var(--border-width-thin, 1px) solid var(--dh-border);background:var(--dh-bg)}
+.next .case{margin-bottom:var(--space-4, 16px)}
+.next h3{font:var(--font-weight-regular, 400) var(--font-size-4xl, 2.875rem)/var(--line-height-tight, 1) var(--dh-display);margin-bottom:var(--space-8, 45px)}
+.roster{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:1px;background:var(--dh-border);border:var(--border-width-thin, 1px) solid var(--dh-border)}
+.roster button{background:var(--dh-bg);padding:var(--space-6, 24px) var(--space-3, 12px);text-align:left;transition:background .25s}
+.roster button:hover{background:var(--dh-raised)}
+.roster span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:var(--radius-full, 50%);border:var(--border-width-medium, 2px) solid var(--c);
   font:var(--font-weight-black, 900) var(--font-size-2xs, .5rem)/1 var(--dh-body);margin-bottom:var(--space-5, 18px)}
-.dema-hero .roster b{display:block;font:var(--font-weight-black, 900) var(--font-size-md, .6875rem)/1.3 var(--dh-body);letter-spacing:var(--letter-spacing-wider, .12em)}
-.dema-hero .roster small{display:block;font:var(--font-weight-extrabold, 800) var(--font-size-3xs, .4375rem)/1.4 var(--dh-body);letter-spacing:var(--letter-spacing-wide, .08em);color:var(--dh-muted);margin-top:var(--space-1, 4px)}
+.roster b{display:block;font:var(--font-weight-black, 900) var(--font-size-md, .6875rem)/1.3 var(--dh-body);letter-spacing:var(--letter-spacing-wider, .12em)}
+.roster small{display:block;font:var(--font-weight-extrabold, 800) var(--font-size-3xs, .4375rem)/1.4 var(--dh-body);letter-spacing:var(--letter-spacing-wide, .08em);color:var(--dh-muted);margin-top:var(--space-1, 4px)}
 
 
 /* ---------------------------------------------------------------------
@@ -425,7 +425,7 @@ html.dema-locked,html.dema-locked body{overflow:hidden}
   .dema-hero .touch-btns{gap:4px}
   .dema-hero .touch-btns button{min-width:44px;height:44px;padding:0 6px}
   .dema-hero .msg{top:auto;bottom:90px;font-size:var(--font-size-2xs, .5rem)}
-  .dema-hero .roster{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .roster{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 
