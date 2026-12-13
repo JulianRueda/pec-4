@@ -38,7 +38,19 @@ flowchart LR
     Main --> Hero
     Main --> Secciones["Secciones de contenido"]
 ```
+## Hero con minijuego
 
+Todas las páginas comparten el mismo hero 3D (`css/styles.css`, `js/config.js`, `js/main.js`), adaptado del prototipo `dema-hero-v5`.
+
+- Los scripts se cargan en el `<head>` con `defer`.
+- El hero se ve siempre en modo oscuro, aunque el resto de la página esté en tema claro.
+- El menú lateral usa la Popover API, por eso queda por encima del hero sin usar `z-index`.
+- Funciona en móvil con controles táctiles.
+- La sección "Los nueve obispos" solo está en el home, fuera del hero.
+
+## Estructura del proyecto
+
+```
 ## Estructura del proyecto
 
 ```
@@ -46,11 +58,24 @@ flowchart LR
 ├── archives.html            # Archivos de Dema
 ├── archives-document.html   # Documento individual
 ├── characters.html          # Personajes y facciones
+├── dictionary.html          # Diccionario del lore
+├── eras.html                # Eras de la historia
+├── timeline.html            # Línea de tiempo
 ├── theories.html            # Teorías
 ├── template-structure.html  # Plantilla base
-├── css/                     # Un CSS por página
-├── js/                      # Scripts
+├── css/
+│   ├── tokens.css           # Design tokens (colores, tipografía, espacios)
+│   ├── styles.css           # Hero 3D con minijuego, compartido por todas las páginas
+│   └── <página>.css         # Un CSS por página
+├── js/
+│   ├── index.js             # Tema claro / oscuro y menú lateral
+│   ├── config.js            # Configuración del hero (obispos, textos, colores)
+│   ├── main.js              # Lógica del hero 3D y del minijuego
+│   └── archives.js          # Página de archivos
+├── assets/                  # Iconos del menú
+├── dema-hero-v5/            # Prototipo original del hero hecho con IA
 └── docs/                    # Capturas del diseño
+```
 ```
 
 ## Convención de desarrollo
@@ -65,18 +90,26 @@ No se usan guiones, doble guion ni guiones bajos en los nombres de clases. La es
 
 ## Cómo verlo
 
-Abre `index.html` en el navegador. No necesita instalación.
+Abre `index.html` en el navegador. 
 
 ## Bitácora
 
 De lo más reciente a lo más antiguo, según el historial de `main`.
 
-### En progreso (sin commit)
+### 2026-12-13
 
-- Selector de tema claro / oscuro en `js/index.js`, con la clase `appearanceIsActive` en el botón elegido.
-- Menú lateral que se abre y se cierra con dos botones (iconos en `assets/`) usando la clase `isOpen`.
-- Ajustes de `css/index.css` e `index.html` para el menú, el separador del footer y el desbordamiento horizontal.
-- Pendiente: guardar el tema, estado inicial del menú según el tamaño de pantalla, estilos responsive y accesibilidad de los botones.
+- Página de Archivos: buscador, tarjetas de expedientes, paginación y responsive. (`335d30e`)
+- Home terminado: reproductor del log, ubicación con video, discografía, eras y responsive de cada sección; ajustes en `tokens.css`. (`c8b7068`)
+
+### 2026-12-12
+
+- Correcciones del funcionamiento del header. (`c3077f7`)
+- Nuevo hero 3D con minijuego en todas las páginas, con su CSS y JS compartidos; se reemplazaron los prototipos anteriores por `dema-hero-v5`. (`412a84d`)
+
+### 2026-12-07
+
+- Actualización de los HTML para el responsive y el menú. (`b9623ff`)
+- Menú lateral con botones de abrir y cerrar, selector de tema claro / oscuro en `js/index.js`, estilos responsive y header para móvil. (`64673fd`)
 
 ### 2026-12-06
 
