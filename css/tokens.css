@@ -55,6 +55,7 @@
   --font-size-2xl: 1.5rem;      /* 24px: títulos pequeños */
   --font-size-3xl: 2rem;        /* 32px: títulos de sección */
   --font-size-4xl: 2.875rem;    /* 46px: títulos grandes */
+  --font-size-5xl: 5rem;
   --font-size-display: 7.02rem; /* 112px: título del hero ("DEMA") */
 
   --line-height-display: 0.8;  /* line-height del título del hero */
@@ -79,7 +80,8 @@
   --space-7: 28px;              /* gap entre bloques */
   --space-8: 45px;              /* padding de secciones */
   --space-9: 58px;              /* márgenes amplios */
-  --space-10: 80px;             /* separación máxima */
+  --space-10: 64px;
+  --space-11: 80px;             /* separación máxima */
   --menu-gap: 7px;              /* separación entre opciones del menú */
   --menu-item-padding-x: 10px;  /* padding lateral de cada opción */
   /* ---------- Bordes y radios ---------- */

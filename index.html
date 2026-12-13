@@ -24,7 +24,12 @@
                         <div class="brand">
                             <div class="brandContainer">
                                 <p class="brandKicker">Sidebarframes</p>
-                                <button class="headerSpan headerSpanClose"><img src="assets/close-menu.svg"></button>
+                                <button class="headerSpan headerSpanClose"><svg class="menuButton"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+                                        fill="currentColor" aria-hidden="true" focusable="false">
+                                        <path
+                                            d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z" />
+                                    </svg></button>
                             </div>
                             <h3 class="brandName">Lore TØP</h3>
                             <p class="brandMeta">Archivo Interactivo / V.02</p>
@@ -67,15 +72,21 @@
         </aside>
 
         <main class="main">
-            <span class="brandName">Lore TØP</span>
-            <button class="headerSpan headerSpanOpen"><img src="assets/open-menu.svg"></button>
-            <div class="mainToolbar">
+            <div class="mainHeader">
+                <span class="brandName">Lore TØP</span>
+                <button class="headerSpan headerSpanOpen"><svg class="menuButton" xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"
+                        focusable="false">
+                        <path d="M3,18V16H21v2H3Zm0-5V11H21v2H3ZM3,8V6H21V8H3Z" />
+                    </svg></button>
+                <div class="mainToolbar">
 
-                <div class="breadcrumbs">
-                    <p>Pagina / <a href="#" class="breadcrumbsLink">Inicio - Dema</a></p>
-                </div>
-                <div class="displayInfo">
-                    <p>Desktop - 1440px</p>
+                    <div class="breadcrumbs">
+                        <p>Pagina / <a href="#" class="breadcrumbsLink">Inicio - Dema</a></p>
+                    </div>
+                    <div class="displayInfo">
+                        <p>Desktop - 1440px</p>
+                    </div>
                 </div>
             </div>
             <!-- =====================================================================
@@ -158,14 +169,14 @@
                         <p class="hint">ARRASTRA PARA ROTAR · CLIC EN UNA TORRE · 1–9 · SCROLL PARA DESCENDER · E PARA
                             ESCAPAR</p>
                         <section>
-                <div class="bottomBar" aria-hidden="true">
-                    <span class="bottomBarSeg black"></span>
-                    <span class="bottomBarSeg red"></span>
-                    <span class="bottomBarSeg white"></span>
-                    <span class="bottomBarSeg cyan"></span>
-                    <span class="bottomBarSeg yellow"></span>
-                </div>
-            </section>
+                            <div class="bottomBar" aria-hidden="true">
+                                <span class="bottomBarSeg black"></span>
+                                <span class="bottomBarSeg red"></span>
+                                <span class="bottomBarSeg white"></span>
+                                <span class="bottomBarSeg cyan"></span>
+                                <span class="bottomBarSeg yellow"></span>
+                            </div>
+                        </section>
 
                         <!-- ---------- Panel de distrito (JS rellena los textos con id) ---------- -->
                         <aside class="panel" id="panel" aria-live="polite">
@@ -318,9 +329,10 @@
 
             <section class="archive">
                 <div class="archiveDescription">
-                    <p class="archiveKicker">Transmisión Interceptada</p>
-                    <h2 class="archiveTitle">¿Qué es este archivo?</h2>
-                    <p class="archiveText">Dema no es un lugar en un mapa convencional; es la representación física de
+                    <p class="archiveKicker kicker">Transmisión Interceptada</p>
+                    <h2 class="archiveTitle title">¿Qué es este archivo?</h2>
+                    <p class="archiveText text">Dema no es un lugar en un mapa convencional; es la representación física
+                        de
                         la depresión, la ansiedad y las inseguridades que habitan en la mente de Tyler Joseph. Este
                         archivo recopila años de transmisiones interceptadas, cartas ocultas en servidores prohibidos,
                         mapas rotados hacia el Este y evidencia visual extraída de cada videoclip para descifrar la
@@ -335,7 +347,11 @@
                     <article class="player">
                         <header class="playerHeader">
                             <p class="playerLog">Clancy_log_09</p>
-                            <img src="#" alt="Clancy log 09" class="playerImage">
+                            <svg class="playerX" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24"
+                                height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z" />
+                            </svg>
                         </header>
 
                         <div class="playerBody">
@@ -350,20 +366,24 @@
 
             <section class="context">
                 <div class="contextDescription">
-                    <p class="contextKicker">Contexto</p>
-                    <h2 class="contextTitle">¿Qué Es Dema?</h2>
-                    <p class="contextText">Dema es la ciudad capital del continente de Trench y el centro de toda la
+                    <p class="contextKicker kicker">Contexto</p>
+                    <h2 class="contextTitle title">¿Qué Es Dema?</h2>
+                    <p class="contextText text">Dema es la ciudad capital del continente de Trench y el centro de toda
+                        la
                         historia. Está rodeada por grandes murallas y dividida en nueve distritos, cada uno bajo el
                         control de uno de los Obispos.</p>
-                    <p class="contextText">Desde aquí se impone el vialismo, escapan Clancy y los Banditos, y comienza
+                    <p class="contextText text">Desde aquí se impone el vialismo, escapan Clancy y los Banditos, y
+                        comienza
                         el conflicto que conecta las eras de Blurryface, Trench, Scaled and Icy, Clancy y Breach.</p>
                 </div>
 
                 <div class="contextLocation">
                     <article class="locationDescription">
-                        <video class="locationVideo" loop controls muted autoplay lazy>
-                            <source src="https://youtu.be/92XVwY54h5k?si=s4PcFjgbtSWYax2a" type="video/mp4">
-                        </video>
+                            <iframe class="locationVideo"
+                                src="https://www.youtube.com/embed/hMAPyGoqQVw?si=AZZIvxnCVJpS6jrL"
+                                title="YouTube video player" frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                         <p class="locationTitle">Localización 01</p>
                         <h2 class="locationHeading">Dema / Continente De Trench</h2>
                         <p class="locationDescription">Capital · 9 Distritos · Acceso Restringido</p>
@@ -373,9 +393,10 @@
 
             <section class="discography">
                 <div class="discographyDescription">
-                    <p class="discographyKicker">02 / Novedades</p>
-                    <h2 class="discographyTitle">Últimas Señales</h2>
-                    <p class="discographyText">Pistas interceptadas, giros que nadie vio venir y piezas clave para armar
+                    <p class="discographyKicker kicker">Novedades</p>
+                    <h2 class="discographyTitle title">Últimas Señales</h2>
+                    <p class="discographyText text">Pistas interceptadas, giros que nadie vio venir y piezas clave para
+                        armar
                         el rompecabezas.</p>
                     <div class="discographyCards">
                         <div class="discographyCard">
@@ -408,8 +429,8 @@
 
             <section class="eras">
                 <div class="erasDescription">
-                    <p class="erasKicker">03 / Explorar</p>
-                    <h2 class="erasTitle">Entra por una Era</h2>
+                    <p class="erasKicker kicker">Explorar</p>
+                    <h2 class="erasTitle title">Entra por una Era</h2>
                     <div class="erasCards">
                         <div class="erasCard" href="#">
                             <p class="discographyCardSubtitle">01</p>

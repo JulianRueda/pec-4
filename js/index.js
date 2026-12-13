@@ -3,22 +3,23 @@
 //el tema light es ADD al html en su atributo
 //cuando activo el tema light me desactiva appearanceIsActive en dark 
 
-const whiteTheme = document.querySelector (`.appearanceButtonLight`)
-const darkTheme = document.querySelector (`.appearanceButtonDark`)
+const whiteTheme = document.querySelector(`.appearanceButtonLight`)
+const darkTheme = document.querySelector(`.appearanceButtonDark`)
 const htmlTheme = document.documentElement
 console.log(whiteTheme)
 console.log(htmlTheme)
 
-    function addWhiteTheme (){
-        
-        whiteTheme.addEventListener( `click`, (e)=>{
+function addWhiteTheme() {
+
+    whiteTheme.addEventListener(`click`, (e) => {
         console.log(`Haciendo CLICK en .appearanceButtonLight, para cambiar el tema`)
-        htmlTheme.setAttribute(`data-theme`,`light`)
+        htmlTheme.setAttribute(`data-theme`, `light`)
         whiteTheme.classList.add(`appearanceIsActive`)
         darkTheme.classList.remove(`appearanceIsActive`)
-        }
-    )}
-    addWhiteTheme()
+    }
+    )
+}
+addWhiteTheme()
 
 //cuando oprima el boton oscuro
 //el tema dark es ADD al html en su atributo
@@ -26,15 +27,16 @@ console.log(htmlTheme)
 
 console.log(darkTheme)
 
-    function addDarkTheme (){
-        darkTheme.addEventListener( `click`, (e)=>{
+function addDarkTheme() {
+    darkTheme.addEventListener(`click`, (e) => {
         console.log(`Haciendo CLICK en .appearanceButtonDark, para cambiar el tema`)
-        htmlTheme.setAttribute(`data-theme`,`dark`)
+        htmlTheme.setAttribute(`data-theme`, `dark`)
         darkTheme.classList.add(`appearanceIsActive`)
         whiteTheme.classList.remove(`appearanceIsActive`)
-        }
-    )}
-    addDarkTheme()
+    }
+    )
+}
+addDarkTheme()
 
 // cuando oprimo el boton hamburguesa 
 // toggle la clase isOpen
@@ -42,30 +44,34 @@ console.log(darkTheme)
 const menuButtonOpen = document.querySelector(`.headerSpanOpen`)
 const menuOpen = document.querySelector(`.sidebar`)
 
-  console.log(menuButtonOpen)
-  console.log(menuOpen)
+console.log(menuButtonOpen)
+console.log(menuOpen)
 
-  function menuBehaviorOpen (){
-        menuButtonOpen.addEventListener( `click`, (e)=>{
+function menuBehaviorOpen() {
+    menuButtonOpen.addEventListener(`click`, (e) => {
         console.log(`Haciendo CLICK en .headerSpan, pero estas cambiando el comportamiento del menu`)
         menuOpen.classList.toggle(`isOpen`)
-        }
-    )}
+    }
+    )
+}
 
-    menuBehaviorOpen()
+menuBehaviorOpen()
 // cuando oprimo el boton hamburguesa 
 // toggle la clase isOpen
 const menuButtonClose = document.querySelector(`.headerSpanClose`)
 const menuClose = document.querySelector(`.sidebar`)
 
-  console.log(menuButtonClose)
-  console.log(menuClose)
+console.log(menuButtonClose)
+console.log(menuClose)
 
-  function menuBehaviorClose (){
-        menuButtonClose.addEventListener( `click`, (e)=>{
+function menuBehaviorClose() {
+    menuButtonClose.addEventListener(`click`, (e) => {
         console.log(`Haciendo CLICK en .headerSpan, pero estas cambiando el comportamiento del menu`)
         menuClose.classList.toggle(`isOpen`)
-        }
-    )}
+    }
+    )
+}
 
-    menuBehaviorClose()
+menuBehaviorClose()
+
+
