@@ -53,7 +53,6 @@ Todas las páginas comparten el mismo hero 3D (`css/styles.css`, `js/config.js`,
 ```
 ## Estructura del proyecto
 
-```
 ├── index.html               # Inicio
 ├── archives.html            # Archivos de Dema
 ├── archives-document.html   # Documento individual
@@ -75,7 +74,7 @@ Todas las páginas comparten el mismo hero 3D (`css/styles.css`, `js/config.js`,
 ├── assets/                  # Iconos del menú
 ├── dema-hero-v5/            # Prototipo original del hero hecho con IA
 └── docs/                    # Capturas del diseño
-```
+
 ```
 
 ## Convención de desarrollo
