@@ -1,4 +1,4 @@
-
+`use strict`
 //cuando oprima el boton claro
 //el tema light es ADD al html en su atributo
 //cuando activo el tema light me desactiva appearanceIsActive en dark 
@@ -75,3 +75,29 @@ function menuBehaviorClose() {
 menuBehaviorClose()
 
 
+console.log (`js funciona`)
+
+const buttons = document.querySelectorAll(`.tabButton`)
+const textos = document.querySelectorAll(`.tabContent`)
+
+console.log(buttons)
+console.log(textos)
+
+buttons.forEach((_,i) =>{
+buttons[i].addEventListener( `click`, (e)=>{
+
+buttons.forEach((_,i)=>{
+    buttons[i].classList.remove(`isActive`)
+});
+
+ buttons[i].classList.add(`isActive`);
+
+textos.forEach((_,i) =>{
+textos[i].classList.remove(`isVisible`)
+});
+
+textos[i].classList.add(`isVisible`);
+
+});
+
+});

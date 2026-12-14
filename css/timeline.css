@@ -207,6 +207,29 @@ h1, h2, h3, h4, h5, h6 {
     height: 90vh;
 }
 
+.kicker {
+  color: var(--color-cyan-bright);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  font-weight: var(--font-weight-bold);
+  margin-top: 6rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-4xl);
+  line-height: var(--line-height-tight);
+  margin: 0;
+  padding-top: 0;
+}
+
+.text {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xl);
+  color: var(--color-text-secondary);
+  padding-right: 10%;
+}
+
 /* Header */
 .timelineHeader {
     margin-bottom: var(--space-6);
@@ -312,8 +335,8 @@ h1, h2, h3, h4, h5, h6 {
 .timelineItemYear {
     margin: 0 0 var(--space-3);
     font-family: var(--font-display);
-    font-size: var(--font-size-3xl, 2rem);
-    line-height: 1;
+    font-size: var(--font-size-3xl);
+    line-height: var(--line-height-tight);
 }
 
 .timelineItemCard {
@@ -334,37 +357,35 @@ h1, h2, h3, h4, h5, h6 {
 
 .timelineItemCardSubtitle {
     margin: 0 0 var(--space-4);
-    font-size: 0.7rem;
+    font-size: var(--font-size-base);
     text-transform: uppercase;
 }
 
 .timelineItemCardTitle {
     margin: 0 0 var(--space-3);
     font-family: var(--font-display);
-    font-size: 1rem;
+    font-size: var(--font-size-3xl);
     text-transform: uppercase;
 }
 
 .timelineItemCardParragraph {
-    margin: 0 0 4px;
-    font-size: 0.65rem;
-    line-height: 1.8;
+    margin: 0 0 var(--space-4);
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-relaxed);
 }
 
 .cardLink {
-    font-size: 0.6rem;
+    font-size:var(--font-size-lg);
     font-weight: 700;
     color: #f3f3f3;
     text-decoration: none;
+    margin: var(--space-3) 0;
 }
 
-.cardLink::after {
-    content: " ↗";
-    color: var(--color-cyan-bright);
-}
 
 .cardLink:hover {
     text-decoration: underline;
+    color: var(--color-cyan-bright);
 }
 
 /*responsive*/

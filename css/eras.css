@@ -4,6 +4,10 @@
   box-sizing: border-box;
 }
 
+html { 
+  scroll-behavior: smooth; 
+}
+
 html,
 body {
   margin: 0;
@@ -194,7 +198,6 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border: 0.25rem solid red;
 }
 
 
@@ -207,31 +210,198 @@ h1, h2, h3, h4, h5, h6 {
   justify-content: space-between;
   align-items: center;
   height: 90vh;
-  border: 0.25rem solid red;
 }
 
-.heroWelcome {
-  border: 0.25rem solid red;
+.kicker {
+  color: var(--color-cyan-bright);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  font-weight: var(--font-weight-bold);
+  margin-top: 6rem;
 }
 
-
-.mapPreview {
-  border: 0.25rem solid red;
+.title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-4xl);
+  line-height: var(--line-height-tight);
+  margin: 0;
+  padding-top: 0;
 }
 
+.text {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xl);
+  color: var(--color-text-secondary);
+  padding-right: 10%;
+}
 
-.erasDiscographyContainer{
+  
+.erasDiscographyLink {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.erasDiscographyContainer {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-  grid-row: 1;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
 }
+
+.erasDiscographyCard {
+  padding: var(--space-3);
+  background: #1c1c1c;
+  border: 1px solid #333;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+  color: var(--color-white);
+  font: inherit;    
+}
+
+.erasDiscographyCard:hover {
+  border-color: var(--color-red);
+  transform: translateY(-2px);
+}
+
+.tabButton.isActive {
+    background: var(--color-white);
+    color: var(--color-black);
+  }
+
+
+.erasDiscographyCardKicker {
+  text-align: start;
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--color-red);
+}
+
+
+.erasDiscographyCardImg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #222; /* shows while there's no image */
+  border: 1px solid #333;
+  margin-bottom: var(--space-4);
+}
+
+/* Title on the left, year on the right */
+.erasDiscographyCardTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.erasDiscographyCardYear {
+  font-family: inherit;
+  font-size: 0.7rem;
+  color: #888;
+}
+
+/* ===== Featured era ===== */
+
 
 .erasMainCardContainer {
   display: grid;
-  grid-template-columns: 1fr 2fr ;
-  grid-row: 1;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--space-8);
+  align-items: center;
+  margin: var(--space-8) 0;
+  padding: var(--space-6);
+  background: #1c1c1c;
+  border: 1px solid #333;
 }
 
+.erasMainCardImg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #222;
+  border: 1px solid #333;
+}
+
+.erasMainCardKicker {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--color-red);
+}
+
+.erasMainCardTitle {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, var(--font-size-4xl, 2.875rem));
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.erasMainCardParagraph {
+  margin: 0 0 var(--space-6);
+  max-width: 55ch;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.tabContent {
+  display: none;
+}
+
+.tabContent.isVisible {
+  display: inline-grid;
+  width: 96vw;
+ }
+
+
+/* Labels: Año, Paleta, Capítulos clave */
+.erasMainCardDescription h6 {
+  margin: var(--space-4) 0 4px;
+  font-family: inherit;
+  font-size: 0.6rem;
+  font-weight: 400;
+  color: #777;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.erasMainCardDescription h6 + p {
+  margin: 0;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .erasDiscographyContainer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .erasMainCardContainer {
+    grid-template-columns: 1fr;
+  }
+
+  .erasMainCardImage {
+    max-width: 360px;
+  }
+}
+
+@media (max-width: 600px) {
+  .erasDiscographyContainer {
+    grid-template-columns: 1fr;
+  }
+
+  .erasMainCardContainer {
+    padding: var(--space-4);
+  }
+}
 
 
 
