@@ -91,6 +91,31 @@ No se usan guiones, doble guion ni guiones bajos en los nombres de clases. La es
 
 Abre `index.html` en el navegador. 
 
+## Funcionalidades de `js/index.js`
+
+Script compartido por todas las páginas. Se carga en el `<head>` con `defer`, así que se ejecuta cuando el HTML ya está listo.
+
+### Tema claro / oscuro
+
+- Los botones `.appearanceButtonLight` y `.appearanceButtonDark` del menú lateral cambian el atributo `data-theme` del `<html>` a `light` o `dark`.
+- El CSS lee ese atributo (`[data-theme="light"]`) para cambiar los colores de la página.
+- El botón elegido recibe la clase `appearanceIsActive` y el otro la pierde, para marcar cuál está activo.
+- El hero con el minijuego se mantiene siempre en modo oscuro.
+
+### Menú lateral
+
+- El botón de abrir (`.headerSpanOpen`) y el de cerrar (`.headerSpanClose`) alternan la clase `isOpen` en `.sidebar`.
+- El CSS usa `isOpen` para deslizar el menú dentro y fuera de la pantalla con una transición.
+
+### Pestañas de las eras (`eras.html`)
+
+- Cada tarjeta de era (`.tabButton`) está vinculada por su posición a una sección de contenido (`.tabContent`): el botón 1 con la sección 1, el 2 con la 2, etc.
+- Al hacer clic en una tarjeta:
+  - se quita `isActive` de todas las tarjetas y se añade a la pulsada;
+  - se quita `isVisible` de todas las secciones y se añade a la que corresponde.
+- El CSS muestra solo la sección con `isVisible` y resalta la tarjeta con `isActive`.
+- Cada tarjeta es además un enlace (`#beforeBlurryface`, `#trench`…) que baja hasta su era con scroll suave.
+
 ## Bitácora
 
 De lo más reciente a lo más antiguo, según el historial de `main`.
