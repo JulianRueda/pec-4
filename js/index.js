@@ -75,7 +75,7 @@ function menuBehaviorClose() {
 menuBehaviorClose()
 
 
-console.log (`js funciona`)
+console.log(`js funciona`)
 
 const buttons = document.querySelectorAll(`.tabButton`)
 const textos = document.querySelectorAll(`.tabContent`)
@@ -83,21 +83,33 @@ const textos = document.querySelectorAll(`.tabContent`)
 console.log(buttons)
 console.log(textos)
 
-buttons.forEach((_,i) =>{
-buttons[i].addEventListener( `click`, (e)=>{
+buttons.forEach((_, i) => {
+    buttons[i].addEventListener(`click`, (e) => {
 
-buttons.forEach((_,i)=>{
-    buttons[i].classList.remove(`isActive`)
+        buttons.forEach((_, i) => {
+            buttons[i].classList.remove(`isActive`)
+        });
+
+        buttons[i].classList.add(`isActive`);
+
+        textos.forEach((_, i) => {
+            textos[i].classList.remove(`isVisible`)
+        });
+
+        textos[i].classList.add(`isVisible`);
+
+    });
+
 });
 
- buttons[i].classList.add(`isActive`);
 
-textos.forEach((_,i) =>{
-textos[i].classList.remove(`isVisible`)
-});
+const botonAudio = document.querySelector( `.playerButton`)
+const playerAudio = document.querySelector (`.playerAudio`) 
 
-textos[i].classList.add(`isVisible`);
+console.log(botonAudio)
+console.log(playerAudio)
 
-});
+botonAudio.addEventListener(`click` , (e) => {
+    playerAudio.play()
+})
 
-});

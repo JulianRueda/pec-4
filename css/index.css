@@ -569,10 +569,11 @@ p.locationDescription {
 .discographyCardImage {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   background: #000;
   margin-bottom: var(--space-3);
+  scale: 1.2;
 }
 
 .discographyCardTitle {
