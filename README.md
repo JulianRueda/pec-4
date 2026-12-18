@@ -40,7 +40,7 @@ flowchart LR
 ```
 ## Hero con minijuego
 
-Todas las páginas comparten el mismo hero 3D (`css/styles.css`, `js/config.js`, `js/main.js`), adaptado del prototipo `dema-hero-v5`.
+Todas las páginas comparten el mismo hero 3D (`css/styles.css`, `js/config.js`, `js/main.js`), adaptado del prototipo `dema-hero-v5`. ESTA HECHO CON IA.
 
 - Los scripts se cargan en el `<head>` con `defer`.
 - El hero se ve siempre en modo oscuro, aunque el resto de la página esté en tema claro.
