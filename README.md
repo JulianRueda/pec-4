@@ -38,22 +38,35 @@ flowchart LR
     Main --> Hero
     Main --> Secciones["Secciones de contenido"]
 ```
-## Hero con minijuego
+## Hero con minijuego ESTA HECHO CON IA.
 
-Todas las páginas comparten el mismo hero 3D (`css/styles.css`, `js/config.js`, `js/main.js`), adaptado del prototipo `dema-hero-v5`. ESTA HECHO CON IA.
+Todas las páginas comparten el mismo hero 3D (`css/styles.css`, `js/config.js`, `js/main.js`), adaptado del prototipo `dema-hero-v5`. 
 
 - Los scripts se cargan en el `<head>` con `defer`.
 - El hero se ve siempre en modo oscuro, aunque el resto de la página esté en tema claro.
 - El menú lateral usa la Popover API, por eso queda por encima del hero sin usar `z-index`.
 - Funciona en móvil con controles táctiles.
 - La sección "Los nueve obispos" solo está en el home, fuera del hero.
+- Link a la conversación: https://claude.ai/share/1e62f8ef-0bdd-44e3-9b9d-482952642224
+```
+## Elementos hecho con IA 
+
+├── index.html               # Inicio (El hero fue desarrollado entreramente por IA desde la linea 117 hasta la linea 399 y de la 583 a la 587)
+├── css/
+│   ├── styles.css           # Hero 3D con minijuego, compartido por todas las páginas (los estilos del hero tambien fueron desarrollados por IA en su totalidad por eso esta en un documento aparte )
+├── js/
+│   ├── config.js            # Configuración del hero (obispos, textos, colores) (desarrollado entero por IA)
+│   ├── main.js              # Lógica del hero 3D y del minijuego (desarrollado entero por IA)
+└── dema-hero-v5/            # Prototipo original del hero hecho con IA
+
+```
 
 ## Estructura del proyecto
 
 ```
 ## Estructura del proyecto
 
-├── index.html               # Inicio
+├── index.html               # Inicio (El hero fue desarrollado entreramente por IA desde la linea 117 hasta la linea 399 y de la 583 a la 587)
 ├── archives.html            # Archivos de Dema
 ├── archives-document.html   # Documento individual
 ├── characters.html          # Personajes y facciones
@@ -64,15 +77,15 @@ Todas las páginas comparten el mismo hero 3D (`css/styles.css`, `js/config.js`,
 ├── template-structure.html  # Plantilla base
 ├── css/
 │   ├── tokens.css           # Design tokens (colores, tipografía, espacios)
-│   ├── styles.css           # Hero 3D con minijuego, compartido por todas las páginas
+│   ├── styles.css           # Hero 3D con minijuego, compartido por todas las páginas (los estilos del hero tambien fueron desarrollados por IA en su totalidad por eso esta en un documento aparte )
 │   └── <página>.css         # Un CSS por página
 ├── js/
 │   ├── index.js             # Tema claro / oscuro y menú lateral
-│   ├── config.js            # Configuración del hero (obispos, textos, colores)
-│   ├── main.js              # Lógica del hero 3D y del minijuego
+│   ├── config.js            # Configuración del hero (obispos, textos, colores) (desarrollado entero por IA)
+│   ├── main.js              # Lógica del hero 3D y del minijuego (desarrollado entero por IA)
 │   └── archives.js          # Página de archivos
 ├── assets/                  # Iconos del menú
-├── dema-hero-v5/            # Prototipo original del hero hecho con IA
+├── dema-hero-v5/            # Prototipo original del hero hecho con IA (desarrollado entero por IA)
 └── docs/                    # Capturas del diseño
 
 ```
