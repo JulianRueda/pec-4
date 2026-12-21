@@ -53,7 +53,7 @@ function boot(){
   try { DEMA_MAIN(); }
   catch (err){
     console.error('[DEMA] Error al iniciar el hero:', err);
-    if (root) root.classList.add('ready', 'no3d');
+    if (root) root.classList.add('ready', 'no3D');
   }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
@@ -67,7 +67,7 @@ function DEMA_MAIN(){
    ===================================================================== */
 var ROOT = document.getElementById('dema-hero');   // contenedor del hero (estado y estilos)
 if (!ROOT){
-  console.error('[DEMA] No encuentro <div class="dema-hero" id="dema-hero">. Copia el bloque completo del index.html (desde "copia desde aquí" hasta "hasta aquí").');
+  console.error('[DEMA] No encuentro <div class="demaHero" id="dema-hero">. Copia el bloque completo del index.html (desde "copia desde aquí" hasta "hasta aquí").');
   return;
 }
 /* El .stage del hero es sticky y va después del <aside class="sidebar"> en el HTML,
@@ -84,7 +84,7 @@ if (!ROOT){
 var C = window.DEMA_CONFIG;
 if (!C){
   console.error('[DEMA] Falta js/config.js. Debe cargarse ANTES que js/main.js.');
-  ROOT.classList.add('ready', 'no3d');
+  ROOT.classList.add('ready', 'no3D');
   return;
 }
 var BISHOPS = C.bishops;
@@ -372,19 +372,19 @@ Geo.prototype.disc = function(cx,y,cz,r,n,col,e){
      PTS  → puntos brillantes (ventanas, ceniza, halos) con mezcla aditiva
      BEAM → haces de luz translúcidos (conos de focos, columnas)
    ===================================================================== */
-// 'body' es el contenedor .dema-hero: ahí se ponen las clases de estado (.ready, .game, .play…)
+// 'body' es el contenedor .demaHero: ahí se ponen las clases de estado (.ready, .game, .play…)
 var canvas = $('#dema'), stage = $('#stage'), hero = $('#hero'), body = ROOT;
 // Sin escenario, canvas o sección del hero no podemos dibujar: lo explicamos y salimos
 var fatal = REQUIRED.filter(function(sel){ return MISSING.indexOf(sel) >= 0; });
 if (fatal.length){
   console.error('[DEMA] Faltan elementos imprescindibles dentro de #dema-hero: ' + fatal.join(', ') + '. Copia el bloque HTML completo.');
-  body.classList.add('ready', 'no3d');
+  body.classList.add('ready', 'no3D');
   return;
 }
 var gl = null;
 try { gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' }) || canvas.getContext('experimental-webgl'); } catch (err) {}
 // Sin WebGL: mostramos el texto y un aviso, y salimos
-if (!gl){ body.classList.add('no3d'); setTimeout(function(){ body.classList.add('ready'); }, 300); return; }
+if (!gl){ body.classList.add('no3D'); setTimeout(function(){ body.classList.add('ready'); }, 300); return; }
 
 var PR = Math.min(window.devicePixelRatio || 1, C.render.maxPixelRatio);  // resolución del canvas
 var MAXPT = 64;                                                            // tamaño máximo de punto (se consulta abajo)
@@ -795,7 +795,7 @@ var labelsEl = $('#labels');
 // Crea la etiqueta HTML circular de cada torre
 towers.forEach(function(t, i){
   var b = BISHOPS[i], el = document.createElement('button');
-  el.className = 'tl c-' + b.c; el.innerHTML = b.id + '<em>' + b.name + '</em>'; el.setAttribute('aria-label', 'Torre ' + b.id + ', obispo ' + b.name);
+  el.className = 'tl c' + b.c.charAt(0).toUpperCase() + b.c.slice(1); el.innerHTML = b.id + '<em>' + b.name + '</em>'; el.setAttribute('aria-label', 'Torre ' + b.id + ', obispo ' + b.name);
   el.addEventListener('click', function(e){ e.stopPropagation(); select(i); });
   el.addEventListener('mouseenter', function(){ setHover(i); }); el.addEventListener('mouseleave', function(){ setHover(-1); });
   labelsEl.appendChild(el); t.label = el;
@@ -810,7 +810,7 @@ function select(i){
   selected = i; mode = 'focus';
   var t = towers[i], b = BISHOPS[i];
   thetaGoal = Math.atan2(Math.cos(t.a), Math.sin(t.a)) + .38;   // mirar la torre desde fuera, un poco en diagonal
-  body.classList.add('focus', 'has-sel');
+  body.classList.add('focus', 'hasSel');
   towers.forEach(function(tt, k){ tt.label.classList.toggle('active', k === i); });
   panel.style.setProperty('--pc', 'var(--' + b.c + ')');
   pName.textContent = 'TORRE ' + b.id + ' — ' + b.name;
@@ -821,7 +821,7 @@ function select(i){
 function deselect(){
   if (mode !== 'focus') return;
   selected = -1; mode = 'overview'; thetaGoal = null;
-  body.classList.remove('focus', 'has-sel');
+  body.classList.remove('focus', 'hasSel');
   towers.forEach(function(t){ t.label.classList.remove('active'); });
   panel.style.removeProperty('--pc'); pName.textContent = 'SELECCIONA UNA TORRE';
 }
@@ -843,7 +843,7 @@ function openBrief(){
   if (inGame()) return;
   deselect(); mode = 'brief';
   hero.scrollIntoView({ block: 'start' });                    // asegura que el hero ocupa la pantalla
-  document.documentElement.classList.add('dema-locked');      // bloquea el scroll de la página
+  document.documentElement.classList.add('demaLocked');      // bloquea el scroll de la página
   body.classList.add('game', 'brief'); body.classList.remove('won', 'play', 'near', 'caught');
   resetGame(false);
   setTimeout(function(){ $('#btnStart').focus({ preventScroll: true }); }, 50);
@@ -859,7 +859,7 @@ function abortGame(){
   mode = 'overview';
   body.classList.remove('game', 'brief', 'play', 'won', 'near', 'caught');
   joyEnd(); rotBtn = 0;
-  document.documentElement.classList.remove('dema-locked');
+  document.documentElement.classList.remove('demaLocked');
   userTheta = .42; msgEl.classList.remove('show');
 }
 function winGame(){
@@ -877,7 +877,7 @@ document.querySelectorAll('[data-abort]').forEach(function(b){ b.addEventListene
 $('#btnStart').addEventListener('click', startPlay);
 $('#btnNew').addEventListener('click', function(){ body.classList.remove('won'); resetGame(true); mode = 'brief'; body.classList.add('brief'); });
 /* ---------- Controles táctiles ----------
-   1) Detección: si el dispositivo es táctil, .dema-hero recibe la clase .touch
+   1) Detección: si el dispositivo es táctil, .demaHero recibe la clase .touch
       (eso muestra el joystick y los botones durante la partida, ver CSS §8).
    2) Joystick: cada dedo tiene su propio pointerId, así puedes mover con el pulgar
       izquierdo y girar la cámara arrastrando con el derecho a la vez.
@@ -938,7 +938,7 @@ runEl.addEventListener('click', function(){
 });
 
 // La ayuda táctil desaparece la primera vez que se usa el joystick
-var touchHint = $('.touch-hint');
+var touchHint = $('.touchHint');
 function hideTouchHint(){ if (touchHint) touchHint.classList.add('hide'); }
 
 // Vibración corta (solo Android; en iOS no hace nada)

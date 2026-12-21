@@ -142,21 +142,24 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Estulos de la barra lateral del menu  */
 
-.sidebar{
+.sidebar {
   background-color: var(--color-bg);
   border-right: 1px solid var(--color-chrome-border-subtle);
   padding: 20px;
   position: fixed;
   overflow-y: auto;
   transform: translateX(-300px);
+  visibility: hidden;
   height: 100dvh;
-  transition: all 0.5s ease;
+  transition: transform 0.5s ease, visibility 0s linear 0.5s;
   top: 0;
   left: 0;
 }
 
 .isOpen {
   transform: translateX(0px);
+  visibility: visible;
+  transition-delay: 0s;
 
 }
 

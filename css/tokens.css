@@ -57,6 +57,7 @@
   --font-size-4xl: 2.875rem;    /* 46px: títulos grandes */
   --font-size-5xl: 5rem;
   --font-size-display: 7.02rem; /* 112px: título del hero ("DEMA") */
+  --font-size-hero: 9.375rem;   /* 150px: título del hero en pantallas grandes */
 
   --line-height-display: 0.8;  /* line-height del título del hero */
   --line-height-tight: 1;      /* line-height de títulos grandes */

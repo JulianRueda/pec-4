@@ -117,8 +117,9 @@ Script compartido por todas las páginas. Se carga en el `<head>` con `defer`, a
 
 ### Menú lateral
 
-- El botón de abrir (`.headerSpanOpen`) y el de cerrar (`.headerSpanClose`) alternan la clase `isOpen` en `.sidebar`.
-- El CSS usa `isOpen` para deslizar el menú dentro y fuera de la pantalla con una transición.
+- El botón de abrir (`.headerSpanOpen`) muestra el menú; el de cerrar (`.headerSpanClose`) y la tecla `Escape` lo ocultan.
+- El estado del menú se refleja en `aria-expanded`; cuando está cerrado, sus controles no reciben el foco.
+- Los enlaces internos usan rutas relativas para funcionar tanto en local como en despliegues bajo una subruta.
 
 ### Pestañas de las eras (`eras.html`)
 

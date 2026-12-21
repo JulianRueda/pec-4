@@ -16,14 +16,14 @@
 
 <body>
     <div class="app">
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebar">
             <header class="sidebarHeader">
                 <div class="sidebarPrimary">
                     <div>
                         <div class="brand">
                             <div class="brandContainer">
                             <p class="brandKicker">Sidebarframes</p>
-                            <button class="headerSpan headerSpanClose"><img src="assets/close-menu.svg"></button>
+                            <button type="button" class="headerSpan headerSpanClose" aria-label="Cerrar men&#xFA;"><img src="assets/close-menu.svg"></button>
                             </div>
                             <h3 class="brandName">Lore TØP</h3>
                             <p class="brandMeta">Archivo Interactivo / V.02</p>
@@ -34,15 +34,15 @@
                         <nav class="menu" aria-label="Navegacion principal">
                             <h3 class="menuTitle">Menu</h3>
                             <ul class="menuList">
-                                <li class="menuItem"><a href="/index.html">Inicio - Dema</a></li>
-                                <li class="menuItem"><a href="/timeline.html">Linea de tiempo</a></li>
-                                <li class="menuItem"><a href="/archives.html">Archivos de Dema</a></li>
-                                <li class="menuItem"><a href="/dictionary.html">Diccionario del Lore</a></li>
-                                <li class="menuItem"><a href="/characters.html">Personajes y Facciones</a></li>
-                                <li class="menuItem"><a href="/eras.html">Eras de la historia</a></li>
-                                <li class="menuItem"><a href="#">Discografica completa</a></li>
-                                <li class="menuItem"><a href="/theories.html">Teorias</a></li>
-                                <li class="menuItem"><a href="#">Contacto</a></li>
+                                <li class="menuItem"><a href="index.html">Inicio - Dema</a></li>
+                                <li class="menuItem"><a href="timeline.html">Linea de tiempo</a></li>
+                                <li class="menuItem"><a href="archives.html">Archivos de Dema</a></li>
+                                <li class="menuItem"><a href="dictionary.html">Diccionario del Lore</a></li>
+                                <li class="menuItem"><a href="characters.html">Personajes y Facciones</a></li>
+                                <li class="menuItem"><a href="eras.html">Eras de la historia</a></li>
+                                <li class="menuItem"><a href="index.html#discography">Discografica completa</a></li>
+                                <li class="menuItem"><a href="theories.html">Teorias</a></li>
+                                <li class="menuItem"><a href="index.html#contact">Contacto</a></li>
                             </ul>
                         </nav>
 
@@ -67,17 +67,17 @@
 
         <main class="main">
             <span class="brandName">Lore TØP</span>
-            <button class="headerSpan headerSpanOpen"><img src="assets/open-menu.svg"></button>
+            <button type="button" class="headerSpan headerSpanOpen" aria-label="Abrir men&#xFA;" aria-expanded="false" aria-controls="sidebar"><img src="assets/open-menu.svg"></button>
             <div class="mainToolbar">
                 <div class="breadcrumbs">
-                    <p>Pagina / <a href="#" class="breadcrumbsLink">Inicio - Dema</a></p>
+                    <p>Pagina / <a href="index.html" class="breadcrumbsLink">Inicio - Dema</a></p>
                 </div>
                 <div class="displayInfo">
                     <p>Desktop - 1440px</p>
                 </div>
             </div>
 
-            <div class="dema-hero" id="dema-hero">
+            <div class="demaHero" id="dema-hero">
 
                 <!-- ============ HERO ============
      .hero es alto (230vh) para dar recorrido al scroll;
@@ -89,7 +89,7 @@
                         <div class="loader" aria-hidden="true">
                             <div class="ld">
                                 <p>DMA.ORG // <b>DESCIFRANDO EXPEDIENTE</b></p>
-                                <div class="ld-bar"><i></i></div>
+                                <div class="ldBar"><i></i></div>
                                 <p>CASO 15398642_14 · NIVEL DE ACCESO: RESTRINGIDO</p>
                             </div>
                         </div>
@@ -98,15 +98,15 @@
                         <canvas id="dema" tabindex="0" aria-label="Mapa 3D interactivo de la ciudad de DEMA"></canvas>
 
                         <!-- Capas de efectos visuales encima del 3D -->
-                        <div class="fx fx-shade"></div> <!-- oscurece la izquierda + viñeta -->
-                        <div class="fx fx-alarm"></div> <!-- brillo rojo de alarma -->
-                        <div class="fx fx-scan"></div> <!-- líneas de monitor -->
-                        <div class="fx fx-grain"></div> <!-- grano de película -->
+                        <div class="fx fxShade"></div> <!-- oscurece la izquierda + viñeta -->
+                        <div class="fx fxAlarm"></div> <!-- brillo rojo de alarma -->
+                        <div class="fx fxScan"></div> <!-- líneas de monitor -->
+                        <div class="fx fxGrain"></div> <!-- grano de película -->
 
                         <!-- Aquí JS inserta las etiquetas circulares 01–09 de las torres -->
                         <div id="labels"></div>
 
-                        <p class="no3d-msg">TU NAVEGADOR NO PERMITE WEBGL. EL MAPA 3D DE DEMA NO ESTÁ DISPONIBLE, PERO
+                        <p class="no3DMsg">TU NAVEGADOR NO PERMITE WEBGL. EL MAPA 3D DE DEMA NO ESTÁ DISPONIBLE, PERO
                             EL EXPEDIENTE SIGUE ABIERTO.</p>
 
                         <!-- ---------- Barra superior ---------- -->
@@ -118,7 +118,7 @@
                         <!-- ---------- Texto principal ----------
          Cada .reveal anima su <span> hijo al cargar; --d es el retardo. -->
                         <div class="intro">
-                            <div class="intro-in">
+                            <div class="introIn">
                                 <p class="case reveal"><span style="--d:.15s">CASO 15398642_14 // EXPEDIENTE
                                         DESCLASIFICADO DE DMA.ORG</span></p>
                                 <!-- Título: tokens --font-display y --font-size-display -->
@@ -131,7 +131,7 @@
                                         HASTA <em>BREACH</em>.</span></p>
                                 <div class="ctas reveal"><span style="--d:.62s">
                                         <!-- Cualquier elemento con data-escape abre el juego -->
-                                        <button class="btn btn-y" data-escape>INICIAR FUGA <kbd>E</kbd></button>
+                                        <button class="btn btnY" data-escape>INICIAR FUGA <kbd>E</kbd></button>
                                         <a class="btn" href="#obispos">LEER EXPEDIENTE →</a>
                                     </span></div>
                             </div>
@@ -143,7 +143,7 @@
                             <h2>LAS CALLES DE DEMA<br>SON UN LABERINTO.<br><span>HAY UNA SALIDA.</span></h2>
                             <p class="body">VIALISM DISEÑÓ LA CIUDAD PARA QUE NADIE LA ATRAVIESE. TRES CINTAS AMARILLAS
                                 ESCONDIDAS ABREN LA GRIETA DE LA MURALLA.</p>
-                            <div class="ctas"><button class="btn btn-y" data-escape>INICIAR FUGA <kbd>E</kbd></button>
+                            <div class="ctas"><button class="btn btnY" data-escape>INICIAR FUGA <kbd>E</kbd></button>
                             </div>
                         </div>
 
@@ -163,9 +163,9 @@
 
                         <!-- ---------- Panel de distrito (JS rellena los textos con id) ---------- -->
                         <aside class="panel" id="panel" aria-live="polite">
-                            <p class="p-label">DISTRITO SELECCIONADO</p>
-                            <p class="p-name" id="pName">SELECCIONA UNA TORRE</p>
-                            <div class="p-body">
+                            <p class="pLabel">DISTRITO SELECCIONADO</p>
+                            <p class="pName" id="pName">SELECCIONA UNA TORRE</p>
+                            <div class="pBody">
                                 <div>
                                     <dl>
                                         <div>
@@ -181,8 +181,8 @@
                                             <dd id="pSector">—</dd>
                                         </div>
                                     </dl>
-                                    <p class="p-note" id="pNote"></p>
-                                    <div class="p-actions">
+                                    <p class="pNote" id="pNote"></p>
+                                    <div class="pActions">
                                         <button id="pPrev" aria-label="Torre anterior">←</button>
                                         <button id="pBack" class="grow">VOLVER [ESC]</button>
                                         <button id="pNext" aria-label="Torre siguiente">→</button>
@@ -200,16 +200,7 @@
                                 <div class="stats" style="margin-top:12px">
                                     <!-- Un <i> por cinta. Si cambias el número de cintas en config.js, ajusta aquí también -->
                                     <div>
-                                        <p class="k">CINTAS</p>
-                                        <section>
-                                            <div class="bottomBar" aria-hidden="true">
-                                                <span class="bottomBarSeg black"></span>
-                                                <span class="bottomBarSeg red"></span>
-                                                <span class="bottomBarSeg white"></span>
-                                                <span class="bottomBarSeg cyan"></span>
-                                                <span class="bottomBarSeg yellow"></span>
-                                            </div>
-                                        </section>
+                                        <p class="k">CINTAS</p><div class="pips" id="pips"><i></i><i></i><i></i></div>
                                     </div>
                                     <div>
                                         <p class="k">TIEMPO</p>
@@ -219,17 +210,17 @@
                                         <p class="k">GRIETA</p>
                                         <p class="v" id="gapState">SELLADA</p>
                                     </div>
-                                    <div class="desk-only">
+                                    <div class="deskOnly">
                                         <p class="k">DETECCIONES</p>
                                         <p class="v" id="caughtN">0</p>
                                     </div>
                                 </div>
                             </div>
                             <!-- Minimapa: el canvas es 380×380 y se muestra a 190×190 (pantallas retina) -->
-                            <div class="box mapbox"><canvas id="minimap" width="380" height="380"
+                            <div class="box mapBox"><canvas id="minimap" width="380" height="380"
                                     aria-label="Minimapa del laberinto"></canvas></div>
                             <!-- Ayuda de teclado (se oculta en pantallas táctiles) -->
-                            <p class="keys-hint desk-only"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVER ·
+                            <p class="keysHint deskOnly"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVER ·
                                 <kbd>Q</kbd><kbd>E</kbd> GIRAR CÁMARA · <kbd>SHIFT</kbd> CORRER · <kbd>R</kbd> REINICIAR
                                 · <kbd>ESC</kbd> SALIR
                             </p>
@@ -239,21 +230,21 @@
                         <div class="msg" id="msg"></div>
 
                         <!-- ============ CONTROLES TÁCTILES ============
-         Solo se ven durante la partida en pantallas táctiles (clase .touch en .dema-hero).
+         Solo se ven durante la partida en pantallas táctiles (clase .touch en .demaHero).
          · Joystick (abajo a la izquierda): mueve al jugador. Si lo empujas hasta el borde, corre.
          · Botones (abajo a la derecha): girar cámara ⟲ ⟳ (mantener pulsado) y CORRER (activar/desactivar).
          · Arrastrar con el dedo en cualquier otra parte de la pantalla también gira la cámara. -->
-                        <div class="touchpad">
+                        <div class="touchPad">
                             <div class="joy" id="joy" role="application" aria-label="Joystick de movimiento">
-                                <span class="joy-ring"></span>
-                                <span class="joy-knob" id="joyKnob"></span>
+                                <span class="joyRing"></span>
+                                <span class="joyKnob" id="joyKnob"></span>
                             </div>
-                            <div class="touch-btns">
+                            <div class="touchBtns">
                                 <button id="rotL" aria-label="Girar cámara a la izquierda">⟲</button>
                                 <button id="btnRun" class="run" aria-pressed="false">CORRER</button>
                                 <button id="rotR" aria-label="Girar cámara a la derecha">⟳</button>
                             </div>
-                            <p class="touch-hint">JOYSTICK PARA MOVERTE · ARRASTRA LA PANTALLA PARA GIRAR</p>
+                            <p class="touchHint">JOYSTICK PARA MOVERTE · ARRASTRA LA PANTALLA PARA GIRAR</p>
                         </div>
 
                         <!-- Tarjeta de instrucciones -->
@@ -261,16 +252,16 @@
                             <p class="k">EXPEDIENTE DE FUGA // <b>NIVEL 1</b></p>
                             <h2>ESCAPA DEL<br><span>LABERINTO</span></h2>
                             <ol>
-                                <li><i>01</i><span>Recupera las <b class="c-y">3 cintas amarillas</b> escondidas en los
+                                <li><i>01</i><span>Recupera las <b class="cY">3 cintas amarillas</b> escondidas en los
                                         callejones sin salida. Sus haces de luz se ven por encima de los
                                         edificios.</span></li>
-                                <li><i>02</i><span>Evita los <b class="c-r">focos de los obispos</b>. Si te iluminan
+                                <li><i>02</i><span>Evita los <b class="cR">focos de los obispos</b>. Si te iluminan
                                         demasiado tiempo, vuelves al último punto de control.</span></li>
-                                <li><i>03</i><span>Con las tres cintas, la <b class="c-c">grieta de la muralla</b> se
+                                <li><i>03</i><span>Con las tres cintas, la <b class="cC">grieta de la muralla</b> se
                                         abre. El minimapa se revela a medida que exploras.</span></li>
                             </ol>
                             <!-- data-abort cierra el juego -->
-                            <div class="ctas"><button class="btn btn-y" id="btnStart">EMPEZAR
+                            <div class="ctas"><button class="btn btnY" id="btnStart">EMPEZAR
                                     <kbd>ENTER</kbd></button><button class="btn" data-abort>VOLVER</button></div>
                         </div>
 
@@ -294,12 +285,12 @@
                                     <p class="v" id="winCaught">0</p>
                                 </div>
                             </div>
-                            <div class="ctas"><button class="btn btn-y" id="btnNew">NUEVO LABERINTO</button><button
+                            <div class="ctas"><button class="btn btnY" id="btnNew">NUEVO LABERINTO</button><button
                                     class="btn" data-abort>VOLVER A DEMA</button></div>
                         </div>
                     </div>
                 </section>
-            </div><!-- /.dema-hero  … hasta aquí -->
+            </div><!-- /.demaHero  … hasta aquí -->
              <section>
                 <div class="bottomBar" aria-hidden="true">
                     <span class="bottomBarSeg black"></span>
@@ -439,11 +430,11 @@
             <div class="footerMenu">
                 <nav class="footerNav alignCenter">
                     <ul class="footerList">
-                        <li class="footerItem"><a href="/index.html">Inicio - Dema</a></li>
-                        <li class="footerItem"><a href="/archives.html">Archivos de Dema</a></li>
-                        <li class="footerItem"><a href="/eras.html">Eras de la historia</a></li>
-                        <li class="footerItem"><a href="/theories.html">Teorias</a></li>
-                        <li class="footerItem"><a href="#">Contacto</a></li>
+                        <li class="footerItem"><a href="index.html">Inicio - Dema</a></li>
+                        <li class="footerItem"><a href="archives.html">Archivos de Dema</a></li>
+                        <li class="footerItem"><a href="eras.html">Eras de la historia</a></li>
+                        <li class="footerItem"><a href="theories.html">Teorias</a></li>
+                        <li class="footerItem"><a href="index.html#contact">Contacto</a></li>
                     </ul>
                 </nav>
             </div>

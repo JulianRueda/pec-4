@@ -38,44 +38,56 @@ function addDarkTheme() {
 }
 addDarkTheme()
 
+// Valida en que tema esta la pagina y coloca la clase .appearanceIsActive en el boton correspondiente
+
+const esModoOscuro = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+console.log(`esModoOscuro`, esModoOscuro)
+
+function addIsActive() {
+if (esModoOscuro === true) {
+  darkTheme.classList.add(`appearanceIsActive`);
+  whiteTheme.classList.remove(`appearanceIsActive`)
+} else {
+  darkTheme.classList.remove(`appearanceIsActive`);
+  whiteTheme.classList.add(`appearanceIsActive`)
+}
+}
+
+console.log(addIsActive())
 // cuando oprimo el boton hamburguesa 
 // toggle la clase isOpen
 
 const menuButtonOpen = document.querySelector(`.headerSpanOpen`)
-const menuOpen = document.querySelector(`.sidebar`)
-
-console.log(menuButtonOpen)
-console.log(menuOpen)
-
-function menuBehaviorOpen() {
-    menuButtonOpen.addEventListener(`click`, (e) => {
-        console.log(`Haciendo CLICK en .headerSpan, pero estas cambiando el comportamiento del menu`)
-        menuOpen.classList.toggle(`isOpen`)
-    }
-    )
-}
-
-menuBehaviorOpen()
-// cuando oprimo el boton hamburguesa 
-// toggle la clase isOpen
 const menuButtonClose = document.querySelector(`.headerSpanClose`)
-const menuClose = document.querySelector(`.sidebar`)
+const sidebar = document.querySelector(`.sidebar`)
 
-console.log(menuButtonClose)
-console.log(menuClose)
-
-function menuBehaviorClose() {
-    menuButtonClose.addEventListener(`click`, (e) => {
-        console.log(`Haciendo CLICK en .headerSpan, pero estas cambiando el comportamiento del menu`)
-        menuClose.classList.toggle(`isOpen`)
+if (menuButtonOpen && menuButtonClose && sidebar) {
+    const setMenuOpen = (isOpen) => {
+        sidebar.classList.toggle(`isOpen`, isOpen)
+        menuButtonOpen.setAttribute(`aria-expanded`, String(isOpen))
     }
-    )
+
+    menuButtonOpen.addEventListener(`click`, () => {
+        setMenuOpen(!sidebar.classList.contains(`isOpen`))
+    })
+
+    menuButtonClose.addEventListener(`click`, () => {
+        setMenuOpen(false)
+        menuButtonOpen.focus()
+    })
+
+    document.addEventListener(`keydown`, (event) => {
+        if (event.key === `Escape` && sidebar.classList.contains(`isOpen`)) {
+            event.preventDefault()
+            event.stopPropagation()
+            setMenuOpen(false)
+            menuButtonOpen.focus()
+        }
+    })
 }
 
-menuBehaviorClose()
-
-
-console.log(`js funciona`)
+// cuando oprimo el boton de tabs oculta el contenido de los tabs y muestra el contenido del tab correspondiente al boton que oprimo
 
 const buttons = document.querySelectorAll(`.tabButton`)
 const textos = document.querySelectorAll(`.tabContent`)
@@ -102,14 +114,14 @@ buttons.forEach((_, i) => {
 
 });
 
+// cuando oprimo el boton de audio reproduce el audio
 
-const botonAudio = document.querySelector( `.playerButton`)
-const playerAudio = document.querySelector (`.playerAudio`) 
+const botonAudio = document.querySelector(`.playerButton`)
+const playerAudio = document.querySelector(`.playerAudio`)
 
-console.log(botonAudio)
-console.log(playerAudio)
-
-botonAudio.addEventListener(`click` , (e) => {
-    playerAudio.play()
-})
+if (botonAudio && playerAudio) {
+    botonAudio.addEventListener(`click`, () => {
+        playerAudio.play()
+    })
+}
 
