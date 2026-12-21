@@ -134,20 +134,40 @@ Script compartido por todas las páginas. Se carga en el `<head>` con `defer`, a
 
 De lo más reciente a lo más antiguo, según el historial de `main`.
 
+### 2026-12-21
+
+- Eliminé el hero en varias páginas, ajusté estilos y actualicé el menú.
+- Añadí imágenes, el icono de la página y estilos basados en el reset CSS. (`0b0bb1a`)
+
+### 2026-12-18
+
+- README: notas sobre qué partes del proyecto se desarrollaron con IA (hero 3D y estructura). (`0d93e3f`, `c78e5ad`)
+
+### 2026-12-16
+
+- Añadí imágenes (faltan los atributos `alt`) y empecé el código del reproductor. (`f35e4ee`)
+- Cambios en el reset CSS. (`7fb2f15`)
+
+### 2026-12-14
+
+- JavaScript: tabs de Eras, tema claro/oscuro y menú lateral. Estilos de Eras y Timeline, y cambios en clases CSS. (`2538e98`)
+- README: funcionalidades de `js/index.js` y formato de la estructura del proyecto. (`96c0051`, `558d7e4`)
+
 ### 2026-12-13
 
-- Página de Archivos: buscador, tarjetas de expedientes, paginación y responsive. (`335d30e`)
-- Home terminado: reproductor del log, ubicación con video, discografía, eras y responsive de cada sección; ajustes en `tokens.css`. (`c8b7068`)
+- Index terminado, con detalles del apartado de Archivos. (`c8b7068`)
+- CSS y responsive de Archivos; estilos de Archivo-documento y Timeline. (`335d30e`, `63eee79`)
+- README: hero 3D con minijuego y estructura del proyecto. (`6b8a5cf`)
 
 ### 2026-12-12
 
-- Correcciones del funcionamiento del header. (`c3077f7`)
-- Nuevo hero 3D con minijuego en todas las páginas, con su CSS y JS compartidos; se reemplazaron los prototipos anteriores por `dema-hero-v5`. (`412a84d`)
+- Nuevo hero 3D con minijuego, añadido a todos los HTML con su JS y CSS (desarrollado con IA). (`412a84d`)
+- Correcciones en el funcionamiento del header. (`c3077f7`)
 
 ### 2026-12-07
 
-- Actualización de los HTML para el responsive y el menú. (`b9623ff`)
-- Menú lateral con botones de abrir y cerrar, selector de tema claro / oscuro en `js/index.js`, estilos responsive y header para móvil. (`64673fd`)
+- Menú lateral con botones de abrir y cerrar y selector de tema en `js/index.js`; primeros estilos responsive y header móvil. (`64673fd`)
+- Actualización de los HTML para el menú y el responsive. (`b9623ff`)
 
 ### 2026-12-06
 
