@@ -1336,7 +1336,7 @@ html.demaLocked body {
   }
 
   .demaHero .title {
-    font-size: var(--font-size-hero);
+    font-size: min(var(--font-size-hero), 22vw);
   }
 
   .demaHero .lead {
