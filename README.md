@@ -41,9 +41,9 @@ flowchart LR
 
 ## Hero con minijuego (hecho con IA)
 
-El hero 3D (`css/styles.css`, `js/config.js`, `js/main.js`), adaptado del prototipo `dema-hero-v5`, está en `index.html`, `characters.html` y `dictionary.html`. Las demás páginas cargan los mismos archivos, pero no tienen hero y el script no hace nada en ellas.
+El hero 3D solo está en `index.html`, que es la única página que carga sus archivos (`css/styles.css`, `js/config.js` y `js/main.js`). El resto de páginas no los cargan.
 
-- Los scripts se cargan en el `<head>` con `defer`.
+- Los scripts se cargan en el `<head>` de `index.html` con `defer`.
 - El hero se ve siempre en modo oscuro, aunque el resto de la página esté en tema claro.
 - El menú lateral usa la Popover API, por eso queda por encima del hero sin usar `z-index`.
 - Funciona en móvil con controles táctiles.
@@ -59,8 +59,8 @@ El hero 3D (`css/styles.css`, `js/config.js`, `js/main.js`), adaptado del protot
 | `css/styles.css` | Estilos del hero 3D y del minijuego (por eso está en una hoja aparte) |
 | `js/config.js` | Configuración del hero: obispos, textos, colores, ciudad, cámara, dificultad y rendimiento |
 | `js/main.js` | Motor 3D (WebGL), laberinto, minijuego e interacción |
-| `dema-hero-v5/` | Prototipo original del hero, carpeta completa |
-| `.claude/launch.json` | Configuración del servidor local que usó la IA para probar la web (no forma parte de la web) |
+
+El hero salió de un prototipo hecho con IA (`dema-hero-v5/`), que eliminé del repositorio el 2026-12-23 junto con su `.zip`.
 
 ### Partes de archivos
 
@@ -68,12 +68,10 @@ El hero 3D (`css/styles.css`, `js/config.js`, `js/main.js`), adaptado del protot
 |---|---|---|
 | `index.html` | 118–400 | Bloque del hero (`<div class="demaHero" id="dema-hero">`) |
 | `index.html` | 582–590 | Sección "Los nueve obispos" (`<section class="next">`), la rellena `main.js` |
-| `characters.html` | 80–293 | Copia del bloque del hero |
-| `dictionary.html` | 80–293 | Copia del bloque del hero |
 
 ### Cambios de la IA en esos archivos (2026-12-23)
 
-Solo se tocaron `css/styles.css`, `js/config.js`, `js/main.js` y `dema-hero-v5/css/styles.css`:
+Solo se tocaron `css/styles.css`, `js/config.js` y `js/main.js`:
 
 - **Resolución adaptativa:** si el hero va a menos de ~40 fps, el canvas baja de resolución solo. Se ajusta en `js/config.js` → `render.adaptive` y `render.minPixelRatio`.
 - **Pausa fuera de pantalla:** cuando el hero no se ve, además del 3D se paran las animaciones CSS (clase `.paused` y variable `--dh-play`) y el reloj.
@@ -87,15 +85,15 @@ Solo se tocaron `css/styles.css`, `js/config.js`, `js/main.js` y `dema-hero-v5/c
 ├── index.html               # Inicio (el hero fue desarrollado enteramente por IA: líneas 118–400 y 582–590)
 ├── archives.html            # Archivos de Dema
 ├── archives-document.html   # Documento individual
-├── characters.html          # Personajes y facciones (incluye una copia del hero hecho con IA: líneas 80–293)
-├── dictionary.html          # Diccionario del lore (incluye una copia del hero hecho con IA: líneas 80–293)
+├── characters.html          # Personajes y facciones
+├── dictionary.html          # Diccionario del lore
 ├── eras.html                # Eras de la historia
 ├── timeline.html            # Línea de tiempo
 ├── theories.html            # Teorías
 ├── template-structure.html  # Plantilla base
 ├── css/
 │   ├── tokens.css           # Design tokens (colores, tipografía, espacios)
-│   ├── styles.css           # Hero 3D con minijuego (los estilos del hero también fueron desarrollados por IA en su totalidad, por eso está en un documento aparte)
+│   ├── styles.css           # Hero 3D con minijuego, solo lo carga index.html (los estilos del hero también fueron desarrollados por IA en su totalidad, por eso está en un documento aparte)
 │   └── <página>.css         # Un CSS por página
 ├── js/
 │   ├── index.js             # Tema claro / oscuro y menú lateral
@@ -103,7 +101,6 @@ Solo se tocaron `css/styles.css`, `js/config.js`, `js/main.js` y `dema-hero-v5/c
 │   ├── main.js              # Lógica del hero 3D y del minijuego (desarrollado entero por IA)
 │   └── archives.js          # Página de archivos (pendiente, de momento vacío)
 ├── assets/                  # Imágenes .webp de la web, iconos del menú e icono de la página
-├── dema-hero-v5/            # Prototipo original del hero hecho con IA (desarrollado entero por IA)
 └── docs/                    # Capturas del diseño
 
 ```
@@ -154,13 +151,20 @@ De lo más reciente a lo más antiguo, según el historial de `main`.
 
 ### 2026-12-23
 
-- Hero optimizado con IA (resolución adaptativa, pausa fuera de pantalla, sin errores en páginas sin hero) y sin `!important` en el código hecho con IA.
-- README: lista detallada de los archivos y líneas hechos con IA.
+- El hero queda solo en `index.html`: quité su bloque de `characters.html` y `dictionary.html`, y en el resto de páginas dejé de cargar `css/styles.css`, `js/config.js` y `js/main.js`.
+- Hero optimizado con IA para móviles (resolución adaptativa, pausa fuera de pantalla, sin errores en páginas sin hero) y sin `!important` en el código hecho con IA. (`cbef89a`)
+- Eliminé la carpeta de pruebas del hero `dema-hero-v5/` y su `.zip`. (`cbef89a`)
+- README: lista detallada de los archivos y líneas hechos con IA. (`cbef89a`)
+
+### 2026-12-22
+
+- Cambié el tamaño del título del hero. (`3151ce4`)
 
 ### 2026-12-21
 
 - Eliminé el hero en varias páginas, ajusté estilos y actualicé el menú.
 - Añadí imágenes, el icono de la página y estilos basados en el reset CSS. (`0b0bb1a`)
+- README: cambios recientes del proyecto. (`45138ca`)
 
 ### 2026-12-18
 
