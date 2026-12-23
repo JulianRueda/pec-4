@@ -337,6 +337,10 @@
               </p>
             </div>
 
+            <!-- Botón para salir de la partida en pantallas táctiles (en escritorio: [ESC]).
+                 data-abort hace que main.js lo conecte con abortGame(). -->
+            <button class="touchExit caps" data-abort aria-label="Salir del juego"><b aria-hidden="true">✕</b> Salir</button>
+
             <!-- Tarjeta de instrucciones -->
             <div class="card" id="brief" role="dialog" aria-label="Instrucciones de la fuga">
               <p class="k caps">Expediente de Fuga // <b>Nivel 1</b></p>

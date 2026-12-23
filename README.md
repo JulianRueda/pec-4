@@ -66,8 +66,8 @@ El hero salió de un prototipo hecho con IA (`dema-hero-v5/`), que eliminé del 
 
 | Archivo | Líneas | Qué es |
 |---|---|---|
-| `index.html` | 118–400 | Bloque del hero (`<div class="demaHero" id="dema-hero">`) |
-| `index.html` | 582–590 | Sección "Los nueve obispos" (`<section class="next">`), la rellena `main.js` |
+| `index.html` | 118–404 | Bloque del hero (`<div class="demaHero" id="dema-hero">`) |
+| `index.html` | 586–594 | Sección "Los nueve obispos" (`<section class="next">`), la rellena `main.js` |
 
 ### Cambios de la IA en esos archivos (2026-12-23)
 
@@ -79,10 +79,19 @@ Solo se tocaron `css/styles.css`, `js/config.js` y `js/main.js`:
 - **Pantallas de 120/144 Hz:** la ceniza y el brillo de las torres van a la misma velocidad que a 60 Hz.
 - **Sin `!important`:** se quitaron todos y se resolvió con especificidad y orden de las reglas.
 
+### Cambios de la IA para móvil (2026-12-23)
+
+Se tocaron `css/styles.css`, `js/main.js` y el bloque del hero de `index.html`:
+
+- **Controles táctiles más grandes:** en móvil crecen con el ancho del hero (joystick de 96 a 140px, botones de 46 a 60px) y caben en una fila desde 320px; en tablets táctiles, joystick de 150px y botones de 60px.
+- **Botón SALIR:** arriba a la derecha, solo en pantallas táctiles y durante la partida (en escritorio se sale con `[ESC]`). Usa `data-abort`, como los botones "Volver".
+- **Minimapa cuadrado en móvil:** ya no se estira en óvalo; mide de 96 a 120px según el ancho.
+- **Controles fuera de la pantalla:** al entrar al juego en móvil, el scroll se quedaba corto (por el `scroll-behavior: smooth` de la página y el `.stage` sticky) y el joystick quedaba por debajo del borde. Ahora el hero se coloca exactamente arriba antes de bloquear el scroll.
+
 ## Estructura del proyecto
 
 ```
-├── index.html               # Inicio (el hero fue desarrollado enteramente por IA: líneas 118–400 y 582–590)
+├── index.html               # Inicio (el hero fue desarrollado enteramente por IA: líneas 118–404 y 586–594)
 ├── archives.html            # Archivos de Dema
 ├── archives-document.html   # Documento individual
 ├── characters.html          # Personajes y facciones
@@ -151,6 +160,7 @@ De lo más reciente a lo más antiguo, según el historial de `main`.
 
 ### 2026-12-23
 
+- Hero en móvil (con IA): controles táctiles más grandes, botón SALIR durante la partida, minimapa sin estirar y arreglo de los controles que quedaban fuera de la pantalla.
 - El hero queda solo en `index.html`: quité su bloque de `characters.html` y `dictionary.html`, y en el resto de páginas dejé de cargar `css/styles.css`, `js/config.js` y `js/main.js`.
 - Hero optimizado con IA para móviles (resolución adaptativa, pausa fuera de pantalla, sin errores en páginas sin hero) y sin `!important` en el código hecho con IA. (`cbef89a`)
 - Eliminé la carpeta de pruebas del hero `dema-hero-v5/` y su `.zip`. (`cbef89a`)

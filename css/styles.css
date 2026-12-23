@@ -1014,7 +1014,7 @@ html.demaLocked body {
 
 /* Joystick: aro exterior + mando que sigue al dedo (JS mueve .joyKnob con transform) */
 .demaHero .joy {
-  --joy-size: 132px;
+  --joy-size: 150px;
   position: relative;
   width: var(--joy-size);
   height: var(--joy-size);
@@ -1046,9 +1046,10 @@ html.demaLocked body {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 54px;
-  height: 54px;
-  margin: -27px 0 0 -27px;
+  /* el mando crece con el joystick: ~41% de su tamaño */
+  width: calc(var(--joy-size) * .41);
+  height: calc(var(--joy-size) * .41);
+  margin: calc(var(--joy-size) * -.205) 0 0 calc(var(--joy-size) * -.205);
   border-radius: var(--radius-full, 50%);
   background: var(--dh-yellow);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--dh-yellow) 25%, transparent), 0 0 24px color-mix(in srgb, var(--dh-yellow) 60%, transparent);
@@ -1079,8 +1080,8 @@ html.demaLocked body {
 }
 
 .demaHero .touchBtns button {
-  min-width: 52px;
-  height: 52px;
+  min-width: 60px;
+  height: 60px;
   padding: 0 var(--space-3, 12px);
   touch-action: manipulation;
   border: var(--border-width-thin, 1px) solid var(--dh-border);
@@ -1096,7 +1097,7 @@ html.demaLocked body {
 }
 
 .demaHero .touchBtns .run {
-  font-size: var(--font-size-2xs, .5rem);
+  font-size: var(--font-size-sm, .625rem);
   letter-spacing: var(--letter-spacing-wider, .12em)
 }
 
@@ -1119,6 +1120,48 @@ html.demaLocked body {
 
 .demaHero .touchHint.hide {
   opacity: 0
+}
+
+/* Botón SALIR: arriba a la derecha, solo en táctil y durante la partida
+   (en escritorio se sale con [ESC]). Lleva data-abort, así que main.js
+   lo conecta solo con abortGame(). */
+.demaHero .touchExit {
+  display: none;
+  position: absolute;
+  top: max(var(--space-4, 16px), env(safe-area-inset-top));
+  right: max(var(--dh-pad), env(safe-area-inset-right));
+  z-index: 8;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  height: 48px;
+  padding: 0 var(--space-4, 16px);
+  touch-action: manipulation;
+  border: var(--border-width-medium, 2px) solid var(--dh-red);
+  background: var(--dh-overlay);
+  color: var(--dh-text);
+  font: var(--font-weight-black, 900) var(--font-size-sm, .625rem)/1 var(--dh-body);
+  letter-spacing: var(--letter-spacing-wider, .12em);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px)
+}
+
+.demaHero .touchExit b {
+  font-size: var(--font-size-xl, 1.125rem);
+  font-weight: inherit;
+  color: var(--dh-red)
+}
+
+.demaHero .touchExit:active {
+  background: var(--dh-red);
+  color: var(--dh-white)
+}
+
+.demaHero .touchExit:active b {
+  color: var(--dh-white)
+}
+
+.demaHero.touch.play .touchExit {
+  display: flex
 }
 
 /* En táctil: fuera la ayuda de teclado y el mensaje sube para no chocar con los controles */
@@ -1411,9 +1454,16 @@ html.demaLocked body {
     font-size: var(--font-size-lg, 1rem)
   }
 
+  /* Minimapa siempre cuadrado: la caja no se encoge (si se encogía, el canvas
+     quedaba más estrecho que alto y el círculo se veía como un óvalo) */
+  .demaHero .mapBox {
+    flex-shrink: 0
+  }
+
   .demaHero #minimap {
     width: 120px;
-    height: 120px
+    height: auto;
+    aspect-ratio: 1
   }
 
   .demaHero .deskOnly {
@@ -1448,9 +1498,40 @@ html.demaLocked body {
   }
 
   .demaHero .touchBtns button {
-    min-width: 44px;
-    height: 44px;
-    padding: 0 6px
+    min-width: 46px;
+    height: 46px;
+    padding: 0 4px
+  }
+
+  /* Los controles crecen con el ancho del hero (no de la pantalla, porque tu
+     página le pone márgenes). 1cqi = 1% del ancho de .stage.
+     Joystick: de 96px a 140px · botones: de 46px a 60px.
+     Caben en la misma fila desde una pantalla de 320px.
+     Navegadores sin cqi: se quedan con los tamaños fijos de arriba. */
+  @supports (width: 1cqi) {
+    .demaHero .stage {
+      container-type: inline-size
+    }
+
+    .demaHero .joy {
+      --joy-size: clamp(96px, 34cqi, 140px)
+    }
+
+    .demaHero .touchBtns button {
+      min-width: clamp(46px, 16cqi, 60px);
+      height: clamp(46px, 16cqi, 60px)
+    }
+
+    /* Minimapa: de 96px a 120px según el ancho del hero, para dejar sitio a las estadísticas */
+    .demaHero #minimap {
+      width: clamp(96px, 32cqi, 120px)
+    }
+  }
+
+  .demaHero .touchExit {
+    top: max(var(--space-3, 12px), env(safe-area-inset-top));
+    right: max(var(--space-3, 12px), env(safe-area-inset-right));
+    height: 42px
   }
 
   .demaHero .msg {

@@ -843,10 +843,25 @@ var msgEl = $('#msg'), msgT = 0;
 // Muestra un mensaje temporal (rojo si red = true)
 function say(text, red){ msgEl.textContent = text; msgEl.classList.toggle('red', !!red); msgEl.classList.add('show'); msgT = 2.8; }
 
+/* Coloca el hero justo en lo alto de la pantalla antes de bloquear el scroll.
+   · Se calcula la posición exacta en vez de usar scrollIntoView: con el .stage
+     sticky, en móvil scrollIntoView se quedaba corto o se pasaba, y los
+     controles táctiles quedaban fuera de la pantalla.
+   · 'instant' porque si la página usa scroll-behavior: smooth, el bloqueo de
+     scroll (demaLocked) cortaría la animación a mitad.
+   · stage.scrollTop = 0: el .stage tiene overflow hidden, pero el navegador
+     puede desplazarlo por dentro (al enfocar un botón, por ejemplo). */
+function showHeroFull(){
+  var top = hero.getBoundingClientRect().top + window.pageYOffset;
+  window.scrollTo({ top: top, behavior: 'instant' });
+  if (Math.abs(hero.getBoundingClientRect().top) > 2) hero.scrollIntoView({ block: 'start', behavior: 'instant' });   // por si tu página usa otro contenedor de scroll
+  stage.scrollTop = 0;
+}
+
 function openBrief(){
   if (inGame()) return;
   deselect(); mode = 'brief';
-  hero.scrollIntoView({ block: 'start' });                    // asegura que el hero ocupa la pantalla
+  showHeroFull();
   document.documentElement.classList.add('demaLocked');      // bloquea el scroll de la página
   body.classList.add('game', 'brief'); body.classList.remove('won', 'play', 'near', 'caught');
   resetGame(false);
