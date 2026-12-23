@@ -128,6 +128,8 @@ window.DEMA_CONFIG = {
      ------------------------------------------------------------------- */
   render: {
     maxPixelRatio: 1.75,      // bájalo a 1 si va lento en pantallas retina
+    adaptive: true,           // si va a menos de ~40 fps, baja la resolución sola (false = desactivado)
+    minPixelRatio: 1,         // hasta dónde puede bajar la resolución adaptativa
     ashParticles: 1400        // partículas de ceniza (se reducen solas con "reducir movimiento")
   }
 };

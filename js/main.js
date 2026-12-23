@@ -50,6 +50,9 @@
    --------------------------------------------------------------------- */
 function boot(){
   var root = document.getElementById('dema-hero');
+  // Las páginas sin hero también cargan este archivo: ahí no hacemos nada
+  // (ni WebGL, ni reloj, ni errores en la consola).
+  if (!root) return;
   try { DEMA_MAIN(); }
   catch (err){
     console.error('[DEMA] Error al iniciar el hero:', err);
@@ -238,7 +241,8 @@ if (roster) BISHOPS.forEach(function(b, i){
 
 // Reloj de la barra superior
 var clockEl = $('#clock');
-setInterval(function(){ clockEl.textContent = new Date().toLocaleTimeString('es-ES', { hour12: false }); }, 1000);
+// ("running" se define en §15; mientras el hero está fuera de pantalla no se actualiza)
+setInterval(function(){ if (running === false) return; clockEl.textContent = new Date().toLocaleTimeString('es-ES', { hour12: false }); }, 1000);
 
 /* =====================================================================
    §5  LABERINTO POLAR
@@ -1086,9 +1090,32 @@ function resize(){
 }
 window.addEventListener('resize', resize); resize();
 
-// Si el hero no está en pantalla, no dibujamos (ahorra batería)
+// Si el hero no está en pantalla, no dibujamos (ahorra batería).
+// La clase .paused congela también las animaciones CSS del hero (sección 12 de styles.css).
 var running = true;
-if ('IntersectionObserver' in window) new IntersectionObserver(function(en){ running = en[0].isIntersecting; }).observe(stage);
+if ('IntersectionObserver' in window) new IntersectionObserver(function(en){
+  running = en[0].isIntersecting;
+  ROOT.classList.toggle('paused', !running);
+}).observe(stage);
+
+/* Resolución adaptativa: si el equipo no llega a ~40 fps de forma sostenida,
+   bajamos la resolución del canvas por pasos (hasta render.minPixelRatio).
+   Es lo que más pesa en la GPU (16 luces por píxel). Solo baja, nunca sube,
+   para que la imagen no esté cambiando de nitidez. */
+var adapt = { on: C.render.adaptive !== false, min: C.render.minPixelRatio || 1, n: 0, sum: 0, warm: 1.5 };
+function adaptResolution(rawDt){
+  if (!adapt.on || PR <= adapt.min) return;
+  if (adapt.warm > 0){ adapt.warm -= rawDt; return; }          // ignoramos el arranque (subida de texturas)
+  if (rawDt > .25){ adapt.n = adapt.sum = 0; return; }          // pausa larga (pestaña oculta, etc.): no cuenta
+  adapt.sum += rawDt; adapt.n++;
+  if (adapt.n < 90) return;
+  var avg = adapt.sum / adapt.n; adapt.n = adapt.sum = 0;
+  if (avg > 1 / 40){
+    PR = Math.max(adapt.min, PR - .25); resize();
+    adapt.warm = .5;                                            // damos medio segundo para estabilizar
+    if (DEBUG) console.info('[DEMA] Resolución adaptativa: pixelRatio → ' + PR + ' (media ' + (avg * 1000).toFixed(1) + ' ms/frame)');
+  }
+}
 
 // Proyecta un punto 3D a píxeles de pantalla → [x, y, ndcX, ndcY] o null si está detrás
 function project(x, y, z){
@@ -1154,6 +1181,8 @@ function drawMinimap(fx, fz){
    §17 ACTUALIZACIÓN POR FRAME (lógica, sin dibujar)
    ===================================================================== */
 var last = performance.now(), time = 0, ready = false, hudT = 0;
+var frameDt = 1 / 60;        // duración del último frame (la usa render() para la ceniza y el brillo de torres)
+var lastP = '';              // último valor escrito en --p (evita recalcular estilos si no cambia)
 // Luces puntuales para el shader LIT (posición, color×intensidad, radio)
 var lightPos = new Float32Array(NL * 3), lightCol = new Float32Array(NL * 3), lightR = new Float32Array(NL);
 function setLight(i, x, y, z, c, k, r){ lightPos[i*3] = x; lightPos[i*3+1] = y; lightPos[i*3+2] = z; lightCol[i*3] = c[0]*k; lightCol[i*3+1] = c[1]*k; lightCol[i*3+2] = c[2]*k; lightR[i] = r; }
@@ -1164,9 +1193,15 @@ function update(dt){
   var p = clamp(-hr.top / Math.max(1, hr.height - window.innerHeight), 0, 1);
   if (inGame()) p = 0;
   sp = damp(sp, p, 6, dt);
-  stage.style.setProperty('--p', sp.toFixed(4));
-  stage.style.setProperty('--p2', clamp((sp - .42) / .3, 0, 1).toFixed(4));   // la capa 2 aparece entre 42% y 72%
-  stage.classList.toggle('scrolled', sp > .35);
+  // Solo tocamos el CSS cuando el valor cambia: así el navegador no recalcula
+  // los estilos del hero en cada frame mientras no haces scroll.
+  var pTxt = sp.toFixed(4);
+  if (pTxt !== lastP){
+    lastP = pTxt;
+    stage.style.setProperty('--p', pTxt);
+    stage.style.setProperty('--p2', clamp((sp - .42) / .3, 0, 1).toFixed(4));   // la capa 2 aparece entre 42% y 72%
+    stage.classList.toggle('scrolled', sp > .35);
+  }
   par.x = damp(par.x, par.tx, 2.5, dt); par.y = damp(par.y, par.ty, 2.5, dt);
   if (msgT > 0){ msgT -= dt; if (msgT <= 0) msgEl.classList.remove('show'); }
 
@@ -1330,7 +1365,7 @@ function render(){
   setLight(2, game.x, 1, game.z, RGB.yellow, showOrb ? 1.7 : 0, 7);
   for (i = 0; i < 3; i++){ var kp = game.keyPos[i] || [0, 0], on = showOrb && !game.got[i]; setLight(3 + i, kp[0], 1.2, kp[1], RGB.yellow, on ? 1.3 : 0, 5.5); }
   towers.forEach(function(t, k){
-    t.sel = damp(t.sel, k === selected ? 1 : 0, 4, 1 / 60);   // brillo extra de la torre seleccionada
+    t.sel = damp(t.sel, k === selected ? 1 : 0, 4, frameDt);  // brillo extra de la torre seleccionada
     if (6 + k < 15) setLight(6 + k, t.x, t.h * .75, t.z, t.col, .9 + t.sel * 1.6 + (k === hovered ? .6 : 0), 11);
   });
   setLight(15, 0, 0, 0, [0, 0, 0], 0, 1);
@@ -1362,7 +1397,9 @@ function render(){
   drawPts(roofPts.b, roofPts.n, 2, 9, true);               // luces rojas de azotea (parpadean)
   // Ceniza: baja y vuelve a aparecer arriba
   var a = ashBuf.arr;
-  for (i = 0; i < ASH; i++){ var o = i * 8; a[o+1] -= ashVel[i] * (1 / 60) * (reduceMotion ? .3 : 1); a[o] += Math.sin(time * .3 + i) * .0025; if (a[o+1] < 0) a[o+1] = 30 + rand() * 2; }
+  // (frameDt en lugar de 1/60: misma velocidad en pantallas de 60, 120 o 144 Hz)
+  var ashK = frameDt * (reduceMotion ? .3 : 1), ashDrift = .0025 * frameDt * 60;
+  for (i = 0; i < ASH; i++){ var o = i * 8; a[o+1] -= ashVel[i] * ashK; a[o] += Math.sin(time * .3 + i) * ashDrift; if (a[o+1] < 0) a[o+1] = 30 + rand() * 2; }
   gl.bindBuffer(gl.ARRAY_BUFFER, ashBuf.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, a);
   drawPts(ashBuf.b, ashBuf.n, 1, 3, false, .8);
 
@@ -1418,9 +1455,10 @@ function render(){
    ===================================================================== */
 function frame(now){
   requestAnimationFrame(frame);
-  var dt = Math.min((now - last) / 1000, .05); last = now;   // dt limitado para evitar saltos tras pausas
+  var rawDt = (now - last) / 1000, dt = Math.min(rawDt, .05); last = now;   // dt limitado para evitar saltos tras pausas
   if (!running && ready) return;
-  time += dt;
+  adaptResolution(rawDt);
+  time += dt; frameDt = dt;
   update(dt);
   render();
   // Tras el primer frame, quitamos la pantalla de carga

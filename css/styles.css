@@ -24,9 +24,10 @@
      9. Sección siguiente (roster de obispos)
     10. Responsive
     11. Accesibilidad: reducir movimiento
+    12. Rendimiento: pausa fuera de pantalla
 
    Clases de estado que JS pone en .demaHero:
-     .ready  .no3D  .focus  .hasSel  .game  .brief  .play  .won  .near  .caught
+     .ready  .no3D  .focus  .hasSel  .game  .brief  .play  .won  .near  .caught  .paused
    Y en <html>: .demaLocked (bloquea el scroll de la página durante el juego)
    Y en .stage: .scrolled y las variables --p / --p2 (progreso de scroll 0 → 1)
    ===================================================================== */
@@ -284,7 +285,8 @@ html.demaLocked body {
   inset: -50%;
   opacity: .07;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: dh-grain 1.2s steps(6) infinite
+  animation: dh-grain 1.2s steps(6) infinite;
+  animation-play-state: var(--dh-play, running)
 }
 
 @keyframes dh-grain {
@@ -320,7 +322,8 @@ html.demaLocked body {
 
 .demaHero.near .fxAlarm {
   opacity: .8;
-  animation: dh-alarm 1s ease-in-out infinite
+  animation: dh-alarm 1s ease-in-out infinite;
+  animation-play-state: var(--dh-play, running)
 }
 
 .demaHero.caught .fxAlarm {
@@ -471,7 +474,8 @@ html.demaLocked body {
   height: 9px;
   background: var(--dh-red);
   box-shadow: 0 0 12px var(--dh-red);
-  animation: dh-blink 2.2s steps(1) infinite
+  animation: dh-blink 2.2s steps(1) infinite;
+  animation-play-state: var(--dh-play, running)
 }
 
 @keyframes dh-blink {
@@ -600,8 +604,9 @@ html.demaLocked body {
   pointer-events: auto
 }
 
+/* .demaHero.game .layer2 es más específico que .demaHero .layer2, así que gana por especificidad */
 .demaHero.game .layer2 {
-  opacity: 0 !important;
+  opacity: 0;
   pointer-events: none
 }
 
@@ -1465,13 +1470,27 @@ html.demaLocked body {
    --------------------------------------------------------------------- */
 @media (prefers-reduced-motion:reduce) {
 
+  /* Mismos selectores que las reglas que animan: al ir después en el archivo, ganan */
   .demaHero .fxGrain,
-  .demaHero .fxAlarm,
+  .demaHero.near .fxAlarm,
   .demaHero .brand i {
-    animation: none !important
+    animation: none
   }
 
   .demaHero .reveal>span {
     transition: none
   }
+}
+
+
+/* ---------------------------------------------------------------------
+   12. RENDIMIENTO: pausa fuera de pantalla
+   main.js pone .paused en .demaHero cuando el hero sale de la pantalla.
+   Las animaciones infinitas (grano, parpadeo, alarma) leen la variable
+   --dh-play en su animation-play-state; aquí la cambiamos a "paused" y,
+   como las variables se heredan, se congelan todas a la vez y siguen
+   donde estaban al volver.
+   --------------------------------------------------------------------- */
+.demaHero.paused {
+  --dh-play: paused
 }
