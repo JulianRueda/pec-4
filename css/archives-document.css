@@ -10,10 +10,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   * {
-    -webkit-animation: none !important;
-    animation: none !important;
-    -webkit-transition: none !important;
-    transition: none !important;
+    -webkit-animation: none;
+    animation: none;
+    -webkit-transition: none;
+    transition: none;
   }
 }
 
@@ -389,10 +389,11 @@ h6 {
   min-width: 0;
   padding-top: var(--space-6);
 }
+
 .mainToolbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .breadcrumbs,
@@ -443,7 +444,7 @@ h6 {
   }
 }
 
-.mainHeaderContainer{
+.mainHeaderContainer {
   display: flex;
   justify-content: space-between;
   margin-bottom: var(--space-6);
@@ -460,7 +461,7 @@ h6 {
 
 .title {
   font-family: var(--font-display);
-  font-size: var(--font-size-5xl);
+  font-size: clamp(2rem, 12vw, var(--font-size-5xl));
   line-height: var(--line-height-tight);
   margin-bottom: var(--space-8);
 }
@@ -524,7 +525,7 @@ h6 {
   line-height: 1;
 }
 
-.documentContainerAside > :last-child {
+.documentContainerAside> :last-child {
   margin-top: auto;
   padding-top: var(--space-8);
 }
@@ -679,7 +680,9 @@ h6 {
   }
 }
 
-
+#documentNumber {
+  font-size: var(--font-size-4xl);
+}
 
 
 

@@ -7,10 +7,10 @@
 }
 @media (prefers-reduced-motion: reduce) {
   * {
-    -webkit-animation: none !important;
-            animation: none !important;
-    -webkit-transition: none !important;
-    transition: none !important;
+    -webkit-animation: none;
+            animation: none;
+    -webkit-transition: none;
+    transition: none;
   }
 }
 *:where(:not(html, iframe, canvas, img, svg, video, audio):not(svg *, symbol *)) {

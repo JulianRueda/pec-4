@@ -10,10 +10,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   * {
-    -webkit-animation: none !important;
-    animation: none !important;
-    -webkit-transition: none !important;
-    transition: none !important;
+    -webkit-animation: none;
+    animation: none;
+    -webkit-transition: none;
+    transition: none;
   }
 }
 
@@ -460,7 +460,7 @@ h6 {
 
 .title {
   font-family: var(--font-display);
-  font-size: var(--font-size-5xl);
+  font-size: clamp(2rem, 12vw, var(--font-size-5xl));
   line-height: var(--line-height-tight);
   margin-bottom: var(--space-8);
 }
