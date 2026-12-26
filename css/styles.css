@@ -29,7 +29,8 @@
    Clases de estado que JS pone en .demaHero:
      .ready  .no3D  .focus  .hasSel  .game  .brief  .play  .won  .near  .caught  .paused
    Y en <html>: .demaLocked (bloquea el scroll de la página durante el juego)
-   Y en .stage: .scrolled y las variables --p / --p2 (progreso de scroll 0 → 1)
+   Y en .stage: .scrolled. Las variables --p / --p2 (progreso de scroll 0 → 1)
+   valen 0 en .stage y JS las actualiza en .intro y .layer2
    ===================================================================== */
 
 
@@ -116,10 +117,13 @@
 }
 
 /* Sidebar en la top layer (lo hace main.js): quita los estilos por defecto de [popover]
-   (centrado con margin:auto, borde en los 4 lados, color del sistema) para que se vea como tu CSS */
+   (centrado con margin:auto, borde en los 4 lados, color del sistema) para que se vea como tu CSS.
+   bottom: 0 + height: auto → el menú ocupa justo el alto de la pantalla y su scroll interno funciona
+   (el navegador le pondría height: fit-content y crecería por debajo del borde). */
 .sidebar:popover-open {
   right: auto;
-  bottom: auto;
+  bottom: 0;
+  height: auto;
   margin: 0;
   border-width: 0 1px 0 0;
   color: inherit
@@ -165,6 +169,7 @@ html.demaLocked body {
   height: 100vh;
   height: 100svh;
   overflow: hidden;
+  overflow: clip;   /* como hidden, pero el navegador no puede desplazarlo por dentro (al enfocar un botón, etc.) */
   --p: 0;
   --p2: 0;
   background: radial-gradient(ellipse 60% 70% at 68% 50%, color-mix(in srgb, var(--dh-red) 10%, var(--dh-bg)) 0%, var(--dh-bg) 70%)

@@ -59,8 +59,17 @@ function boot(){
     if (root) root.classList.add('ready', 'no3D');
   }
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-else boot();
+/* Arrancar el 3D tarda unos 250 ms con el procesador ocupado (texturas, shaders,
+   geometría). Si se hiciera nada más cargar el HTML, el navegador no podría pintar
+   la página hasta terminar y parecería que la web no carga. Por eso esperamos a
+   que pinte el primer frame (se ve la página y la pantalla de carga del hero) y
+   arrancamos justo después. */
+function bootAfterPaint(){
+  if (!document.getElementById('dema-hero')) return;     // página sin hero: nada que esperar
+  requestAnimationFrame(function(){ setTimeout(boot, 0); });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootAfterPaint);
+else bootAfterPaint();
 
 function DEMA_MAIN(){
 
@@ -521,13 +530,27 @@ function groundCanvas(){
   var gr = g.createRadialGradient(cx,cx,R_WALL*k, cx,cx,W*k);
   gr.addColorStop(0,'#1a180e'); gr.addColorStop(.45,'#0c0b07'); gr.addColorStop(1,'#050505');
   g.fillStyle = gr; g.fillRect(0,0,SZ,SZ);
+  /* Las motas se agrupan por color y transparencia (8 niveles) y se dibujan por
+     grupos: así fillStyle (que el navegador tiene que interpretar como texto)
+     se cambia 16 veces en lugar de 16.500. El aspecto es el mismo y la textura
+     se genera varias veces más rápido. Se mantiene el orden de rand() para que
+     el decorado salga igual. */
+  var LV = 8, motes = [];
+  function bucket(list, idx, x, y, w, h){ (list[idx] || (list[idx] = [])).push(x, y, w, h); }
+  function drawBuckets(list, style){
+    for (var b = 0; b < list.length; b++){ var L = list[b]; if (!L) continue; g.fillStyle = style(b); for (var n = 0; n < L.length; n += 4) g.fillRect(L[n], L[n+1], L[n+2], L[n+3]); }
+  }
   for (i = 0; i < 4500; i++){ r = R_WALL + 2 + Math.pow(rand(), .8) * (W - R_WALL - 4); a = rand()*TAU; q = P(r,a);
-    g.fillStyle = rand() < .5 ? css(RGB.yellow, .05 + rand()*.13) : 'rgba(120,110,60,' + (.05 + rand()*.13) + ')'; g.fillRect(q[0], q[1], 2 + rand()*3, 2 + rand()*3); }
+    var yel = rand() < .5, lv = Math.min(LV - 1, Math.floor(rand() * LV));
+    bucket(motes, (yel ? 0 : LV) + lv, q[0], q[1], 2 + rand()*3, 2 + rand()*3); }
+  drawBuckets(motes, function(b){ var al = .05 + ((b % LV) + .5) / LV * .13; return b < LV ? css(RGB.yellow, al) : 'rgba(120,110,60,' + al + ')'; });
   // Suelo de la ciudad
   gr = g.createRadialGradient(cx,cx,0,cx,cx,R_WALL*k);
   gr.addColorStop(0,'#2a2323'); gr.addColorStop(.5,'#1a1616'); gr.addColorStop(1,'#121010');
   g.fillStyle = gr; g.beginPath(); g.arc(cx,cx,R_WALL*k,0,TAU); g.fill();
-  for (i = 0; i < 12000; i++){ r = Math.sqrt(rand()) * R_WALL; a = rand()*TAU; q = P(r,a); g.fillStyle = 'rgba(255,255,255,' + rand()*.04 + ')'; g.fillRect(q[0], q[1], 2, 2); }
+  var specks = [];
+  for (i = 0; i < 12000; i++){ r = Math.sqrt(rand()) * R_WALL; a = rand()*TAU; q = P(r,a); bucket(specks, Math.min(LV - 1, Math.floor(rand() * LV)), q[0], q[1], 2, 2); }
+  drawBuckets(specks, function(b){ return 'rgba(255,255,255,' + ((b + .5) / LV * .04) + ')'; });
   // Líneas guía por el centro de cada anillo (las "calles")
   g.strokeStyle = css(RGB.white, .07); g.lineWidth = 2;
   for (i = 0; i < NR; i++){ g.beginPath(); g.arc(cx,cx,(B[i]+B[i+1])/2*k,0,TAU); g.stroke(); }
@@ -1198,6 +1221,10 @@ function drawMinimap(fx, fz){
 var last = performance.now(), time = 0, ready = false, hudT = 0;
 var frameDt = 1 / 60;        // duración del último frame (la usa render() para la ceniza y el brillo de torres)
 var lastP = '';              // último valor escrito en --p (evita recalcular estilos si no cambia)
+var scrolledOn = false;      // estado actual de la clase .scrolled
+// Elementos que leen --p y --p2 (si no existen, uno de mentira para no fallar)
+var introEl = ROOT.querySelector('.intro') || document.createElement('div');
+var layer2El = ROOT.querySelector('.layer2') || document.createElement('div');
 // Luces puntuales para el shader LIT (posición, color×intensidad, radio)
 var lightPos = new Float32Array(NL * 3), lightCol = new Float32Array(NL * 3), lightR = new Float32Array(NL);
 function setLight(i, x, y, z, c, k, r){ lightPos[i*3] = x; lightPos[i*3+1] = y; lightPos[i*3+2] = z; lightCol[i*3] = c[0]*k; lightCol[i*3+1] = c[1]*k; lightCol[i*3+2] = c[2]*k; lightR[i] = r; }
@@ -1210,12 +1237,16 @@ function update(dt){
   sp = damp(sp, p, 6, dt);
   // Solo tocamos el CSS cuando el valor cambia: así el navegador no recalcula
   // los estilos del hero en cada frame mientras no haces scroll.
-  var pTxt = sp.toFixed(4);
+  // Las variables se escriben solo en los dos elementos que las usan (.intro y
+  // .layer2): si se escribieran en .stage, el navegador recalcularía los estilos
+  // de todo el hero en cada frame de scroll (~7 ms) y el scroll iría a tirones.
+  var pTxt = sp.toFixed(3);
   if (pTxt !== lastP){
     lastP = pTxt;
-    stage.style.setProperty('--p', pTxt);
-    stage.style.setProperty('--p2', clamp((sp - .42) / .3, 0, 1).toFixed(4));   // la capa 2 aparece entre 42% y 72%
-    stage.classList.toggle('scrolled', sp > .35);
+    introEl.style.setProperty('--p', pTxt);
+    layer2El.style.setProperty('--p2', clamp((sp - .42) / .3, 0, 1).toFixed(3));   // la capa 2 aparece entre 42% y 72%
+    var sc = sp > .35;
+    if (sc !== scrolledOn){ scrolledOn = sc; stage.classList.toggle('scrolled', sc); }
   }
   par.x = damp(par.x, par.tx, 2.5, dt); par.y = damp(par.y, par.ty, 2.5, dt);
   if (msgT > 0){ msgT -= dt; if (msgT <= 0) msgEl.classList.remove('show'); }
@@ -1458,10 +1489,14 @@ function render(){
   gl.depthMask(true); gl.enable(gl.DEPTH_TEST);
 
   /* --- 4) Etiquetas HTML de las torres --- */
+  // Solo se toca el DOM si algo cambió (clase o posición redondeada a 0,5 px)
   towers.forEach(function(t){
-    var pr = project(t.x, t.h + 3.6, t.z), vis = pr && Math.abs(pr[2]) < 1.2 && Math.abs(pr[3]) < 1.2;
-    t.label.classList.toggle('off', !vis);
-    if (vis) t.label.style.transform = 'translate3d(' + pr[0].toFixed(1) + 'px,' + pr[1].toFixed(1) + 'px,0)';
+    var pr = project(t.x, t.h + 3.6, t.z), vis = !!(pr && Math.abs(pr[2]) < 1.2 && Math.abs(pr[3]) < 1.2);
+    if (vis !== t.labelVis){ t.labelVis = vis; t.label.classList.toggle('off', !vis); }
+    if (vis){
+      var tr = 'translate3d(' + (Math.round(pr[0] * 2) / 2) + 'px,' + (Math.round(pr[1] * 2) / 2) + 'px,0)';
+      if (tr !== t.labelTr){ t.labelTr = tr; t.label.style.transform = tr; }
+    }
   });
 }
 

@@ -114,6 +114,35 @@ buttons.forEach((_, i) => {
 
 });
 
+// si llego desde el home con /eras.html#ejemplo
+// muestro la pestaña de esa era
+const abrirTabDesdeHash = () => {
+    const hash = window.location.hash
+
+    if (hash) {
+        const seccion = document.querySelector(hash)
+
+        textos.forEach((_, i) => {
+            if (textos[i] === seccion) {
+
+                buttons.forEach((_, i) => {
+                    buttons[i].classList.remove(`isActive`)
+                });
+
+                buttons[i].classList.add(`isActive`);
+
+                textos.forEach((_, i) => {
+                    textos[i].classList.remove(`isVisible`)
+                });
+
+                textos[i].classList.add(`isVisible`);
+            }
+        });
+    }
+}
+
+abrirTabDesdeHash()
+
 // cuando oprimo el boton de audio reproduce el audio
 
 const botonAudio = document.querySelector(`.playerButton`)

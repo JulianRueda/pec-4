@@ -10,10 +10,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   * {
-    -webkit-animation: none !important;
-    animation: none !important;
-    -webkit-transition: none !important;
-    transition: none !important;
+    -webkit-animation: none;
+    animation: none;
+    -webkit-transition: none;
+    transition: none;
   }
 }
 
@@ -217,10 +217,11 @@ h6 {
   overflow-y: auto;
   transform: translateX(-300px);
   visibility: hidden;
-  height: 100dvh;
-  transition: transform 0.5s ease, visibility 0s linear 0.5s;
   top: 0;
+  bottom: 0;
   left: 0;
+  z-index: 10;
+  transition: transform 0.5s ease, visibility 0s linear 0.5s;
 }
 
 .isOpen {
@@ -696,8 +697,8 @@ article.locationDescription {
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--space-3);
-  background: #1a1a1a;
-  box-shadow: 8px 8px 0 var(--color-red, #e5252a);
+  background: var(--color-surface-raised);
+  box-shadow: 8px 8px 0 var(--color-red);
   font-family: var(--font-body);
 }
 
@@ -706,7 +707,7 @@ article.locationDescription {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  background: #000;
+  background: var(--color-surface-raised);
   margin-bottom: var(--space-3);
 }
 
@@ -720,7 +721,7 @@ article.locationDescription {
 
 .locationHeading {
   margin: 0;
-  color: var(--color-white);
+  color: var(--color-text);
   font-size: var(--font-size-3xl);
   font-weight: var(--font-weight-regular);
   letter-spacing: .04em;
@@ -771,18 +772,18 @@ p.locationDescription {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  min-height: 100%;
   padding: var(--space-3);
   background: var(--color-surface-raised);
   border: 1px solid var(--color-chrome-border);
   color: var(--color-text);
   font-family: var(--font-body);
+  min-height: 28rem;
 }
 
 .discographyCardImage {
   width: 100%;
   object-fit: contain;
-  background: #000;
+  background: var(--color-surface-raised);
   margin-bottom: var(--space-3);
 }
 
@@ -804,7 +805,7 @@ p.locationDescription {
 
 .discographyCardButton {
   align-self: flex-start;
-  margi: auto 0;
+  margin: auto 0;
   padding: var(--space-3) 0 0;
   background: none;
   border: 0;
@@ -822,8 +823,6 @@ p.locationDescription {
   color: var(--color-red);
   text-decoration: underline;
 }
-
-
 
 @media (max-width:1024px) {
   .discography {
@@ -855,6 +854,7 @@ p.locationDescription {
   background: var(--color-chrome-border);
   border-top: 1px solid var(--color-chrome-border);
   cursor: pointer;
+  margin: var(--space-10) 0;
 }
 
 .erasCard {
@@ -873,13 +873,13 @@ p.locationDescription {
 }
 
 .erasCard:hover {
-  background: #222222;
+  background: var(--color-ink);
   color: var(--color-white);
 }
 
 .erasCard .discographyCardSubtitle {
   margin: 0;
-  color: var(--color-chrome-text-muted, #888888);
+  color: var(--color-chrome-text-muted);
   font-size: var(--font-size-md, .625rem);
   letter-spacing: .06em;
 }
