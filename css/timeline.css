@@ -505,7 +505,7 @@ h6 {
     background: #222;
 }
 
-.timelineButtonIsActive {
+.buttonIsActive {
     border: 1px solid var(--color-border-strong);
     color: var(--color-text);
 }

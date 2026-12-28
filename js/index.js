@@ -42,7 +42,6 @@ addDarkTheme()
 
 const esModoOscuro = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-console.log(`esModoOscuro`, esModoOscuro)
 
 function addIsActive() {
 if (esModoOscuro === true) {
@@ -53,6 +52,10 @@ if (esModoOscuro === true) {
   whiteTheme.classList.add(`appearanceIsActive`)
 }
 }
+
+console.log(`esModoOscuro`, esModoOscuro)
+
+addIsActive()
 
 // cuando oprimo el boton hamburguesa 
 // toggle la clase isOpen
@@ -143,25 +146,24 @@ const openTabHash = () => {
 openTabHash()
 
 // Cuando hago CLICK en un .timelineButton
-    // quito timelineButtonIsActive a todos y se lo pongo al pulsado   ← igual que tus tabs
-    // averiguo la categoría del botón                                 ← camino A o B
-    // recorro todos los .timelineItem
-        // ¿el botón es "Todos"?              → quito la clase de ocultar
-        // ¿el artículo tiene esa categoría?  → quito la clase de ocultar
-        // si no                              → pongo la clase de ocultar
+    // quito timelineButtonIsActive a todos y se lo pongo al pulsado
+    // averiguo la categoría del botón
+    // recorro todos los .timelineItem add isInvisible
+        // si tiene la categoria todos le remove isInvisible
+        // si no, reviso que categoria tiene y le remove isInvisible  
 
-const filterButtons = document.querySelectorAll(`.timelineButton`)
-const filterItems = document.querySelectorAll(`.timelineItem`)
+const filterButtons = document.querySelectorAll(`.filterButton`)
+const filterItems = document.querySelectorAll(`.filterItem`)
 const categorias = ["todos", "dema", "trench", "rebelion", "recap"]
 
 filterButtons.forEach((_, i) => {
     filterButtons[i].addEventListener(`click`, (e) => {
 
         filterButtons.forEach((_, i) => {
-            filterButtons[i].classList.remove(`timelineButtonIsActive`)
+            filterButtons[i].classList.remove(`buttonIsActive`)
         });
 
-        filterButtons[i].classList.add(`timelineButtonIsActive`);
+        filterButtons[i].classList.add(`buttonIsActive`);
 
     filterItems.forEach((_, j) =>{
 
