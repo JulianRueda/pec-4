@@ -483,7 +483,7 @@ h6 {
     align-items: center;
     gap: var(--space-2);
     padding: var(--space-2);
-    border: 1px solid #333;
+    border: 1px solid var(--color-border);
     background: var(--color-surface-raised);
 }
 
@@ -506,8 +506,8 @@ h6 {
 }
 
 .timelineButtonIsActive {
-    background: var(--color-yellow-bright);
-    color: #111;
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-text);
 }
 
 .timelineContent {
@@ -533,6 +533,10 @@ h6 {
     display: grid;
     grid-template-columns: 1fr 60px 1fr;
     align-items: start;
+}
+
+.timelineItem.isInvisible{
+  display: none;
 }
 
 .timelineItemContent,
@@ -612,6 +616,7 @@ h6 {
     color: var(--color-text-secondary);
     text-decoration: none;
     margin: var(--space-3) 0;
+    cursor: pointer;
 }
 
 

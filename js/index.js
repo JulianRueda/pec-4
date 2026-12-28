@@ -54,7 +54,6 @@ if (esModoOscuro === true) {
 }
 }
 
-console.log(addIsActive())
 // cuando oprimo el boton hamburguesa 
 // toggle la clase isOpen
 
@@ -116,7 +115,7 @@ buttons.forEach((_, i) => {
 
 // si llego desde el home con /eras.html#ejemplo
 // muestro la pestaña de esa era
-const abrirTabDesdeHash = () => {
+const openTabHash = () => {
     const hash = window.location.hash
 
     if (hash) {
@@ -141,7 +140,46 @@ const abrirTabDesdeHash = () => {
     }
 }
 
-abrirTabDesdeHash()
+openTabHash()
+
+// Cuando hago CLICK en un .timelineButton
+    // quito timelineButtonIsActive a todos y se lo pongo al pulsado   ← igual que tus tabs
+    // averiguo la categoría del botón                                 ← camino A o B
+    // recorro todos los .timelineItem
+        // ¿el botón es "Todos"?              → quito la clase de ocultar
+        // ¿el artículo tiene esa categoría?  → quito la clase de ocultar
+        // si no                              → pongo la clase de ocultar
+
+const filterButtons = document.querySelectorAll(`.timelineButton`)
+const filterItems = document.querySelectorAll(`.timelineItem`)
+const categorias = ["todos", "dema", "trench", "rebelion", "recap"]
+
+filterButtons.forEach((_, i) => {
+    filterButtons[i].addEventListener(`click`, (e) => {
+
+        filterButtons.forEach((_, i) => {
+            filterButtons[i].classList.remove(`timelineButtonIsActive`)
+        });
+
+        filterButtons[i].classList.add(`timelineButtonIsActive`);
+
+    filterItems.forEach((_, j) =>{
+
+        filterItems[j].classList.add(`isInvisible`);
+
+        if (categorias[i] === `todos`){
+
+            filterItems[j].classList.remove(`isInvisible`);
+        }
+
+        else if (filterItems[j].classList.contains(categorias[i])) {
+                filterItems[j].classList.remove(`isInvisible`);
+            }
+        })
+    })
+        
+
+});
 
 // cuando oprimo el boton de audio reproduce el audio
 
@@ -153,4 +191,3 @@ if (botonAudio && playerAudio) {
         playerAudio.play()
     })
 }
-
