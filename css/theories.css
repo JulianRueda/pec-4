@@ -511,6 +511,21 @@ h6 {
   margin-bottom: var(--space-8);
 }
 
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 12vw, var(--font-size-5xl));
+  line-height: var(--line-height-tight);
+  margin-bottom: var(--space-8);
+}
+
+.text {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xl);
+  color: var(--color-text-secondary);
+  padding-right: 10%;
+  margin: var(--space-8) 0;
+}
+
 /*---------- Fin de Main ----------*/
 
 /*---------- Teorías ----------*/
@@ -529,24 +544,9 @@ h6 {
   margin: var(--space-8) 0;
 }
 
-.title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 12vw, var(--font-size-5xl));
-  line-height: var(--line-height-tight);
-  margin-bottom: var(--space-8);
-}
-
 .theoriesMainCarddescriptionTitle {
   font-size: var(--font-size-4xl);
   line-height: var(--line-height-heading);
-}
-
-.text {
-  font-family: var(--font-body);
-  font-size: var(--font-size-xl);
-  color: var(--color-text-secondary);
-  padding-right: 10%;
-  margin: var(--space-8) 0;
 }
 
 .theoriesMainCarddescriptionP {
@@ -640,6 +640,11 @@ h6 {
  *        - .blogCardText
  *        - .blogCardContainer
  */
+
+ .blogCardImage {
+  aspect-ratio: 16 / 9;
+ }
+
 .blogContainer {
   display: grid;
     grid-template-columns: 1fr 1fr;
@@ -679,12 +684,20 @@ h6 {
 
 .blogCardContainer {
   display: flex;
-  flex-direction: column;
-  flex-wrap: nowrap;
+  flex-direction: row;
+  align-self: stretch;
   justify-content: space-between;
-  align-items: center;
-  margin: var(--space-4);
-  gap: var(--space-4);
+  margin: var(--space-6) var(--space-4);
+}
+
+.blogCardContainer a {
+  cursor: pointer;
+  transition: color 0.5s ease;
+}
+
+.blogCardContainer a:hover{
+  color: var(--color-cyan-bright);
+  text-decoration-line: underline;
 }
 
 /* Responsive: pantallas hasta 768px */
@@ -693,8 +706,6 @@ h6 {
   grid-template-columns: 1fr;
 }
 }
-
-
 
 /*---------- Fin de Blog ----------*/
 

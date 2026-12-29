@@ -65,20 +65,24 @@ Estructura general:
           Menú lateral
           Descripción: Navegación entre páginas, selector de tema y créditos. Se abre y se cierra con js/index.js
         -->
-        <aside class="sidebar" id="sidebar">
+       <aside class="sidebar">
             <header class="sidebarHeader">
                 <div class="sidebarPrimary">
                     <div>
                         <div class="brand">
                             <div class="brandContainer">
                                 <p class="brandKicker">Sidebarframes</p>
-                                <button type="button" class="headerSpan headerSpanClose"
-                                    aria-label="Cerrar men&#xFA;"><img src="assets/close-menu.svg"></button>
+                                <button class="headerSpan headerSpanClose">
+                                    <svg class="menuButton" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                        width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                        <path
+                                            d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z">
+                                    </svg>
+                                </button>
                             </div>
                             <h3 class="brandName">Lore TØP</h3>
                             <p class="brandMeta">Archivo Interactivo / V.02</p>
                             <hr class="lineaCustom">
-
                         </div>
 
                         <!--
@@ -88,19 +92,36 @@ Estructura general:
                         <nav class="menu" aria-label="Navegacion principal">
                             <h3 class="menuTitle">Menu</h3>
                             <ul class="menuList">
-                                <li class="menuItem"><a href="index.html">Inicio - Dema</a></li>
-                                <li class="menuItem"><a href="timeline.html">Linea de tiempo</a></li>
-                                <li class="menuItem"><a href="archives.html">Archivos de Dema</a></li>
-                                <li class="menuItem"><a href="dictionary.html">Diccionario del Lore</a></li>
-                                <li class="menuItem"><a href="characters.html">Personajes y Facciones</a></li>
-                                <li class="menuItem"><a href="eras.html">Eras de la historia</a></li>
-                                <li class="menuItem"><a href="index.html#discography">Discografica completa</a></li>
-                                <li class="menuItem"><a href="theories.html">Teorias</a></li>
-                                <li class="menuItem"><a href="index.html#contact">Contacto</a></li>
+                                <li class="menuItem ">
+                                    <a href="index.html">Inicio - Dema</a>
+                                </li>
+                                <li class="menuItem ">
+                                    <a href="timeline.html">Linea de tiempo</a>
+                                </li>
+                                <li class="menuItem">
+                                    <a href="archives.html">Archivos de Dema</a>
+                                </li>
+                                <li class="menuItem">
+                                    <a href="dictionary.html">Diccionario del Lore</a>
+                                </li>
+                                <li class="menuItem">
+                                    <a href="characters.html">Personajes y Facciones</a>
+                                </li>
+                                <li class="menuItem">
+                                    <a href="eras.html">Eras de la historia</a>
+                                </li>
+                                <li class="menuItem">
+                                    <a href="#">Discografica completa</a>
+                                </li>
+                                <li class="menuItem menuItemActive">
+                                    <a href="theories.html">Teorias</a>
+                                </li>
+                                <li class="menuItem">
+                                    <a href="#">Contacto</a>
+                                </li>
                             </ul>
                         </nav>
                         <!-- Fin de Navegación principal -->
-
                     </div>
                     <div>
                         <h4 class="appearanceTitle">Apariencia</h4>
@@ -109,16 +130,20 @@ Estructura general:
                           Descripción: Botones del tema claro y oscuro (js/index.js cambia data-theme en <html>)
                         -->
                         <div class="appearance">
-
-                            <button class="appearanceButton appearanceButtonLight">Claro</button>
-                            <button class="appearanceButton appearanceButtonDark">Oscuro</button>
+                            <button class="appearanceButton appearanceButtonLight ">
+                                Claro
+                            </button>
+                            <button class="appearanceButton appearanceButtonDark">
+                                Oscuro
+                            </button>
                         </div>
                         <!-- Fin de Apariencia -->
 
                         <footer class="sidebarFooter">
                             <p class="sidebarFooterText">Lore TØP - Archivo Interactivo</p>
-                            <p class="sidebarFooterText">V.02 - Creado por <br> <a href="https://julirueda.com"
-                                    target="_blank" class="author">Julian Rueda</a></p>
+                            <p class="sidebarFooterText">V.02 - Creado por <br>
+                                <a href="https://julirueda.com" target="_blank" class="author">Julian Rueda</a>
+                            </p>
                         </footer>
                     </div>
                 </div>
@@ -131,41 +156,40 @@ Estructura general:
           Descripción: Todo el contenido propio de la página
         -->
         <main class="main">
-            <span class="brandName">Lore TØP</span>
-            <!-- aria-expanded indica si el menú está abierto; js/index.js lo actualiza -->
-            <button type="button" class="headerSpan headerSpanOpen" aria-label="Abrir men&#xFA;" aria-expanded="false"
-                aria-controls="sidebar"><img src="assets/open-menu.svg"></button>
+            <div class="mainHeaderContainer">
+                <span class="brandName">Lore TØP</span>
+                <button class="headerSpan headerSpanOpen">
+                    <svg class="menuButton" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24"
+                        height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                        <path d="M3,18V16H21v2H3Zm0-5V11H21v2H3ZM3,8V6H21V8H3Z">
+                    </svg>
+                </button>
+            </div>
             <!--
               Barra superior
               Descripción: Breadcrumbs (dónde estamos) y texto con el tamaño de pantalla actual
             -->
-            <div class="mainToolbar">
+             <div class="mainToolbar">
                 <div class="breadcrumbs">
-                    <p>Pagina / <a href="index.html" class="breadcrumbsLink">Inicio - Dema</a></p>
+                    <p>Pagina / <a href="index.html" class="breadcrumbsLink">Archivos de Dema - Dema</a></p>
                 </div>
                 <div class="displayInfo">
-                    <p>Desktop - 1440px</p>
+                    <p class="displayInfoDesktop">Desktop - 1440px</p>
+                    <p class="displayInfotablet">Tablet - 768px</p>
+                    <p class="displayInfomobile">Mobile - 480px</p>
                 </div>
             </div>
             <!-- Fin de Barra superior -->
-            <section>
-                <div class="bottomBar" aria-hidden="true">
-                    <span class="bottomBarSeg black"></span>
-                    <span class="bottomBarSeg red"></span>
-                    <span class="bottomBarSeg white"></span>
-                    <span class="bottomBarSeg cyan"></span>
-                    <span class="bottomBarSeg yellow"></span>
-                </div>
-            </section>
+            
             <!--
               Personajes
               Descripción: Cabecera de la página y tarjeta destacada. TODO: los textos todavía son los de la página de teorías
             -->
             <section class="characters">
                 <div class="charactersHeader">
-                    <p class="charactersHeaderKicker">Blog / Inteligencia Colectiva</p>
-                    <h2 class="charactersHeaderH2">Teorías de Dema</h2>
-                    <p class="charactersHeaderP">Análisis, conexiones y lecturas de la comunidad. Cada entrada distingue
+                    <p class="charactersHeaderKicker kicker">Blog / Inteligencia Colectiva</p>
+                    <h2 class="charactersHeaderTitle title">Teorías de Dema</h2>
+                    <p class="charactersHeaderText text">Análisis, conexiones y lecturas de la comunidad. Cada entrada distingue
                         las hipótesis del canon y enlaza sus fuentes.</p>
                 </div>
 
