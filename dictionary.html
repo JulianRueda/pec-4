@@ -1,6 +1,21 @@
+<!--
+Descripción: Este archivo HTML contiene el Diccionario de Lore con sus entradas filtradas por categoría.
+Estructura general:
+- Head
+- Menú lateral
+- Cabecera móvil y barra superior
+- Cabecera y filtros del diccionario
+- Tabla de entradas y descripción
+- Advertencia
+- Pie de página
+-->
 <!DOCTYPE html>
 <html lang="es">
 
+<!--
+  Head
+  Descripción: Metadatos, Open Graph, favicon, hojas de estilo y JavaScript de la página
+-->
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -36,11 +51,21 @@
     <link rel="icon" type="image/x-icon" href="assets/web-icon.svg">
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="css/dictionary.css">
+    <!-- defer: el script se ejecuta cuando todo el HTML ya está cargado, así encuentra los elementos -->
     <script src="js/index.js" defer></script>
 </head>
+<!-- Fin de Head -->
 
 <body>
+    <!--
+      App
+      Descripción: Contenedor general: menú lateral a la izquierda y contenido principal a la derecha
+    -->
     <div class="app">
+        <!--
+          Menú lateral
+          Descripción: Navegación entre páginas, selector de tema y créditos. Se abre y se cierra con js/index.js
+        -->
         <aside class="sidebar">
             <header class="sidebarHeader">
                 <div class="sidebarPrimary">
@@ -61,6 +86,10 @@
                             <hr class="lineaCustom">
                         </div>
 
+                        <!--
+                          Navegación principal
+                          Descripción: Enlaces a todas las páginas; menuItemActive marca la página actual
+                        -->
                         <nav class="menu" aria-label="Navegacion principal">
                             <h3 class="menuTitle">Menu</h3>
                             <ul class="menuList">
@@ -93,9 +122,14 @@
                                 </li>
                             </ul>
                         </nav>
+                        <!-- Fin de Navegación principal -->
                     </div>
                     <div>
                         <h4 class="appearanceTitle">Apariencia</h4>
+                        <!--
+                          Apariencia
+                          Descripción: Botones del tema claro y oscuro (js/index.js cambia data-theme en <html>)
+                        -->
                         <div class="appearance">
                             <button class="appearanceButton appearanceButtonLight ">
                                 Claro
@@ -104,6 +138,7 @@
                                 Oscuro
                             </button>
                         </div>
+                        <!-- Fin de Apariencia -->
 
                         <footer class="sidebarFooter">
                             <p class="sidebarFooterText">Lore TØP - Archivo Interactivo</p>
@@ -115,7 +150,16 @@
                 </div>
             </header>
         </aside>
+        <!-- Fin de Menú lateral -->
+        <!--
+          Contenido principal
+          Descripción: Todo el contenido propio de la página
+        -->
         <main class="main">
+            <!--
+              Cabecera de la página
+              Descripción: Logo y botón hamburguesa que abre el menú lateral en pantallas pequeñas, más la barra superior
+            -->
             <div class="mainHeader">
                 <div class="mainHeaderContainer">
                     <span class="brandName">Lore TØP</span>
@@ -126,6 +170,10 @@
                         </svg>
                     </button>
                 </div>
+                <!--
+                  Barra superior
+                  Descripción: Breadcrumbs (dónde estamos) y texto con el tamaño de pantalla actual
+                -->
                 <div class="mainToolbar">
                     <div class="breadcrumbs">
                         <p>
@@ -138,9 +186,15 @@
                         <p class="displayInfomobile">Mobile - 480px</p>
                     </div>
                 </div>
+                <!-- Fin de Barra superior -->
             </div>
+            <!-- Fin de Cabecera de la página -->
 
             <section>
+                <!--
+                  Cabecera del diccionario
+                  Descripción: Título y texto de introducción
+                -->
                 <div class="dictionaryHeader">
                     <p class="dictionaryHeaderKicker kicker">Índice de Campo / a—z</p>
                     <h2 class="dictionaryHeader title">Diccionario de Lore</h2>
@@ -148,16 +202,26 @@
                         interpretaciones
                         desarrolladas por la comunidad, identificadas según su origen.</p>
                 </div>
+                <!-- Fin de Cabecera del diccionario -->
                 <!-- Aqui va una search bar para busqueda de conceptos. -->
+                <!--
+                  Filtros
+                  Descripción: Botones de categoría; js/index.js oculta las filas que no coinciden
+                -->
                 <div class="dictionaryContainer">
                     <button class="dictionaryButton buttonIsActive filterButtonD">Todos</button>
                     <button class="dictionaryButton filterButtonD">Lugares</button>
                     <button class="dictionaryButton filterButtonD">Personajes</button>
                     <button class="dictionaryButton filterButtonD">Facciones</button>
                 </div>
+                <!-- Fin de Filtros -->
             </section>
 
             <section>
+                <!--
+                  Tabla y descripción
+                  Descripción: Tabla con las entradas y tarjetas con la descripción de cada una (se muestran con las pestañas de js/index.js). TODO: todas las tarjetas tienen todavía el texto de Campamento Bandito
+                -->
                 <div class="dictionaryContentContainer">
                     <div class="dictionaryContentList">
                         <table class="dictionaryContentTable">
@@ -454,15 +518,27 @@
 
                     </div>
                 </div>
+                <!-- Fin de Tabla y descripción -->
+                <!--
+                  Advertencia
+                  Descripción: Aviso de que las teorías fan no son información oficial
+                -->
                 <div class="descriptionWarning">
                     <p class="text">Aun faltan muchos terminos que se iran
                         agregando poco a poco</p>
                 </div>
+                <!-- Fin de Advertencia -->
     </div>
+    <!-- Fin de App -->
     </section>
     </main>
+        <!-- Fin de Contenido principal -->
     </div>
     <hr class="footerCustom">
+    <!--
+      Footer
+      Descripción: Pie de página con logo, menú de enlaces y créditos
+    -->
     <footer class="footer">
         <div class="footerContainer">
             <div class="footerLogo">
@@ -500,6 +576,11 @@
             </div>
         </div>
     </footer>
+    <!-- Fin de Footer -->
+    <!--
+      Barra de colores
+      Descripción: Franja decorativa; aria-hidden="true" la oculta a los lectores de pantalla porque no aporta información
+    -->
     <div class="bottomBar" aria-hidden="true">
         <span class="bottomBarSeg black"></span>
         <span class="bottomBarSeg red"></span>
@@ -507,6 +588,7 @@
         <span class="bottomBarSeg cyan"></span>
         <span class="bottomBarSeg yellow"></span>
     </div>
+    <!-- Fin de Barra de colores -->
 </body>
 
 </html>

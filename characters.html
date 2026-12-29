@@ -1,6 +1,20 @@
+<!--
+Descripción: Este archivo HTML contiene la página de Personajes de Dema y Trench.
+Estructura general:
+- Head
+- Menú lateral
+- Cabecera móvil
+- Personajes (cabecera y tarjeta destacada)
+- Blog (últimas entradas)
+- Pie de página
+-->
 <!DOCTYPE html>
 <html lang="es">
 
+<!--
+  Head
+  Descripción: Metadatos, Open Graph, favicon, hojas de estilo y JavaScript de la página
+-->
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -36,11 +50,21 @@
     <link rel="icon" type="image/x-icon" href="assets/web-icon.svg">
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/characters.css" />
+    <!-- defer: el script se ejecuta cuando todo el HTML ya está cargado, así encuentra los elementos -->
     <script src="js/index.js" defer></script>
 </head>
+<!-- Fin de Head -->
 
 <body>
+    <!--
+      App
+      Descripción: Contenedor general: menú lateral a la izquierda y contenido principal a la derecha
+    -->
     <div class="app">
+        <!--
+          Menú lateral
+          Descripción: Navegación entre páginas, selector de tema y créditos. Se abre y se cierra con js/index.js
+        -->
         <aside class="sidebar" id="sidebar">
             <header class="sidebarHeader">
                 <div class="sidebarPrimary">
@@ -57,6 +81,10 @@
 
                         </div>
 
+                        <!--
+                          Navegación principal
+                          Descripción: Enlaces a todas las páginas; menuItemActive marca la página actual
+                        -->
                         <nav class="menu" aria-label="Navegacion principal">
                             <h3 class="menuTitle">Menu</h3>
                             <ul class="menuList">
@@ -71,15 +99,21 @@
                                 <li class="menuItem"><a href="index.html#contact">Contacto</a></li>
                             </ul>
                         </nav>
+                        <!-- Fin de Navegación principal -->
 
                     </div>
                     <div>
                         <h4 class="appearanceTitle">Apariencia</h4>
+                        <!--
+                          Apariencia
+                          Descripción: Botones del tema claro y oscuro (js/index.js cambia data-theme en <html>)
+                        -->
                         <div class="appearance">
 
                             <button class="appearanceButton appearanceButtonLight">Claro</button>
                             <button class="appearanceButton appearanceButtonDark">Oscuro</button>
                         </div>
+                        <!-- Fin de Apariencia -->
 
                         <footer class="sidebarFooter">
                             <p class="sidebarFooterText">Lore TØP - Archivo Interactivo</p>
@@ -90,11 +124,21 @@
                 </div>
             </header>
         </aside>
+        <!-- Fin de Menú lateral -->
 
+        <!--
+          Contenido principal
+          Descripción: Todo el contenido propio de la página
+        -->
         <main class="main">
             <span class="brandName">Lore TØP</span>
+            <!-- aria-expanded indica si el menú está abierto; js/index.js lo actualiza -->
             <button type="button" class="headerSpan headerSpanOpen" aria-label="Abrir men&#xFA;" aria-expanded="false"
                 aria-controls="sidebar"><img src="assets/open-menu.svg"></button>
+            <!--
+              Barra superior
+              Descripción: Breadcrumbs (dónde estamos) y texto con el tamaño de pantalla actual
+            -->
             <div class="mainToolbar">
                 <div class="breadcrumbs">
                     <p>Pagina / <a href="index.html" class="breadcrumbsLink">Inicio - Dema</a></p>
@@ -103,6 +147,7 @@
                     <p>Desktop - 1440px</p>
                 </div>
             </div>
+            <!-- Fin de Barra superior -->
             <section>
                 <div class="bottomBar" aria-hidden="true">
                     <span class="bottomBarSeg black"></span>
@@ -112,6 +157,10 @@
                     <span class="bottomBarSeg yellow"></span>
                 </div>
             </section>
+            <!--
+              Personajes
+              Descripción: Cabecera de la página y tarjeta destacada. TODO: los textos todavía son los de la página de teorías
+            -->
             <section class="characters">
                 <div class="charactersHeader">
                     <p class="charactersHeaderKicker">Blog / Inteligencia Colectiva</p>
@@ -145,7 +194,12 @@
                 </div>
 
             </section>
+            <!-- Fin de Personajes -->
 
+            <!--
+              Blog
+              Descripción: Tarjetas de las últimas entradas. TODO: las tarjetas repiten el mismo texto de ejemplo
+            -->
             <section class="blog">
                 <h2 class="blogTitle">Últimas Entradas</h2>
                 <div class="blogContainer">
@@ -224,8 +278,11 @@
 
                 </div>
             </section>
+            <!-- Fin de Blog -->
         </main>
+        <!-- Fin de Contenido principal -->
     </div>
+    <!-- Fin de App -->
 
 
 
@@ -233,6 +290,10 @@
 
 
     <hr class="footerCustom">
+    <!--
+      Footer
+      Descripción: Pie de página con logo, menú de enlaces y créditos
+    -->
     <footer class="footer">
         <div class="footerContainer">
             <div class="footerLogo">
@@ -270,6 +331,11 @@
             </div>
         </div>
     </footer>
+    <!-- Fin de Footer -->
+    <!--
+      Barra de colores
+      Descripción: Franja decorativa; aria-hidden="true" la oculta a los lectores de pantalla porque no aporta información
+    -->
     <div class="bottomBar" aria-hidden="true">
         <span class="bottomBarSeg black"></span>
         <span class="bottomBarSeg red"></span>
@@ -277,6 +343,7 @@
         <span class="bottomBarSeg cyan"></span>
         <span class="bottomBarSeg yellow"></span>
     </div>
+    <!-- Fin de Barra de colores -->
 </body>
 
 </html>

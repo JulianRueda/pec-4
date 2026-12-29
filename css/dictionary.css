@@ -1,3 +1,19 @@
+/*--------------------------------------------*\
+dictionary.css
+Estructura general:
+- Reset
+- Global
+- Menú lateral
+- Main
+- Diccionario
+- Footer
+- Barra de colores
+- Responsive del footer
+\*--------------------------------------------*/
+
+/*---------- Reset ----------*/
+/*  Descripción: Quita los estilos por defecto del navegador para partir de cero (Reset Pro de Edu)
+ */
 /* Reset Pro de Edu*/
 
 @charset "UTF-8";
@@ -8,6 +24,7 @@
   scroll-behavior: smooth;
 }
 
+/* Accesibilidad: si el usuario desactivó las animaciones en su sistema, se anulan transiciones y animaciones */
 @media (prefers-reduced-motion: reduce) {
   * {
     -webkit-animation: none;
@@ -17,6 +34,7 @@
   }
 }
 
+/* Reset: quita los estilos de todas las etiquetas menos las multimedia. :where() deja la especificidad en 0 para que cualquier clase lo pueda sobrescribir */
 *:where(:not(html, iframe, canvas, img, svg, video, audio):not(svg *, symbol *)) {
   all: unset;
   display: revert;
@@ -144,6 +162,7 @@ p svg {
   width: initial;
 }
 
+/* Reset: los elementos editables vuelven a dejar escribir y seleccionar texto */
 :where([contenteditable]:not([contenteditable="false"])) {
   -moz-user-modify: read-write;
   -webkit-user-modify: read-write;
@@ -152,10 +171,16 @@ p svg {
   -webkit-user-select: auto;
 }
 
+/* Reset: los elementos que se pueden arrastrar recuperan su comportamiento */
 :where([draggable="true"]) {
   -webkit-user-drag: element;
 }
 
+/*---------- Fin de Reset ----------*/
+
+/*---------- Global ----------*/
+/*  Descripción: Estilos base del documento: fondo, tipografía y colores generales
+ */
 body {
   min-height: 100vh;
   color: inherit;
@@ -173,7 +198,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: var(--font-body);
-  transition: all 0.5s ease;
+  transition: all 0.5s ease; /* TODO: indicar solo las propiedades que cambian en vez de all */
 }
 
 h1,
@@ -187,6 +212,20 @@ h6 {
 
 /* Crea el espacio del menu lateral y sus estilos junto con unos comportamientos sencillos  */
 
+/*---------- Fin de Global ----------*/
+
+/*---------- Menú lateral ----------*/
+/*  Descripción: Layout de la app, menú lateral (sidebar), navegación y botones de Apariencia
+ *  Estructura:
+ *        - .app
+ *        - .sidebarHeader
+ *        - .sidebarPrimary
+ *        - .sidebar
+ *        - .isOpen
+ *        - .headerSpan
+ *        - .brandContainer
+ *        - .sidebarFooterText
+ */
 .app {
   display: grid;
   gap: 20px;
@@ -225,6 +264,7 @@ h6 {
   transition: transform 0.5s ease, visibility 0s linear 0.5s;
 }
 
+/* Estado: menú lateral abierto. js/index.js pone y quita esta clase */
 .isOpen {
   transform: translateX(0px);
   visibility: visible;
@@ -305,6 +345,7 @@ h6 {
   color: var(--color-text);
 }
 
+/* Modificador: marca en el menú la página en la que estamos */
 .menuItemActive {
   background: var(--color-border);
   font-weight: var(--font-weight-bold);
@@ -317,6 +358,7 @@ h6 {
   margin: 20px auto;
 }
 
+/* TODO: .menuList ya tiene otra regla más arriba (línea original 285); unir las dos */
 .menuList {
   margin: 0;
   padding: 0;
@@ -366,10 +408,11 @@ h6 {
   color: var(--color-text);
 }
 
+/* Modificador: botón del tema (claro u oscuro) que está activo. Lo gestiona js/index.js */
 .appearanceIsActive {
   color: var(--color-yellow);
   border: var(--border-width-thin) solid var(--color-yellow);
-  transition: all 0.5s ease;
+  transition: all 0.5s ease; /* TODO: indicar solo las propiedades que cambian en vez de all */
 }
 
 .appearanceButtonLight,
@@ -380,6 +423,20 @@ h6 {
 
 /* Estilos del Main y comportamiento de todas las secciones*/
 
+/*---------- Fin de Menú lateral ----------*/
+
+/*---------- Main ----------*/
+/*  Descripción: Contenido principal: barra superior, breadcrumbs, tamaño de pantalla y textos comunes (kicker, title, text)
+ *  Estructura:
+ *        - .main
+ *        - .mainToolbar
+ *        - .breadcrumbsLink
+ *        - .hero
+ *        - .displayInfo
+ *        - .mainHeaderContainer
+ *        - .kicker
+ *        - .title
+ */
 .main {
   min-width: 0;
   padding-top: var(--space-6);
@@ -408,6 +465,7 @@ main {
   padding-top: var(--space-6);
 }
 
+/* TODO: .mainToolbar ya tiene otra regla más arriba (línea original 388); unir las dos */
 .mainToolbar {
   display: flex;
   justify-content: space-between;
@@ -422,6 +480,7 @@ main {
   margin-bottom: var(--space-6);
 }
 
+/* TODO: .breadcrumbsLink ya tiene otra regla más arriba (línea original 395); unir las dos */
 .breadcrumbsLink {
   text-decoration: none;
   color: var(--color-text-secondary);
@@ -432,6 +491,7 @@ main {
   color: var(--color-text);
 }
 
+/* Muestra en la barra superior solo el texto del tamaño de pantalla actual (móvil, tablet o escritorio) */
 @media (max-width: 480px) {
   .displayInfoDesktop {
     display: none;
@@ -492,6 +552,20 @@ main {
   margin: var(--space-8) 0;
 }
 
+/*---------- Fin de Main ----------*/
+
+/*---------- Diccionario ----------*/
+/*  Descripción: Filtros por categoría, tabla de entradas y tarjeta con la descripción de cada entrada
+ *  Estructura:
+ *        - .dictionaryContainer
+ *        - .dictionaryButton
+ *        - .dictionaryButtonIsActive
+ *        - .dictionaryContentContainer
+ *        - .dictionaryContentTh
+ *        - .dictionaryContentTr
+ *        - .dictionaryContentTd
+ *        - .tableTitle
+ */
 .dictionaryContainer {
   display: flex;
   flex-wrap: wrap;
@@ -520,6 +594,7 @@ main {
   background: #222;
 }
 
+/* Modificador: botón activo del filtro. js/index.js mueve esta clase al botón pulsado */
 .dictionaryButtonIsActive {
   border: 1px solid var(--color-border-strong);
   color: var(--color-text);
@@ -528,7 +603,7 @@ main {
 .dictionaryContentContainer {
   display: flex;
   flex: 1;
-  flex-direction: row wrap;
+  flex-direction: row wrap; /* BUG: valor no válido, flex-direction solo acepta una dirección (para varias líneas usar flex-wrap) */
   justify-content: center;
   align-content: center;
   gap: var(--space-5);
@@ -596,15 +671,18 @@ main {
   margin: var(--space-8) 0;
 }
 
+/* Estado: oculta los elementos que no coinciden con el filtro. La pone js/index.js */
 .isInvisible {
   display: none;
 }
 
+/* Modificador: botón activo del filtro. js/index.js mueve esta clase al botón pulsado */
 .buttonIsActive {
   border: 1px solid var(--color-border-strong);
   color: var(--color-text);
 }
 
+/* Modificador: las dos clases juntas (sin espacio) solo afectan a la pestaña activa */
 .tabButton.isActive {
   color: var(--color-text);
 }
@@ -623,14 +701,17 @@ main {
   background-color: var(--color-cyan-bright);
 }
 
+/* Las pestañas están ocultas por defecto; js/index.js añade isVisible a la que se debe ver */
 .tabContent {
   display: none;
 }
 
+/* Modificador: contenido de la pestaña elegida */
 .tabContent.isVisible {
   display: grid;
 }
 
+/* Responsive: pantallas hasta 1010px */
 @media (max-width: 1010px) {
   .dictionaryContentContainer {
     flex-direction: column;
@@ -647,8 +728,10 @@ main {
   }
 }
 
+/* Responsive: pantallas hasta 600px */
 @media (max-width: 600px) {
   /* ocultar Número (1) y Categoría (3) */
+  /* nth-child: selecciona el elemento por su posición dentro de su padre */
   .dictionaryContentTh:nth-child(1),
   .dictionaryContentTd:nth-child(1),
   .dictionaryContentTh:nth-child(3),
@@ -665,6 +748,20 @@ main {
   }
 }
 
+/*---------- Fin de Diccionario ----------*/
+
+/*---------- Footer ----------*/
+/*  Descripción: Pie de página con logo, menú y créditos
+ *  Estructura:
+ *        - .footerCustom
+ *        - .footer
+ *        - .footerContainer
+ *        - .footerMenu
+ *        - .footerList
+ *        - .footerItem
+ *        - .footerText
+ *        - .caps
+ */
 /* estilos y comportamineto del footer */
 .footerCustom {
   border: none;
@@ -741,6 +838,19 @@ li.footerItem {
 
 /* Comportamiento de la barra de color*/
 
+/*---------- Fin de Footer ----------*/
+
+/*---------- Barra de colores ----------*/
+/*  Descripción: Franja decorativa de colores al final de la página
+ *  Estructura:
+ *        - .bottomBar
+ *        - .bottomBarSeg
+ *        - .black
+ *        - .red
+ *        - .white
+ *        - .cyan
+ *        - .yellow
+ */
 .bottomBar {
   display: flex;
   width: 100%;
@@ -773,8 +883,14 @@ li.footerItem {
 }
 
 
+/*---------- Fin de Barra de colores ----------*/
+
+/*---------- Responsive del footer ----------*/
+/*  Descripción: El footer pasa a una sola columna centrada en pantallas pequeñas
+ */
 /*Responsive del footer*/
 
+/* Responsive: pantallas hasta 768px */
 @media (max-width: 768px) {
 
   .footerContainer {
@@ -817,3 +933,4 @@ li.footerItem {
   }
 
 }
+/*---------- Fin de Responsive del footer ----------*/

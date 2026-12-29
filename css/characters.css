@@ -1,3 +1,20 @@
+/*--------------------------------------------*\
+characters.css
+Estructura general:
+- Reset
+- Global
+- Menú lateral
+- Main
+- Personajes
+- Blog
+- Footer
+- Barra de colores
+- Responsive del footer
+\*--------------------------------------------*/
+
+/*---------- Reset ----------*/
+/*  Descripción: Quita los estilos por defecto del navegador para partir de cero (Reset Pro de Edu)
+ */
 @charset "UTF-8";
 
 :root {
@@ -5,6 +22,7 @@
   font-family: system-ui, sans-serif; 
   scroll-behavior : smooth ;          
 }
+/* Accesibilidad: si el usuario desactivó las animaciones en su sistema, se anulan transiciones y animaciones */
 @media (prefers-reduced-motion: reduce) {
   * {
     -webkit-animation: none;
@@ -13,6 +31,7 @@
     transition: none;
   }
 }
+/* Reset: quita los estilos de todas las etiquetas menos las multimedia. :where() deja la especificidad en 0 para que cualquier clase lo pueda sobrescribir */
 *:where(:not(html, iframe, canvas, img, svg, video, audio):not(svg *, symbol *)) {
   all: unset;
   display: revert;
@@ -84,6 +103,7 @@ p svg{
   display: inline;
   width: initial;
 }
+/* Reset: los elementos editables vuelven a dejar escribir y seleccionar texto */
 :where([contenteditable]:not([contenteditable="false"])) {
   -moz-user-modify: read-write;
   -webkit-user-modify: read-write;
@@ -91,10 +111,16 @@ p svg{
   -webkit-line-break: after-white-space;
   -webkit-user-select: auto;
 }
+/* Reset: los elementos que se pueden arrastrar recuperan su comportamiento */
 :where([draggable="true"]) {
   -webkit-user-drag: element;
 }
 
+/*---------- Fin de Reset ----------*/
+
+/*---------- Global ----------*/
+/*  Descripción: Estilos base del documento: fondo, tipografía y colores generales
+ */
 body {
   min-height: 100vh;
   color:inherit;
@@ -112,7 +138,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: var(--font-body);
-  transition: all 0.5s ease;
+  transition: all 0.5s ease; /* TODO: indicar solo las propiedades que cambian en vez de all */
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -121,6 +147,20 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Crea el espacio del menu lateral y sus estilos junto con unos comportamientos sencillos  */
 
+/*---------- Fin de Global ----------*/
+
+/*---------- Menú lateral ----------*/
+/*  Descripción: Layout de la app, menú lateral (sidebar), navegación y botones de Apariencia
+ *  Estructura:
+ *        - .app
+ *        - .sidebarHeader
+ *        - .sidebarPrimary
+ *        - .sidebar
+ *        - .isOpen
+ *        - .headerSpan
+ *        - .brandContainer
+ *        - .brandKicker
+ */
 .app {
   display: grid;
   gap: 20px;
@@ -158,6 +198,7 @@ h1, h2, h3, h4, h5, h6 {
   transition: transform 0.5s ease, visibility 0s linear 0.5s;
 }
 
+/* Estado: menú lateral abierto. js/index.js pone y quita esta clase */
 .isOpen {
   transform: translateX(0px);
   visibility: visible;
@@ -230,6 +271,7 @@ h1, h2, h3, h4, h5, h6 {
   margin: 20px auto;
 }
 
+/* TODO: .menuList ya tiene otra regla más arriba (línea original 203); unir las dos */
 .menuList {
   margin: 0;
   padding: 0;
@@ -276,10 +318,11 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-text);
 }
 
+/* Modificador: botón del tema (claro u oscuro) que está activo. Lo gestiona js/index.js */
 .appearanceIsActive {
   color: var(--color-yellow);
   border: var(--border-width-thin) solid var(--color-yellow);
-  transition: all 0.5s ease;
+  transition: all 0.5s ease; /* TODO: indicar solo las propiedades que cambian en vez de all */
 }
 
 .appearanceButtonLight,
@@ -292,6 +335,18 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Estilos del Main y comportamiento de todas las secciones*/
 
+/*---------- Fin de Menú lateral ----------*/
+
+/*---------- Main ----------*/
+/*  Descripción: Contenido principal: barra superior, breadcrumbs, tamaño de pantalla y textos comunes (kicker, title, text)
+ *  Estructura:
+ *        - .main
+ *        - .mainToolbar
+ *        - .breadcrumbsLink
+ *        - .hero
+ *        - .heroWelcome
+ *        - .mapPreview
+ */
 .main {
   min-width: 0;
   padding-top: var(--space-6);
@@ -326,6 +381,16 @@ h1, h2, h3, h4, h5, h6 {
   border: 0.25rem solid red;
 }
 
+/*---------- Fin de Main ----------*/
+
+/*---------- Personajes ----------*/
+/*  Descripción: Cabecera de la página y tarjeta destacada
+ *  Estructura:
+ *        - .charactersHeader
+ *        - .charactersContainer
+ *        - .charactersMainCard
+ *        - .charactersMainCarddescription
+ */
 .charactersHeader {
   border: 0.25rem solid red;
 }
@@ -354,6 +419,16 @@ h1, h2, h3, h4, h5, h6 {
   border: 0.25rem solid red
 }
 
+/*---------- Fin de Personajes ----------*/
+
+/*---------- Blog ----------*/
+/*  Descripción: Tarjetas de las últimas entradas
+ *  Estructura:
+ *        - .blogCard
+ *        - .blogCardImage
+ *        - .blogCardContainer
+ *        - .blogContainer
+ */
 .blogCard {
   border: 0.25rem solid red
 }
@@ -377,6 +452,20 @@ h1, h2, h3, h4, h5, h6 {
     min-width: 40vw;
 }
 
+/*---------- Fin de Blog ----------*/
+
+/*---------- Footer ----------*/
+/*  Descripción: Pie de página con logo, menú y créditos
+ *  Estructura:
+ *        - .footerCustom
+ *        - .footer
+ *        - .footerContainer
+ *        - .footerMenu
+ *        - .footerList
+ *        - .footerText
+ *        - .caps
+ *        - .alignCenter
+ */
 /* estilos y comportamineto del footer */
 .footerCustom {
   border: none;
@@ -445,6 +534,19 @@ li.footerItem {
 
 /* Comportamiento de la barra de color*/
 
+/*---------- Fin de Footer ----------*/
+
+/*---------- Barra de colores ----------*/
+/*  Descripción: Franja decorativa de colores al final de la página
+ *  Estructura:
+ *        - .bottomBar
+ *        - .bottomBarSeg
+ *        - .black
+ *        - .red
+ *        - .white
+ *        - .cyan
+ *        - .yellow
+ */
 .bottomBar {
   display: flex;
   width: 100%;
@@ -477,8 +579,20 @@ li.footerItem {
 }
 
 
+/*---------- Fin de Barra de colores ----------*/
+
+/*---------- Responsive del footer ----------*/
+/*  Descripción: El footer pasa a una sola columna centrada en pantallas pequeñas
+ *  Estructura:
+ *        - .footerLogo
+ *        - .footerMenu
+ *        - .footerList
+ *        - .alignEnd
+ *        - .footerText
+ */
 /*Responsive del footer*/
 
+/* Responsive: pantallas hasta 768px */
 @media (max-width: 768px) {
 
   .footerContainer {
@@ -493,12 +607,14 @@ li.footerItem {
   text-align: center;
 }
 
+/* TODO: .footerMenu ya tiene otra regla más arriba (línea original 398); unir las dos */
 .footerMenu {
   display: flex;
   justify-content: center;
   align-content: center;
 }
 
+/* TODO: .footerList ya tiene otra regla más arriba (línea original 404); unir las dos */
 .footerList {
   display: flex;
   flex-direction: column;
@@ -509,15 +625,18 @@ li.footerItem {
   padding: 0;
 }
 
+/* TODO: .alignEnd ya tiene otra regla más arriba (línea original 435); unir las dos */
 .alignEnd {
 
   text-align: center;
   align-content: center;
 }
 
+/* TODO: .footerText ya tiene otra regla más arriba (línea original 421); unir las dos */
 .footerText {
   text-align: center;
   align-content: center;
 }
 
 }
+/*---------- Fin de Responsive del footer ----------*/
