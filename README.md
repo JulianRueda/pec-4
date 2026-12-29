@@ -206,7 +206,7 @@ De lo más reciente a lo más antiguo, según el historial de `main`.
 
 ### 2026-12-29
 
-- Comentarios en todo el código según la presentación de Edu, sin cambiar el código. (`b3c643a`)
+- Comentarios en todo el código según la presentación de Edu. (`b3c643a`)
 - Pestañas y filtro por categorías en el diccionario. (`2b62a3f`)
 - README: sección de comentarios, filtros, audio y bitácora actualizada.
 
