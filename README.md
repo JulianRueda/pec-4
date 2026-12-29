@@ -66,8 +66,10 @@ El hero salió de un prototipo hecho con IA (`dema-hero-v5/`), que eliminé del 
 
 | Archivo | Líneas | Qué es |
 |---|---|---|
-| `index.html` | 118–404 | Bloque del hero (`<div class="demaHero" id="dema-hero">`) |
-| `index.html` | 586–594 | Sección "Los nueve obispos" (`<section class="next">`), la rellena `main.js` |
+| `index.html` | 201–487 | Bloque del hero (`<div class="demaHero" id="dema-hero">`), con sus comentarios de inicio y fin |
+| `index.html` | 695–703 | Sección "Los nueve obispos" (`<section class="next">`), la rellena `main.js` |
+
+Los números de línea cambiaron el 2026-12-29 al añadir los comentarios del código (antes eran 118–404 y 586–594).
 
 ### Cambios de la IA en esos archivos (2026-12-23)
 
@@ -88,10 +90,19 @@ Se tocaron `css/styles.css`, `js/main.js` y el bloque del hero de `index.html`:
 - **Minimapa cuadrado en móvil:** ya no se estira en óvalo; mide de 96 a 120px según el ancho.
 - **Controles fuera de la pantalla:** al entrar al juego en móvil, el scroll se quedaba corto (por el `scroll-behavior: smooth` de la página y el `.stage` sticky) y el joystick quedaba por debajo del borde. Ahora el hero se coloca exactamente arriba antes de bloquear el scroll.
 
+### Cambios de la IA para el rendimiento del hero (2026-12-26)
+
+Se tocaron `css/styles.css` y `js/main.js`:
+
+- **Carga más rápida:** el hero arranca después del primer pintado de la página, así el contenido aparece antes (primer pintado de 476 ms a 144 ms).
+- **Textura del suelo:** se dibuja agrupando los puntos por color, con muchos menos cambios de color en el canvas.
+- **Scroll más fluido:** las variables `--p` y `--p2` se escriben solo en `.intro` y `.layer2`, y las etiquetas de las torres solo se actualizan si cambian (frames de scroll de unos 14 ms a 7 ms).
+- **Menú del home:** con `bottom: 0` y `height: auto` en `.sidebar:popover-open`, el menú ocupa todo el alto de la pantalla y se puede hacer scroll hasta el final.
+
 ## Estructura del proyecto
 
 ```
-├── index.html               # Inicio (el hero fue desarrollado enteramente por IA: líneas 118–404 y 586–594)
+├── index.html               # Inicio (el hero fue desarrollado enteramente por IA: líneas 201–487 y 695–703)
 ├── archives.html            # Archivos de Dema
 ├── archives-document.html   # Documento individual
 ├── characters.html          # Personajes y facciones
@@ -105,10 +116,10 @@ Se tocaron `css/styles.css`, `js/main.js` y el bloque del hero de `index.html`:
 │   ├── styles.css           # Hero 3D con minijuego, solo lo carga index.html (los estilos del hero también fueron desarrollados por IA en su totalidad, por eso está en un documento aparte)
 │   └── <página>.css         # Un CSS por página
 ├── js/
-│   ├── index.js             # Tema claro / oscuro y menú lateral
+│   ├── index.js             # Tema claro / oscuro, menú lateral, pestañas, filtros y audio
 │   ├── config.js            # Configuración del hero (obispos, textos, colores) (desarrollado entero por IA)
 │   ├── main.js              # Lógica del hero 3D y del minijuego (desarrollado entero por IA)
-│   └── archives.js          # Página de archivos (pendiente, de momento vacío)
+│   └── archives.js          # Página de archivos (pendiente, vacío y sin enlazar en ningún HTML)
 ├── assets/                  # Imágenes .webp de la web, iconos del menú e icono de la página
 └── docs/                    # Capturas del diseño
 
@@ -123,6 +134,28 @@ Las clases CSS y los atributos `class` de HTML usan **lower camelCase**:
 - Modificador o estado: `appearanceButtonLight`, `appearanceButtonDark`
 
 No se usan guiones, doble guion ni guiones bajos en los nombres de clases. La estructura del proyecto se organiza en bloques independientes por página, manteniendo una sola hoja CSS por HTML.
+
+## Comentarios en el código
+
+El código está comentado siguiendo la presentación *Comentarios en Código* de Edu: los comentarios explican el porqué, van siempre antes del código y no usan abreviaciones. Al añadirlos (2026-12-29) no se cambió ninguna línea de código: comparando cada archivo sin comentarios con su versión anterior, el código es idéntico.
+
+| Tipo | Qué lleva cada archivo |
+|---|---|
+| **HTML** (las 9 páginas) | Estructura general antes del `<!DOCTYPE>`; inicio, descripción y `Fin de …` en cada bloque (Head, menú lateral, contenido principal, secciones de la página, footer y barra de colores); notas en atributos que pueden confundir (`defer`, `aria-expanded`, `role="search"`, `aria-hidden`, los `id` de las eras) |
+| **CSS** (un archivo por página) | Estructura general con la lista de bloques; cada bloque con `/*---------- Nombre ----------*/`, descripción, clases principales y cierre; notas en selectores complejos (`:where()`, modificadores de estado, pseudoelementos, `nth-child`, selectores descendientes y cada `@media`) |
+| **`css/tokens.css`** | Estructura general; cada variable ya tenía su comentario |
+| **JS** (`index.js`, `archives.js`) | Estructura general (interacciones, datos y bloques); descripción de cada constante y JSDoc (`@param`, `@return`) en funciones y eventos |
+
+Los archivos hechos con IA (`css/styles.css`, `js/config.js` y `js/main.js`) ya estaban comentados y no se tocaron.
+
+### Etiquetas de tareas pendientes
+
+Siguiendo la presentación, lo que falta por terminar o corregir se marca dentro del código:
+
+- `TODO:` algo por hacer (por ejemplo, quitar los `console.log`, usar `transition` solo con las propiedades que cambian, unir selectores repetidos o cambiar textos de ejemplo).
+- `BUG:` algo que no funciona como debería (por ejemplo, `flex-direction: row wrap` en `dictionary.css`, que no es un valor válido).
+
+Para encontrarlos todos, busca `TODO:` y `BUG:` en el editor.
 
 ## Cómo verlo
 
@@ -153,10 +186,40 @@ Script compartido por todas las páginas. Se carga en el `<head>` con `defer`, a
   - se quita `isVisible` de todas las secciones y se añade a la que corresponde.
 - El CSS muestra solo la sección con `isVisible` y resalta la tarjeta con `isActive`.
 - Cada tarjeta es además un enlace (`#beforeBlurryface`, `#trench`…) que baja hasta su era con scroll suave.
+- Si se llega desde el home con un hash (por ejemplo `eras.html#trench`), la función `openTabHash()` abre directamente esa pestaña.
+
+### Filtros por categoría (`timeline.html` y `dictionary.html`)
+
+- Cada elemento que se filtra lleva su categoría como clase: `filterItem dema` en la línea del tiempo y `filterItemD lugares` en las filas del diccionario.
+- Los botones (`.filterButton` y `.filterButtonD`) están en el mismo orden que las listas `categorias` y `categoriasD` de `js/index.js`, así que la posición del botón dice qué categoría buscar.
+- Al pulsar un botón:
+  - se mueve la clase `buttonIsActive` al botón pulsado;
+  - se ocultan todos los elementos con `isInvisible` y se vuelven a mostrar los que tienen la clase de la categoría (o todos, si el botón es "Todos").
+
+### Audio
+
+- El botón `.playerButton` reproduce el `<audio class="playerAudio">` del reproductor. Solo se activa en las páginas que tienen los dos elementos.
 
 ## Bitácora
 
 De lo más reciente a lo más antiguo, según el historial de `main`.
+
+### 2026-12-29
+
+- Comentarios en todo el código según la presentación de Edu, sin cambiar el código. (`b3c643a`)
+- Pestañas y filtro por categorías en el diccionario. (`2b62a3f`)
+- README: sección de comentarios, filtros, audio y bitácora actualizada.
+
+### 2026-12-28
+
+- Estilos del diccionario casi terminados, corrección de la función `addIsActive` y filtro de la línea del tiempo funcionando. (`59c2e42`)
+- Filtro por categorías en la línea del tiempo, nuevas imágenes de *I Am Clancy* e *I Am Torchbearer* y ajuste del menú activo en Archivos. (`a6b34a6`)
+
+### 2026-12-26
+
+- Títulos con `clamp()` para que no se salgan en móvil y meta tags (descripción y Open Graph) en todas las páginas. (`7f91b24`)
+- Imagen de Open Graph optimizada: de un JPEG de 2 MB a un WebP de 26 KB (`top-lore.webp`). (`650f8bf`)
+- Icono de la web, rendimiento del hero (con IA), correcciones en móvil, medidas de `tokens.css` de px a rem, `z-index` del menú y scroll completo del menú en todas las páginas. (`cef0c9e`)
 
 ### 2026-12-23
 
