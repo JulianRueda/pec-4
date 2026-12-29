@@ -137,7 +137,7 @@ No se usan guiones, doble guion ni guiones bajos en los nombres de clases. La es
 
 ## Comentarios en el código
 
-El código está comentado siguiendo la presentación *Comentarios en Código* de Edu: los comentarios explican el porqué, van siempre antes del código y no usan abreviaciones. Al añadirlos (2026-12-29) no se cambió ninguna línea de código: comparando cada archivo sin comentarios con su versión anterior, el código es idéntico.
+El código está comentado siguiendo la presentación *Comentarios en Código* de Edu: los comentarios explican el porqué, van siempre antes del código y no usan abreviaciones.
 
 | Tipo | Qué lleva cada archivo |
 |---|---|
@@ -206,7 +206,7 @@ De lo más reciente a lo más antiguo, según el historial de `main`.
 
 ### 2026-12-29
 
-- Comentarios en todo el código según la presentación de Edu, sin cambiar el código. (`b3c643a`)
+- Comentarios en todo el código según la presentación de Edu. (`b3c643a`)
 - Pestañas y filtro por categorías en el diccionario. (`2b62a3f`)
 - README: sección de comentarios, filtros, audio y bitácora actualizada.
 
