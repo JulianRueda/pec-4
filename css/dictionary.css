@@ -492,13 +492,6 @@ main {
   margin: var(--space-8) 0;
 }
 
-.dictionaryContentContainer {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  width: 100vw;
-}
-
 .dictionaryContainer {
   display: flex;
   flex-wrap: wrap;
@@ -534,13 +527,13 @@ main {
 
 .dictionaryContentContainer {
   display: flex;
+  flex: 1;
   flex-direction: row wrap;
   justify-content: center;
   align-content: center;
   gap: var(--space-5);
   align-items: start;
   margin-top: var(--space-7);
-  width: 90%;
 }
 
 
@@ -551,23 +544,19 @@ main {
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
   letter-spacing: var(--letter-spacing-wide);
-  text-align: left;
 }
 
 .dictionaryContentTr {
   border-bottom: var(--border-width-thin) solid var(--color-border);
   transition: background 0.2s;
-  margin: var(--space-4);
 }
 
-.dictionaryContentTr:hover,
-.dictionaryContentTrIsActive {
+.dictionaryContentTr:hover {
   background: var(--color-surface-raised);
 }
 
 .dictionaryContentTd {
   padding: var(--space-5) var(--space-2);
-  vertical-align: middle;
   color: var(--color-text-muted);
   font-size: var(--font-size-lg);
   letter-spacing: var(--letter-spacing-wide);
@@ -582,7 +571,7 @@ main {
   align-content: center;
   display: inline-block;
   min-width: 4.5rem;
-  margin: var(--space-4) 0;
+  margin: var(--space-8) 0;
   padding: var(--space-1) var(--space-4);
   border: var(--border-width-thin) solid var(--color-border);
   color: var(--color-cyan-bright);
@@ -590,12 +579,12 @@ main {
 }
 
 .dictionaryContentDescription {
-  position: sticky; 
+  position: sticky;
   top: var(--space-6);
 }
 
-.dictionaryCardStatus{
-  font-size: var(--font-size-4xl);
+.dictionaryCardStatus {
+  font-size: clamp(1.75rem, 9vw, var(--font-size-4xl));
   line-height: var(--line-height-heading);
 }
 
@@ -607,10 +596,73 @@ main {
   margin: var(--space-8) 0;
 }
 
-@media (max-width: 1000px) {
+.isInvisible {
+  display: none;
+}
+
+.buttonIsActive {
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.tabButton.isActive {
+  color: var(--color-text);
+}
+
+.tabButton {
+  align-content: center;
+  display: inline-block;
+  margin: var(--space-4) 0;
+  padding: var(--space-1) var(--space-4);
+  border: var(--border-width-thin) solid var(--color-border);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.tabButton:hover {
+  background-color: var(--color-cyan-bright);
+}
+
+.tabContent {
+  display: none;
+}
+
+.tabContent.isVisible {
+  display: grid;
+}
+
+@media (max-width: 1010px) {
   .dictionaryContentContainer {
     flex-direction: column;
-  } 
+    align-items: stretch;
+  }
+
+  .dictionaryContentList {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .dictionaryContentTable {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  /* ocultar Número (1) y Categoría (3) */
+  .dictionaryContentTh:nth-child(1),
+  .dictionaryContentTd:nth-child(1),
+  .dictionaryContentTh:nth-child(3),
+  .dictionaryContentTd:nth-child(3) {
+    display: none;
+  }
+
+  /* letra y espacios más pequeños en móvil */
+  .dictionaryContentTh,
+  .dictionaryContentTd {
+    font-size: var(--font-size-base);
+    padding: var(--space-3) var(--space-2);
+    letter-spacing: 0;
+  }
 }
 
 /* estilos y comportamineto del footer */

@@ -145,8 +145,8 @@ const openTabHash = () => {
 
 openTabHash()
 
-// Cuando hago CLICK en un .timelineButton
-    // quito timelineButtonIsActive a todos y se lo pongo al pulsado
+// Cuando hago CLICK en un .filterButton
+    // quito ButtonIsActive a todos y se lo pongo al pulsado
     // averiguo la categoría del botón
     // recorro todos los .timelineItem add isInvisible
         // si tiene la categoria todos le remove isInvisible
@@ -154,7 +154,7 @@ openTabHash()
 
 const filterButtons = document.querySelectorAll(`.filterButton`)
 const filterItems = document.querySelectorAll(`.filterItem`)
-const categorias = ["todos", "dema", "trench", "rebelion", "recap"]
+const categorias = ["todos", "dema", "trench", "rebelion", "recap", "lugares", "personajes", "facciones"]
 
 filterButtons.forEach((_, i) => {
     filterButtons[i].addEventListener(`click`, (e) => {
@@ -176,6 +176,37 @@ filterButtons.forEach((_, i) => {
 
         else if (filterItems[j].classList.contains(categorias[i])) {
                 filterItems[j].classList.remove(`isInvisible`);
+            }
+        })
+    })
+        
+
+});
+
+const filterButtonsD = document.querySelectorAll(`.filterButtonD`)
+const filterItemsD = document.querySelectorAll(`.filterItemD`)
+const categoriasD = ["todos", "lugares", "personajes", "facciones"]
+
+filterButtonsD.forEach((_, i) => {
+    filterButtonsD[i].addEventListener(`click`, (e) => {
+
+        filterButtonsD.forEach((_, i) => {
+            filterButtonsD[i].classList.remove(`buttonIsActive`)
+        });
+
+        filterButtonsD[i].classList.add(`buttonIsActive`);
+
+    filterItemsD.forEach((_, j) =>{
+
+        filterItemsD[j].classList.add(`isInvisible`);
+
+        if (categoriasD[i] === `todos`){
+
+            filterItemsD[j].classList.remove(`isInvisible`);
+        }
+
+        else if (filterItemsD[j].classList.contains(categoriasD[i])) {
+                filterItemsD[j].classList.remove(`isInvisible`);
             }
         })
     })

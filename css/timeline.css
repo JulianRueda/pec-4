@@ -535,7 +535,7 @@ h6 {
     align-items: start;
 }
 
-.timelineItem.isInvisible{
+.isInvisible{
   display: none;
 }
 
