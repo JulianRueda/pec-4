@@ -85,12 +85,19 @@ if (!ROOT){
 /* El .stage del hero es sticky y va después del <aside class="sidebar"> en el HTML,
    así que se pintaría encima del menú. Sin z-index y sin mover el aside: el sidebar pasa
    a la "top layer" del navegador como popover manual siempre abierto. Tu CSS
-   (transform / .isOpen) y tu index.js siguen decidiendo si se ve o no. */
+   (transform / .isOpen) y tu index.js siguen decidiendo si se ve o no.
+   Se abre en el siguiente frame: pasar el menú a la top layer obliga a recalcular
+   el layout de la página, y si se hiciera aquí, las lecturas de estilos y medidas
+   del arranque (tokens, fuentes, tamaño del stage) forzarían ese cálculo en mitad
+   del arranque ("forced reflow" en Lighthouse). En el frame siguiente se junta
+   con el resto de cambios y el navegador lo calcula una sola vez. */
 (function(){
   var sb = document.querySelector('.sidebar');
   if (!sb || !sb.showPopover) return;          // navegador sin popover: el menú queda como antes
-  sb.setAttribute('popover', 'manual');
-  sb.showPopover();
+  requestAnimationFrame(function(){
+    sb.setAttribute('popover', 'manual');
+    sb.showPopover();
+  });
 })();
 
 var C = window.DEMA_CONFIG;
@@ -114,11 +121,20 @@ function parseColor(str){
   return null;
 }
 var RGB = {};
+// Fuentes de tus tokens (--font-display y --font-body vía los alias --dh-*) para
+// las texturas del canvas. Se leen aquí, junto a los colores, en una sola lectura
+// de estilos: más abajo el arranque ya ha modificado el DOM y leer los estilos
+// entonces obligaría al navegador a recalcularlos otra vez.
+var FONT_DISPLAY = '"Dela Gothic One", sans-serif', FONT_BODY = '"Nunito Sans", sans-serif';
 (function readTokens(){
   var cs = ROOT ? getComputedStyle(ROOT) : null;
   [['red','--dh-red'],['blue','--dh-cyan'],['yellow','--dh-yellow'],['white','--dh-white']].forEach(function(pair){
     RGB[pair[0]] = (cs && parseColor(cs.getPropertyValue(pair[1]))) || C.colors[pair[0]];
   });
+  if (cs){
+    FONT_DISPLAY = cs.getPropertyValue('--dh-display').trim() || FONT_DISPLAY;
+    FONT_BODY = cs.getPropertyValue('--dh-body').trim() || FONT_BODY;
+  }
 })();
 // Convierte [r,g,b] (0–1) en un color CSS para el canvas 2D (minimapa, texturas)
 function css(c, a){ return 'rgba(' + Math.round(c[0]*255) + ',' + Math.round(c[1]*255) + ',' + Math.round(c[2]*255) + ',' + (a == null ? 1 : a) + ')'; }
@@ -567,10 +583,8 @@ function groundCanvas(){
 }
 
 // Textura de la tapa del núcleo: disco blanco con "DEMA / CORE"
-// Usa las fuentes de tus tokens (--font-display para DEMA, --font-body para CORE)
+// Usa las fuentes de tus tokens (FONT_DISPLAY para DEMA, FONT_BODY para CORE), leídas en readTokens()
 var coreCv = document.createElement('canvas'); coreCv.width = coreCv.height = 512;
-var FONT_DISPLAY = (ROOT && getComputedStyle(ROOT).getPropertyValue('--dh-display').trim()) || '"Dela Gothic One", sans-serif';
-var FONT_BODY = (ROOT && getComputedStyle(ROOT).getPropertyValue('--dh-body').trim()) || '"Nunito Sans", sans-serif';
 function drawCore(){
   var g = coreCv.getContext('2d'); g.clearRect(0,0,512,512);
   g.fillStyle = '#050505'; g.fillRect(0,0,512,512);
@@ -1128,6 +1142,23 @@ function resize(){
 }
 window.addEventListener('resize', resize); resize();
 
+/* Posición del hero en la página, para calcular el progreso del scroll en update().
+   Antes se medía con getBoundingClientRect() en cada frame, y eso obligaba al
+   navegador a recalcular el layout si algo había cambiado (forced reflow). Ahora
+   se mide solo cuando puede cambiar (al redimensionar, cuando cambia el tamaño del
+   hero, al terminar de cargar la página y las fuentes) y en cada frame se usa
+   window.pageYOffset, que no obliga a recalcular nada. */
+var heroTop = 0, heroH = 1;
+function measureHero(){
+  var r = hero.getBoundingClientRect();
+  heroTop = r.top + window.pageYOffset; heroH = r.height;
+}
+measureHero();
+window.addEventListener('resize', measureHero);
+window.addEventListener('load', measureHero);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureHero);
+if ('ResizeObserver' in window) new ResizeObserver(measureHero).observe(hero);
+
 // Si el hero no está en pantalla, no dibujamos (ahorra batería).
 // La clase .paused congela también las animaciones CSS del hero (sección 12 de styles.css).
 var running = true;
@@ -1231,8 +1262,9 @@ function setLight(i, x, y, z, c, k, r){ lightPos[i*3] = x; lightPos[i*3+1] = y; 
 
 function update(dt){
   /* --- Scroll: progreso 0→1 dentro del hero (ignorado durante el juego) --- */
-  var hr = hero.getBoundingClientRect();
-  var p = clamp(-hr.top / Math.max(1, hr.height - window.innerHeight), 0, 1);
+  // Misma cuenta que con getBoundingClientRect(): la parte superior del hero respecto
+  // a la pantalla es heroTop - pageYOffset (ver measureHero)
+  var p = clamp((window.pageYOffset - heroTop) / Math.max(1, heroH - window.innerHeight), 0, 1);
   if (inGame()) p = 0;
   sp = damp(sp, p, 6, dt);
   // Solo tocamos el CSS cuando el valor cambia: así el navegador no recalcula
