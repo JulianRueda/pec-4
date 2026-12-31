@@ -49,11 +49,9 @@ Estructura general:
     <meta name="twitter:image:alt" content="Twenty One Pilots Lore Archive — Timeline de videos musicales" />
 
     <link rel="icon" type="image/x-icon" href="assets/web-icon.svg">
-    <!-- Fuentes: Dela Gothic One para títulos y Nunito Sans para el texto -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Nunito+Sans:wght@400;700;800;900&display=swap">
+    <!-- Fuentes: Dela Gothic One para títulos y Nunito Sans para el texto. Están alojadas en assets/fonts; preload hace que se descarguen a la vez que el CSS, sin esperar a leer tokens.css (crossorigin es obligatorio en las fuentes) -->
+    <link rel="preload" href="assets/fonts/dela-gothic-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/timeline.css" />
 
