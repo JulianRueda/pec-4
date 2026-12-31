@@ -1310,7 +1310,7 @@ html.demaLocked body {
 
 .roster {
   display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   background: var(--dh-border);
   border: var(--border-width-thin, 1px) solid var(--dh-border)
@@ -1330,23 +1330,23 @@ html.demaLocked body {
 .roster span {
   display: inline-grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-full, 50%);
   border: var(--border-width-medium, 2px) solid var(--c);
-  font: var(--font-weight-black, 900) var(--font-size-2xs, .5rem)/1 var(--dh-body);
+  font: var(--font-weight-black, 900) var(--font-size-md, .6875rem)/1 var(--dh-body);
   margin-bottom: var(--space-5, 18px)
 }
 
 .roster b {
   display: block;
-  font: var(--font-weight-black, 900) var(--font-size-md, .6875rem)/1.3 var(--dh-body);
+  font: var(--font-weight-black, 900) var(--font-size-xl, 1.125rem)/1.3 var(--dh-body);
   letter-spacing: var(--letter-spacing-wider, .12em)
 }
 
 .roster small {
   display: block;
-  font: var(--font-weight-extrabold, 800) var(--font-size-3xs, .4375rem)/1.4 var(--dh-body);
+  font: var(--font-weight-extrabold, 800) var(--font-size-base, .8rem)/1.4 var(--dh-body);
   letter-spacing: var(--letter-spacing-wide, .08em);
   color: var(--dh-muted);
   margin-top: var(--space-1, 4px)
@@ -1545,6 +1545,23 @@ html.demaLocked body {
 
   .roster {
     grid-template-columns: repeat(3, minmax(0, 1fr))
+  }
+}
+
+/* Móvil: con 3 columnas cada tarjeta mide menos de 130px, así que los textos de los obispos bajan para que los nombres largos (SACARVER) quepan */
+@media (max-width:520px) {
+  .roster button {
+    padding-inline: var(--space-2, 8px)
+  }
+
+  .roster b {
+    font-size: var(--font-size-md, .6875rem);
+    letter-spacing: var(--letter-spacing-normal, 0)
+  }
+
+  .roster small {
+    font-size: var(--font-size-xs, .5625rem);
+    letter-spacing: var(--letter-spacing-normal, 0)
   }
 }
 

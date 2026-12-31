@@ -66,10 +66,10 @@ El hero salió de un prototipo hecho con IA (`dema-hero-v5/`), que eliminé del 
 
 | Archivo | Líneas | Qué es |
 |---|---|---|
-| `index.html` | 201–487 | Bloque del hero (`<div class="demaHero" id="dema-hero">`), con sus comentarios de inicio y fin |
-| `index.html` | 695–703 | Sección "Los nueve obispos" (`<section class="next">`), la rellena `main.js` |
+| `index.html` | 201–492 | Bloque del hero (`<div class="demaHero" id="dema-hero">`), con sus comentarios de inicio y fin |
+| `index.html` | 700–708 | Sección "Los nueve obispos" (`<section class="next">`), la rellena `main.js` |
 
-Los números de línea cambiaron el 2026-12-29 al añadir los comentarios del código (antes eran 118–404 y 586–594).
+Los números de línea cambiaron el 2026-12-29 al añadir los comentarios del código (antes eran 118–404 y 586–594) y el 2026-12-31 al cambiar las fuentes y la cabecera (antes eran 201–487 y 695–703).
 
 ### Cambios de la IA en esos archivos (2026-12-23)
 
@@ -99,10 +99,27 @@ Se tocaron `css/styles.css` y `js/main.js`:
 - **Scroll más fluido:** las variables `--p` y `--p2` se escriben solo en `.intro` y `.layer2`, y las etiquetas de las torres solo se actualizan si cambian (frames de scroll de unos 14 ms a 7 ms).
 - **Menú del home:** con `bottom: 0` y `height: auto` en `.sidebar:popover-open`, el menú ocupa todo el alto de la pantalla y se puede hacer scroll hasta el final.
 
+### Cambios de la IA para Lighthouse (2026-12-31)
+
+Se tocaron `js/main.js` y `css/styles.css`:
+
+- **Forced reflow:** `main.js` ya no lee medidas justo después de escribir en el DOM. La posición del hero se guarda en `measureHero()` (al cargar, al cambiar el tamaño y con un `ResizeObserver`) y el scroll calcula el progreso con esos valores guardados. Las fuentes se leen junto con los colores en `readTokens()`, y el menú del home se abre en el siguiente frame.
+- **Total Blocking Time:** el arranque del hero (`DEMA_MAIN`) se divide en trozos con pausas (`scheduler.yield()` o `setTimeout`), y los shaders se comprueban con `KHR_parallel_shader_compile` sin bloquear. Antes era una sola tarea de 180–470 ms; ahora son trozos de 5–25 ms.
+- **Colores del hero:** el rojo del hero usa `--color-red-bright` y, en el tema claro, el cian y el amarillo usan `--color-signal` y `--color-highlight`, para que sus textos pasen el contraste. "Archivo // Siguiente sección" usa `--color-signal`.
+- **Sin `white-space`:** se quitaron los tres `white-space: nowrap` de las etiquetas del mapa y del aviso.
+
+### Cambios de la IA en "Los nueve obispos" (2026-12-31)
+
+Se tocó solo `css/styles.css`. La IA (Claude) hizo el ajuste:
+
+- **Textos más grandes, como el resto del sitio:** nombre del obispo de 11px a 18px (`--font-size-xl`), distrito y estado de 7px a 12,8px (`--font-size-base`) y número de 8px a 11px (`--font-size-md`), con el círculo de 30px a 40px.
+- **Cuadrícula de 3×3 siempre:** antes, en pantallas de más de 1100px los nueve obispos iban en una sola fila y los nombres largos no cabían.
+- **Móvil (hasta 520px):** los textos bajan a 11px y 9px, sin espaciado extra entre letras y con menos margen lateral, para que quepan los nombres largos como SACARVER.
+
 ## Estructura del proyecto
 
 ```
-├── index.html               # Inicio (el hero fue desarrollado enteramente por IA: líneas 201–487 y 695–703)
+├── index.html               # Inicio (el hero fue desarrollado enteramente por IA: líneas 201–492 y 700–708)
 ├── archives.html            # Archivos de Dema
 ├── archives-document.html   # Documento individual
 ├── characters.html          # Personajes y facciones
@@ -121,6 +138,7 @@ Se tocaron `css/styles.css` y `js/main.js`:
 │   ├── main.js              # Lógica del hero 3D y del minijuego (desarrollado entero por IA)
 │   └── archives.js          # Página de archivos (pendiente, vacío y sin enlazar en ningún HTML)
 ├── assets/                  # Imágenes .webp de la web, iconos del menú e icono de la página
+│   └── fonts/               # Fuentes alojadas en el proyecto (Dela Gothic One y Nunito Sans, .woff2 solo latino)
 └── docs/                    # Capturas del diseño
 
 ```
@@ -156,6 +174,28 @@ Siguiendo la presentación, lo que falta por terminar o corregir se marca dentro
 - `BUG:` algo que no funciona como debería (por ejemplo, `flex-direction: row wrap` en `dictionary.css`, que no es un valor válido).
 
 Para encontrarlos todos, busca `TODO:` y `BUG:` en el editor.
+
+## Rendimiento y accesibilidad
+
+Cambios hechos para mejorar la puntuación de Lighthouse:
+
+### Fuentes
+
+- Dela Gothic One y Nunito Sans se alojan en `assets/fonts/` y se declaran con `@font-face` en `css/tokens.css` (`font-display: swap` y solo el alfabeto latino). Antes venían de Google Fonts, que bloqueaba el primer pintado.
+- Cada HTML las precarga en el `<head>` con `<link rel="preload" as="font" type="font/woff2" crossorigin>`.
+- El vídeo de YouTube del home usa `loading="lazy"` y el dominio `youtube-nocookie.com`.
+
+### Accesibilidad
+
+- **Títulos:** en el menú lateral, "Lore TØP" ya no es un título (es un enlace al inicio) y "Menu" y "Apariencia" son `<h2>`, para que el orden de títulos sea correcto. El logo de la cabecera móvil también enlaza a `index.html`.
+- **Breadcrumbs:** son un `<nav aria-label="Ruta de navegación">` con la ruta de cada página (Página / Inicio / página actual). Todos los pasos son enlaces, y el de la página actual lleva `aria-current="page"`.
+- **Vídeo:** el `iframe` tiene un `title` descriptivo ("Videoclip de Nico and the Niners de Twenty One Pilots").
+- **`aria-label`** en los botones y enlaces que solo tienen icono.
+- **Contraste (WCAG AA):** todos los textos de las 9 páginas pasan en los dos temas.
+  - El `body` tiene un `background-color` y un `color` explícitos. Antes el fondo lo ponía el navegador y Lighthouse suponía que era blanco.
+  - Tokens nuevos o cambiados en `css/tokens.css`: `--color-red` más oscuro (fondo de botones con texto blanco), `--color-red-bright` y `--color-red-text` (rojo para texto), `--color-text-muted` más claro en el tema oscuro, `--color-signal` (cian para texto) y `--color-highlight` (amarillo para texto). Los dos últimos se oscurecen en el tema claro.
+  - Los CSS de página usan esos tokens en lugar de los colores de la paleta base cuando el color es de texto.
+- **Colores con variables:** fuera de `tokens.css` no queda ningún color hex suelto; todos usan `var()`. Se añadió `--color-surface-hover` para el gris de los hover y de los huecos de imagen. Dentro de `tokens.css`, cada variable tiene su valor directo (sin variables dentro de otras variables).
 
 ## Cómo verlo
 
@@ -204,11 +244,27 @@ Script compartido por todas las páginas. Se carga en el `<head>` con `defer`, a
 
 De lo más reciente a lo más antiguo, según el historial de `main`.
 
+### 2026-12-31
+
+- Sección "Los nueve obispos" con textos más grandes y cuadrícula de 3×3 en todas las pantallas (ajuste hecho por la IA en `css/styles.css`). README actualizado con los cambios del día.
+- Arreglo de la rotura del sitio: al editar los CSS con un script se borraron por error cuatro líneas del reset (el cierre de la regla `form, input, textarea…`), y el navegador ignoraba el resto de cada CSS. La IA me ayudó a encontrarlo y restaurarlas. (`980f804`)
+- Breadcrumbs con la ruta de cada página y accesibilidad de color: fondo explícito en el `body`, tokens de contraste para los dos temas y colores hex sustituidos por variables. (`1ed32a8`)
+- El logo enlaza al inicio en el menú y en la cabecera móvil, y cambio de niveles de los títulos del menú lateral. (`67730a3`)
+- `aria-label` en botones y enlaces. (`e895df5`)
+- Rendimiento del hero con IA: sin forced reflow y arranque dividido en trozos para bajar el Total Blocking Time. (`9ff4ab1`, `b7a129f`)
+- Fuentes alojadas en el proyecto con precarga, en lugar de Google Fonts. (`edde485`, `b7a129f`)
+- Optimización de fuentes e imágenes, página de personajes terminada e imágenes de los archivos. (`2cfff8f`)
+
+### 2026-12-29 (tarde)
+
+- Página de teorías terminada. (`6c1790a`)
+- README: ajustes en la sección de comentarios. (`bd9187f`, `6c63cc2`)
+
 ### 2026-12-29
 
 - Comentarios en todo el código según la presentación de Edu. (`b3c643a`)
 - Pestañas y filtro por categorías en el diccionario. (`2b62a3f`)
-- README: sección de comentarios, filtros, audio y bitácora actualizada.
+- README: sección de comentarios, filtros, audio y bitácora actualizada. (`204e374`)
 
 ### 2026-12-28
 
