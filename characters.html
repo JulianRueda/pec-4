@@ -15,6 +15,7 @@ Estructura general:
   Head
   Descripción: Metadatos, Open Graph, favicon, hojas de estilo y JavaScript de la página
 -->
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -48,6 +49,11 @@ Estructura general:
     <meta name="twitter:image:alt" content="Twenty One Pilots Lore Archive — Personajes de Dema y Trench">
 
     <link rel="icon" type="image/x-icon" href="assets/web-icon.svg">
+    <!-- Fuentes: Dela Gothic One para títulos y Nunito Sans para el texto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800;6..12,900&display=swap">
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/characters.css" />
     <!-- defer: el script se ejecuta cuando todo el HTML ya está cargado, así encuentra los elementos -->
@@ -65,7 +71,7 @@ Estructura general:
           Menú lateral
           Descripción: Navegación entre páginas, selector de tema y créditos. Se abre y se cierra con js/index.js
         -->
-       <aside class="sidebar">
+        <aside class="sidebar">
             <header class="sidebarHeader">
                 <div class="sidebarPrimary">
                     <div>
@@ -104,7 +110,7 @@ Estructura general:
                                 <li class="menuItem">
                                     <a href="dictionary.html">Diccionario del Lore</a>
                                 </li>
-                                <li class="menuItem">
+                                <li class="menuItem menuItemActive">
                                     <a href="characters.html">Personajes y Facciones</a>
                                 </li>
                                 <li class="menuItem">
@@ -113,7 +119,7 @@ Estructura general:
                                 <li class="menuItem">
                                     <a href="#">Discografica completa</a>
                                 </li>
-                                <li class="menuItem menuItemActive">
+                                <li class="menuItem ">
                                     <a href="theories.html">Teorias</a>
                                 </li>
                                 <li class="menuItem">
@@ -169,7 +175,7 @@ Estructura general:
               Barra superior
               Descripción: Breadcrumbs (dónde estamos) y texto con el tamaño de pantalla actual
             -->
-             <div class="mainToolbar">
+            <div class="mainToolbar">
                 <div class="breadcrumbs">
                     <p>Pagina / <a href="index.html" class="breadcrumbsLink">Archivos de Dema - Dema</a></p>
                 </div>
@@ -180,126 +186,192 @@ Estructura general:
                 </div>
             </div>
             <!-- Fin de Barra superior -->
-            
+
             <!--
-              Personajes
+              Personaje Principal y cabecera
               Descripción: Cabecera de la página y tarjeta destacada. TODO: los textos todavía son los de la página de teorías
             -->
             <section class="characters">
                 <div class="charactersHeader">
-                    <p class="charactersHeaderKicker kicker">Blog / Inteligencia Colectiva</p>
-                    <h2 class="charactersHeaderTitle title">Teorías de Dema</h2>
-                    <p class="charactersHeaderText text">Análisis, conexiones y lecturas de la comunidad. Cada entrada distingue
-                        las hipótesis del canon y enlaza sus fuentes.</p>
+                    <p class="charactersHeaderKicker kicker">Habitantes / Identidades</p>
+                    <h2 class="charactersHeaderTitle title">Personajes Y Facciones</h2>
+                    <p class="charactersHeaderText text">Perfiles, alianzas y simbolismo psicológico dentro de la
+                        narrativa.</p>
                 </div>
 
                 <div class="charactersContainer">
-                    <button href="#" class="theoriesButton">Protagonistas</button>
-                    <button href="#" class="theoriesButton">Banditos</button>
-                    <button href="#" class="theoriesButton">Los 9 Obispos</button>
+                    <button class="charactersButton buttonIsActive filterButtonC">Todos</button>
+                    <button class="charactersButton filterButtonC">Banditos</button>
+                    <button class="charactersButton filterButtonC">Los 9 Obispos</button>
+                    <button class="charactersButton filterButtonC">Facciones</button>
                 </div>
 
-                <div class="charactersMainCard">
+                <div class="charactersMainCard filterItemC banditos todos">
                     <div class="charactersMainCardimg">
-                        <img src="#" alt="Main Card Img" class="mainCardImage">
+                        <img src="assets/clancy-tyler.webp" alt="Clancy cubierto con una máscara roja y negra"
+                            class="mainCardImage">
                     </div>
                     <div class="charactersMainCarddescription">
-                        <p class="charactersMainCarddescriptionKicker"></p>
-                        <h2 class="charactersMainCarddescriptionTitle">Los Obispos son 9 inseguridades</h2>
-                        <p class="charactersMainCarddescriptionP">Una lectura extendida vincula a cada Obispo con una
-                            canción de Blurryface y un miedo:<br> Nico con crecer, Keons con la muerte, Vetomo con la
-                            conformidad y Nills con desaparecer.</p>
+                        <p class="charactersMainCarddescriptionKicker kicker">Sujeto 001 / Protagonista</p>
+                        <h2 class="charactersMainCarddescriptionTitle title">Clancy</h2>
+                        <p class="charactersMainCarddescriptiontext text">Narrador central y fugitivo reincidente de
+                            Dema que documentó su encierro a través de cartas clandestinas. Tras escapar a Voldsøy y
+                            recibir las astas de Ned, domina la psicoquinesis y adopta el rojo para regresar a la ciudad
+                            y romper el ciclo impuesto por los Obispos.</p>
                         <div class="charactersMainTags">
-                            <span>Lectura Simbólica</span>
-                            <span>Los 9 Obispos</span>
+                            <h4>Afiliación</h4>
+                            <p>Banditos (?)</p>
+                            <h4>Símbolo</h4>
+                            <p>Cinta roja / rebelión</p>
+                            <h4>Conexión</h4>
+                            <p>Nico / Torchbearer</p>
                         </div>
-                        <button href="#">Ver Mas</button>
+                        <div>
+                            <a href="https://dmaorg.info/found/15398642_14/clancy.php" class="buttonPrimary"
+                                target="_blank">Ver el
+                                Diario de Clancy</a>
+                        </div>
                     </div>
                 </div>
 
             </section>
-            <!-- Fin de Personajes -->
+            <!-- Fin de Personaje y cabecera -->
 
             <!--
               Blog
               Descripción: Tarjetas de las últimas entradas. TODO: las tarjetas repiten el mismo texto de ejemplo
             -->
             <section class="blog">
-                <h2 class="blogTitle">Últimas Entradas</h2>
                 <div class="blogContainer">
-                    <div class="blogCard">
-                        <img src="#" alt="Blog Card Img" class="blogCardImage">
-                        <p class="blogCardKicker">Simbolismo / 14.09.25</p>
-                        <h3 class="blogCardHeader">Los Obispos son nueve inseguridades</h3>
-                        <p class="blogCardP">Una lectura extendida vincula a cada Obispo con una canción de Blurryface
-                            y un miedo: Nico con crecer, Keons con la muerte, Vetomo con la conformidad y Nills con
-                            desaparecer.</p>
-                        <div class="blogCardContainer">
-                            <p>9 Conexiones</p>
-                            <p><a href="#">Leer Análisis</a></p>
-                        </div>
+                    <div class="blogCard filterItemC banditos todos">
+                        <img src="assets/torchbearer-josh.webp"
+                            alt="Josh Dun representando a Torchbearer con una antorcha" class="blogCardImage"
+                            loading="lazy">
+                        <p class="blogCardKicker kicker">Sujeto 002 / Aliado</p>
+                        <h3 class="blogCardHeader title">Torchbearer</h3>
+                        <p class="blogCardText text">Líder espiritual de los Banditos y guía incondicional de quienes
+                            logran cruzar los muros hacia Trench. Además de coordinar la resistencia desde el
+                            campamento, posee la capacidad de proyectarse a distancia como un ancla emocional para
+                            acompañar a Clancy en los momentos más críticos del viaje.</p>
                     </div>
-                    <div class="blogCard">
-                        <img src="#" alt="Blog Card Img" class="blogCardImage">
-                        <p class="blogCardKicker">Simbolismo / 14.09.25</p>
-                        <h3 class="blogCardHeader">Los Obispos son nueve inseguridades</h3>
-                        <p class="blogCardP">Una lectura extendida vincula a cada Obispo con una canción de Blurryface
-                            y un miedo: Nico con crecer, Keons con la muerte, Vetomo con la conformidad y Nills con
-                            desaparecer.</p>
-                        <div class="blogCardContainer">
-                            <p>9 Conexiones</p>
-                            <p><a href="#">Leer Análisis</a></p>
-                        </div>
+                    <div class="blogCard filterItemC obispos todos">
+                        <img src="assets/nico-blurryface.webp" alt="Nico y Blurryface observando desde la oscuridad"
+                            class="blogCardImage" loading="lazy">
+                        <p class="blogCardKicker kicker">Obispo 001 / Enemigo</p>
+                        <h3 class="blogCardHeader title">Los Obispos son nueve inseguridades</h3>
+                        <p class="blogCardText text">Líder absoluto del consejo de Dema y manifestación narrativa de
+                            Blurryface, vinculado a Stressed Out y al miedo a crecer. Persigue a Clancy desde su primera
+                            fuga dejando marcas de tinta negra sobre su cuello, simbolizando el peso paralizante de la
+                            duda y el juicio constante.</p>
                     </div>
-                    <div class="blogCard">
-                        <img src="#" alt="Blog Card Img" class="blogCardImage">
-                        <p class="blogCardKicker">Simbolismo / 14.09.25</p>
-                        <h3 class="blogCardHeader">Los Obispos son nueve inseguridades</h3>
-                        <p class="blogCardP">Una lectura extendida vincula a cada Obispo con una canción de Blurryface
-                            y un miedo: Nico con crecer, Keons con la muerte, Vetomo con la conformidad y Nills con
-                            desaparecer.</p>
-                        <div class="blogCardContainer">
-                            <p>9 Conexiones</p>
-                            <p><a href="#">Leer Análisis</a></p>
-                        </div>
+                    <div class="blogCard filterItemC obispos todos">
+                        <img src="assets/los-9-obispos.webp" alt="Obispo de Dema con capa roja iluminado por luz azul"
+                            class="blogCardImage" loading="lazy">
+                        <p class="blogCardKicker kicker">Obispo 002 / Enemigo</p>
+                        <h3 class="blogCardHeader title">Keons</h3>
+                        <p class="blogCardText text">Antiguo Obispo asignado al distrito de Clancy, asociado a
+                            Heavydirtysoul y a la confrontación con la mortalidad. Aunque formaba parte del régimen,
+                            traicionó en secreto a sus pares al controlar a Trash para hundir el submarino y facilitar
+                            la huida hacia Voldsøy, pagando su rebeldía con la ejecución.</p>
                     </div>
-                    <div class="blogCard">
-                        <img src="#" alt="Blog Card Img" class="blogCardImage">
-                        <p class="blogCardKicker">Simbolismo / 14.09.25</p>
-                        <h3 class="blogCardHeader">Los Obispos son nueve inseguridades</h3>
-                        <p class="blogCardP">Una lectura extendida vincula a cada Obispo con una canción de Blurryface
-                            y un miedo: Nico con crecer, Keons con la muerte, Vetomo con la conformidad y Nills con
-                            desaparecer.</p>
-                        <div class="blogCardContainer">
-                            <p>9 Conexiones</p>
-                            <p><a href="#">Leer Análisis</a></p>
-                        </div>
+                    <div class="blogCard filterItemC obispos todos">
+                        <img src="assets/sacarver.webp" alt="Sacarver sonriente ante un fondo amarillo y azul"
+                            class="blogCardImage" loading="lazy">
+                        <p class="blogCardKicker kicker">Obispo 003 / Enemigo</p>
+                        <h3 class="blogCardHeader title">Sacarver</h3>
+                        <p class="blogCardText text">Gobernante ligada a Tear in My Heart y al miedo a la vulnerabilidad
+                            emocional. Durante la era de Scaled and Icy, sirvió como uno de los rostros visibles del
+                            programa propagandístico Good Day Dema, ocultando la opresión de los muros tras una fachada
+                            artificial y sonriente.</p>
                     </div>
-                    <div class="blogCard">
-                        <img src="#" alt="Blog Card Img" class="blogCardImage">
-                        <p class="blogCardKicker">Simbolismo / 14.09.25</p>
-                        <h3 class="blogCardHeader">Los Obispos son nueve inseguridades</h3>
-                        <p class="blogCardP">Una lectura extendida vincula a cada Obispo con una canción de Blurryface
-                            y un miedo: Nico con crecer, Keons con la muerte, Vetomo con la conformidad y Nills con
-                            desaparecer.</p>
-                        <div class="blogCardContainer">
-                            <p>9 Conexiones</p>
-                            <p><a href="#">Leer Análisis</a></p>
-                        </div>
+                    <div class="blogCard filterItemC obispos todos">
+                        <img src="assets/lisden.webp" alt="Lisden sonriente con gafas ante un fondo amarillo y azul"
+                            class="blogCardImage" loading="lazy">
+                        <p class="blogCardKicker kicker">Obispo 004 / Enemigo</p>
+                        <h3 class="blogCardHeader title">Lisden</h3>
+                        <p class="blogCardText text">Obispo vinculado a Polarize y a la negación de las propias heridas.
+                            Junto a Sacarver, encabezó el aparato mediático diseñado para anestesiar a la población con
+                            colores pastel y entretenimiento controlado, asegurando que los ciudadanos ignoren la
+                            realidad del Vialismo.</p>
                     </div>
-                    <div class="blogCard">
-                        <img src="#" alt="Blog Card Img" class="blogCardImage">
-                        <p class="blogCardKicker">Simbolismo / 14.09.25</p>
-                        <h3 class="blogCardHeader">Los Obispos son nueve inseguridades</h3>
-                        <p class="blogCardP">Una lectura extendida vincula a cada Obispo con una canción de Blurryface
-                            y un miedo: Nico con crecer, Keons con la muerte, Vetomo con la conformidad y Nills con
-                            desaparecer.</p>
-                        <div class="blogCardContainer">
-                            <p>9 Conexiones</p>
-                            <p><a href="#">Leer Análisis</a></p>
-                        </div>
+                    <div class="blogCard filterItemC obispos todos">
+                        <img src="assets/nills.webp" alt="Nills con capa roja entre columnas azules"
+                            class="blogCardImage" loading="lazy">
+                        <p class="blogCardKicker kicker">Obispo 005 / Enemigo</p>
+                        <h3 class="blogCardHeader title">Nills</h3>
+                        <p class="blogCardText text">Obispo conectado con Goner, encarnación del miedo a desaparecer y
+                            ser absorbido por la oscuridad. Opera como un guardián implacable del orden interno y
+                            participa activamente en la defensa de la torre central cuando la rebelión avanza sobre
+                            Dema.</p>
+                        <p class="blogCardText text">*Imagen no oficial del obispo</p>
                     </div>
-
+                    <div class="blogCard filterItemC obispos todos">
+                        <img src="assets/andre.webp" alt="Andre con capa roja junto a un grupo de Obispos"
+                            class="blogCardImage" loading="lazy">
+                        <p class="blogCardKicker kicker">Obispo 006 / Enemigo</p>
+                        <h3 class="blogCardHeader title">Andre</h3>
+                        <p class="blogCardText text">Obispo asociado a Fairly Local y al temor al estancamiento
+                            personal. Su dominio dentro de las murallas refleja la trampa de repetir los mismos ciclos
+                            oscuros una y otra vez, convenciendo a los habitantes de que nunca podrán cambiar ni
+                            pertenecer al mundo exterior.</p>
+                        <p class="blogCardText text">*Imagen no oficial del obispo</p>
+                    </div>
+                    <div class="blogCard filterItemC obispos todos">
+                        <img src="assets/listo.webp" alt="Listo con capa roja apoyado en una barandilla"
+                            class="blogCardImage" loading="lazy">
+                        <p class="blogCardKicker kicker">Obispo 007 / Enemigo</p>
+                        <h3 class="blogCardHeader title">Listo</h3>
+                        <p class="blogCardText text">Obispo vinculado a Ride y a la parálisis nacida del sobreanálisis
+                            constante. Su influencia alimenta la indecisión crónica que frena a los prisioneros antes de
+                            actuar, obligándolos a cuestionar si realmente vale la pena arriesgarlo todo por cruzar
+                            hacia Trench.</p>
+                        <p class="blogCardText text">*Imagen no oficial del obispo</p>
+                    </div>
+                    <div class="blogCard filterItemC obispos todos">
+                        <img src="assets/vetomo.webp" alt="Vetomo con capa roja sosteniendo una cápsula luminosa"
+                            class="blogCardImage" loading="lazy">
+                        <p class="blogCardKicker kicker">Obispo 008 / Enemigo</p>
+                        <h3 class="blogCardHeader title">Vetomo</h3>
+                        <p class="blogCardText text">Obispo relacionado con Lane Boy y la presión por la conformidad.
+                            Representa el mandato de seguir siempre el camino seguro y obedecer las normas del Vialismo,
+                            reprimiendo cualquier impulso creativo o señal de autenticidad que amenace la estabilidad
+                            del régimen.</p>
+                        <p class="blogCardText text">*Imagen no oficial del obispo</p>
+                    </div>
+                    <div class="blogCard filterItemC obispos todos">
+                        <img src="assets/reisdro.webp" alt="Reisdro con capa roja delante de columnas azules"
+                            class="blogCardImage" loading="lazy">
+                        <p class="blogCardKicker kicker">Obispo 009 / Enemigo</p>
+                        <h3 class="blogCardHeader title">Reisdro</h3>
+                        <p class="blogCardText text">Obispo ligado a Doubt, personificación de la pérdida de fe y el
+                            miedo al abandono. Opera desde el aislamiento emocional para sembrar desconfianza en quienes
+                            intentan escapar, haciéndoles creer que fuera de los muros solo encontrarán soledad y
+                            olvido.</p>
+                        <p class="blogCardText text">*Imagen no oficial del obispo</p>
+                    </div>
+                    <div class="blogCard filterItemC banditos facciones todos">
+                        <img src="assets/banditos.webp" alt="Grupo de Banditos reunido frente a tiendas en la niebla"
+                            class="blogCardImage" loading="lazy">
+                        <p class="blogCardKicker kicker">Facción 01 / Resistencia</p>
+                        <h3 class="blogCardHeader title">Banditos</h3>
+                        <p class="blogCardText text">Movimiento rebelde que habita los cañones y bosques de Trench con
+                            la misión de rescatar a los prisioneros de Dema. Portan cinta amarilla (el único color que
+                            los Obispos son incapaces de percibir) y actúan como una red de apoyo comunitario que rompe
+                            el trance del miedo mediante antorchas, refugio y resistencia organizada.
+                            Representan a los fans de la banda.</p>
+                    </div>
+                    <div class="blogCard filterItemC obispos facciones todos">
+                        <img src="assets/nico-and-the-niners.webp"
+                            alt="Nico rodeado por varios Obispos dentro de una catedral" class="blogCardImage"
+                            loading="lazy">
+                        <p class="blogCardKicker kicker">Facción 02 / Régimen</p>
+                        <h3 class="blogCardHeader title">Los Nueve Obispos</h3>
+                        <p class="blogCardText text">Consejo autoritario que gobierna los nueve distritos de Dema desde
+                            sus torres sagradas bajo la doctrina del Vialismo. Mediante la vigilancia constante, la
+                            propaganda mediática y el uso de la psicoquinesis sobre recipientes inertes, sostienen un
+                            sistema diseñado para neutralizar la esperanza y mantener a cada ciudadano atrapado en sus
+                            propias inseguridades.</p>
+                    </div>
                 </div>
             </section>
             <!-- Fin de Blog -->

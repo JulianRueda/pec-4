@@ -528,6 +528,41 @@ h6 {
 
 /*---------- Fin de Main ----------*/
 
+.charactersContainer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-raised);
+}
+
+.charactersButton {
+    padding: var(--space-2) var(--space-4);
+    background: none;
+    border: 0;
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.charactersButton:hover {
+    color: #fff;
+    background: #222;
+}
+
+/* Modificador: botón activo del filtro. js/index.js mueve esta clase al botón pulsado */
+.buttonIsActive {
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-text);
+}
+
+
 /*---------- Personajes ----------*/
 /*  Descripción: Cabecera de la página y tarjeta destacada
  *  Estructura:
@@ -550,9 +585,106 @@ h6 {
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+
+
+.charactersMainCarddescriptionKicker {
+  margin: var(--space-8) 0;
+}
+
+.charactersMainCarddescriptionTitle {
+  font-size: var(--font-size-4xl);
+  line-height: var(--line-height-heading);
+}
+
+.charactersMainCarddescriptionP {
+  line-height: var(--line-height-body);
+}
+
+.charactersMainCardDescriptionTags {
+  margin: var(--space-8) 0;
+}
+
+
+
+.charactersMainCardimg {
+  width: 80%;
+  height: auto;
+  overflow: hidden;
+  margin: auto var(--space-8);
+  border: 1px solid var(--color-chrome-border-subtle);
+}
+
+.mainCardImage{
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.buttonPrimary {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  color: var(--color-text);
+  border: 2px solid transparent;
+  padding: var(--space-7);
+  cursor: pointer;
+  transition: background .25s, color .25s, border-color .25s;
+  background: var(--color-red);
+  border-color: var(--color-red);
+  margin: var(--space-8) 0;
+  max-width: 30%;
+  text-align: center;
+}
+
+.buttonPrimary:hover {
+  background: transparent;
+  color: var(--color-red);
+}
+
+.charactersMainTags {
+   gap: var(--space-2);
+    padding: var(--space-2);
+    background: var(--color-surface-raised);
+    margin: var(--space-8) 0;
+}
+
+.charactersMainTags p {
+  margin: var(--space-4) 0;
+}
+
+.charactersMainCard {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: start;
   justify-content: start;
   gap: 10px;
+  margin: var(--space-8) 0;
+  border: 1px solid #333;
+  background: var(--color-surface-raised);
+}
+
+/* Responsive: pantallas hasta 768px */
+@media (max-width: 768px) {
+  .charactersMainCard {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .charactersMainCarddescription {
+    margin: 0 var(--space-8);
+  }
+
+  .charactersMainCardimg {
+    margin-top: var(--space-10);
+  }
 }
 
 
@@ -561,24 +693,82 @@ h6 {
 /*---------- Blog ----------*/
 /*  Descripción: Tarjetas de las últimas entradas
  *  Estructura:
- *        - .blogCard
- *        - .blogCardImage
- *        - .blogCardContainer
  *        - .blogContainer
+ *        - .blogCard
+ *        - .blogCardKicker
+ *        - .blogCardHeader
+ *        - .blogCardText
+ *        - .blogCardContainer
  */
 
-.blogCardContainer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
+ .blogCardImage {
+  aspect-ratio: 16 / 9;
+ }
 
 .blogContainer {
   display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
     min-width: 40vw;
+}
+
+.blogCard{
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: start;
+  justify-content: start;
+  gap: 10px;
+  margin: var(--space-8) var(--space-4);
+  border: 1px solid #333;
+  background: var(--color-surface-raised);
+}
+
+.blogCardKicker {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  margin: var(--space-4);
+}
+
+.blogCardHeader {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  margin: 0 var(--space-4);
+} 
+
+.blogCardText {
+  font-size: var(--font-size-LG);
+  margin: var(--space-4);
+  color: var(--color-text-secondary);
+}
+
+.blogCardContainer {
+  display: flex;
+  flex-direction: row;
+  align-self: stretch;
+  justify-content: space-between;
+  margin: var(--space-6) var(--space-4);
+}
+
+.blogCardContainer a {
+  cursor: pointer;
+  transition: color 0.5s ease;
+}
+
+.blogCardContainer a:hover{
+  color: var(--color-cyan-bright);
+  text-decoration-line: underline;
+}
+
+/* Responsive: pantallas hasta 768px */
+@media (max-width: 768px) {
+  .blogContainer {
+  grid-template-columns: 1fr;
+}
+}
+
+.isInvisible{
+  display: none;
 }
 
 /*---------- Fin de Blog ----------*/

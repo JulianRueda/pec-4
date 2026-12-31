@@ -342,6 +342,49 @@ filterButtonsD.forEach((_, i) => {
 
 
 });
+
+// Filtro de Personajes: funciona igual que el de timeline, con sus propios botones y categorías
+
+// Botones del filtro de Personajes
+const filterButtonsC = document.querySelectorAll(`.filterButtonC`)
+// Filas de la tabla del Personajes que se filtran
+const filterItemsC = document.querySelectorAll(`.filterItemC`)
+// Categoría de cada botón de Personajes, en el mismo orden que en el HTML
+const categoriasC = ["todos", "banditos", "obispos", "facciones"]
+
+// Recorro los botones de Personajes y a cada uno le asigno su click
+filterButtonsC.forEach((_, i) => {
+    /**
+     * Click en un botón de Personajes: lo marca como activo y deja visibles
+     * solo las filas de su categoría (o todas si es "todos")
+     * @param  {Event}     e  Evento del click
+     * @return {undefined}    No tiene return
+     */
+    filterButtonsC[i].addEventListener(`click`, (e) => {
+
+        filterButtonsC.forEach((_, i) => {
+            filterButtonsC[i].classList.remove(`buttonIsActive`)
+        });
+
+        filterButtonsC[i].classList.add(`buttonIsActive`);
+
+    filterItemsC.forEach((_, j) =>{
+
+        filterItemsC[j].classList.add(`isInvisible`);
+
+        if (categoriasC[i] === `todos`){
+
+            filterItemsC[j].classList.remove(`isInvisible`);
+        }
+
+        else if (filterItemsC[j].classList.contains(categoriasC[i])) {
+                filterItemsC[j].classList.remove(`isInvisible`);
+            }
+        })
+    })
+
+
+});
 /*---------- Filtros ----------*/
 
 /*---------- Audio ----------*/

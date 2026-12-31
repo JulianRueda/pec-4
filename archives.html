@@ -47,6 +47,11 @@ Estructura general:
     <meta name="twitter:image:alt" content="Twenty One Pilots Lore Archive — Archivo de documentos y cartas de Clancy">
 
     <link rel="icon" type="image/x-icon" href="assets/web-icon.svg">
+    <!-- Fuentes: Dela Gothic One para títulos y Nunito Sans para el texto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800;6..12,900&display=swap">
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/archives.css" />
     <!-- defer: el script se ejecuta cuando todo el HTML ya está cargado, así encuentra los elementos -->
@@ -192,46 +197,44 @@ Estructura general:
                         descifrados.</p>
                 </div>
 
-                <div class="archivesSearchbar">
-                    <!-- Buscador: role="search" indica a los lectores de pantalla que es un buscador. TODO: el formulario todavía no busca nada (/buscar no existe) -->
-                    <form action="/buscar" method="get" role="search">
-                        <!-- aria-label da nombre al campo para los lectores de pantalla, ya que no tiene <label> visible -->
-                        <input type="search" id="archivesSearch" name="archivesSearch"
-                            placeholder="Buscar En El Archivo..." aria-label="Buscar en el sitio" />
-                        <button type="submit">Buscar</button>
-                    </form>
-                </div>
+                <hr class="lineaCustom">
 
                 <div class="archivesCards">
                     <div class="archievesCard">
-                        <img src="#" alt="Archieves Card 01" class="archievesCardImage">
-                        <p class="archievesCardSubtitle">Exp. 001 — Cifrado</p>
-                        <h3 class="archievesCardTitle">017 07moon 08</h3>
+                        <img src="assets/024-02moon-28.webp" alt="Archieves Card 01" class="archievesCardImage" loading="lazy">
+                        <p class="archievesCardSubtitle">Exp. 006 — Infiltración</p>
+                        <h3 class="archievesCardTitle">024 02moon 28</h3>
+                        <a href="#" class="cardLink">Leer Documento</a>
                     </div>
                     <div class="archievesCard">
-                        <img src="#" alt="Archieves Card 02" class="archievesCardImage">
-                        <p class="archievesCardSubtitle">Exp. 001 — Cifrado</p>
-                        <h3 class="archievesCardTitle">017 07moon 08</h3>
+                        <img src="assets/024-02moon-09.webp" alt="Archieves Card 02" class="archievesCardImage">
+                        <p class="archievesCardSubtitle">Exp. 005 — El Estrecho</p>
+                        <h3 class="archievesCardTitle">024 02moon 09</h3>
+                        <a href="#" class="cardLink">Leer Documento</a>
                     </div>
                     <div class="archievesCard">
-                        <img src="#" alt="Archieves Card 03" class="archievesCardImage">
-                        <p class="archievesCardSubtitle">Exp. 001 — Cifrado</p>
-                        <h3 class="archievesCardTitle">017 07moon 08</h3>
+                        <img src="assets/022-03moon-18.webp" alt="Archieves Card 03" class="archievesCardImage">
+                        <p class="archievesCardSubtitle">Exp. 004 — Arma Psicoquinética</p>
+                        <h3 class="archievesCardTitle">022 03moon 18</h3>
+                        <a href="#" class="cardLink">Leer Documento</a>
                     </div>
                     <div class="archievesCard">
-                        <img src="#" alt="Archieves Card 04" class="archievesCardImage">
-                        <p class="archievesCardSubtitle">Exp. 001 — Cifrado</p>
-                        <h3 class="archievesCardTitle">017 07moon 08</h3>
+                        <img src="assets/019-01moon-22.webp" alt="Archieves Card 04" class="archievesCardImage">
+                        <p class="archievesCardSubtitle">Exp. 003 — Recaptura</p>
+                        <h3 class="archievesCardTitle">019 01moon 22</h3>
+                        <a href="#" class="cardLink">Leer Documento</a>
                     </div>
                     <div class="archievesCard">
-                        <img src="#" alt="Archieves Card 05" class="archievesCardImage">
-                        <p class="archievesCardSubtitle">Exp. 001 — Cifrado</p>
-                        <h3 class="archievesCardTitle">017 07moon 08</h3>
+                        <img src="assets/018-07moon-08.webp" alt="Archieves Card 05" class="archievesCardImage">
+                        <p class="archievesCardSubtitle">Exp. 002 — El Jinete</p>
+                        <h3 class="archievesCardTitle">018 07moon 08</h3>
+                        <a href="#" class="cardLink">Leer Documento</a>
                     </div>
                     <div class="archievesCard">
-                        <img src="#" alt="Archieves Card 06" class="archievesCardImage">
-                        <p class="archievesCardSubtitle">Exp. 001 — Cifrado</p>
-                        <h3 class="archievesCardTitle">017 07moon 08</h3>
+                        <img src="assets/018-07moon-06.webp" alt="Archieves Card 06" class="archievesCardImage">
+                        <p class="archievesCardSubtitle">Exp. 001 — La Fuga</p>
+                        <h3 class="archievesCardTitle">018 07moon 06</h3>
+                        <a href="#" class="cardLink">Leer Documento</a>
                     </div>
 
                 </div>
