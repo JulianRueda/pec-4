@@ -121,10 +121,7 @@ button,
 label {
   font: inherit;
   hyphens: auto;
-  background-color: transparent;
-  color: inherit;
-  display: block;
-}
+
 
 textarea {
   white-space: pre-wrap;
@@ -203,6 +200,8 @@ body {
   margin: 0;
   padding: 0;
   font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
   transition: all 0.5s ease; /* TODO: indicar solo las propiedades que cambian en vez de all */
 }
 
@@ -315,7 +314,7 @@ h6 {
   line-height: var(--line-height-display);
   font-size: var(--font-size-xs);
   text-transform: uppercase;
-  color: var(--color-yellow-bright);
+  color: var(--color-highlight);
   margin-top: var(--space-4);
 }
 
@@ -328,7 +327,7 @@ h6 {
 }
 
 .menuButton:hover {
-  color: var(--color-yellow-bright);
+  color: var(--color-highlight);
 }
 
 .menuList {
@@ -360,6 +359,10 @@ h6 {
   font-weight: var(--font-weight-bold);
 }
 
+.menuItem.menuItemActive a {
+  color: var(--color-text);
+}
+
 .lineaCustom {
   border: none;
   border-top: 1px solid var(--color-chrome-border-subtle);
@@ -387,7 +390,7 @@ h6 {
   font-weight: var(--font-weight-regular);
   letter-spacing: var(--letter-spacing-widest);
   text-transform: uppercase;
-  color: var(--color-chrome-text-muted);
+  color: var(--color-text-muted);
 }
 
 .appearance {
@@ -402,13 +405,13 @@ h6 {
   min-height: 30px;
   padding: var(--space-1) var(--space-3);
   background: transparent;
-  border: var(--border-width-thin) solid #444444;
+  border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-none);
   font-family: var(--font-body);
   font-size: var(--font-size-2xs);
   letter-spacing: var(--letter-spacing-wider);
   text-transform: uppercase;
-  color: var(--color-chrome-text-muted);
+  color: var(--color-text-muted);
   cursor: pointer;
 }
 
@@ -419,8 +422,8 @@ h6 {
 
 /* Modificador: botón del tema (claro u oscuro) que está activo. Lo gestiona js/index.js */
 .appearanceIsActive {
-  color: var(--color-yellow);
-  border: var(--border-width-thin) solid var(--color-yellow);
+  color: var(--color-highlight);
+  border: var(--border-width-thin) solid var(--color-highlight);
   transition: all 0.5s ease; /* TODO: indicar solo las propiedades que cambian en vez de all */
 }
 
@@ -455,6 +458,7 @@ h6 {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: var(--space-4);
 }
 
 .breadcrumbs,
@@ -468,7 +472,7 @@ h6 {
 .breadcrumbsLink {
   text-decoration: none;
   color: var(--color-text-secondary);
-
+  cursor: pointer;
 }
 
 .breadcrumbsLink:hover {
@@ -514,7 +518,7 @@ h6 {
 }
 
 .kicker {
-  color: var(--color-cyan-bright);
+  color: var(--color-signal);
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
   font-weight: var(--font-weight-bold);
@@ -574,8 +578,8 @@ h6 {
 }
 
 .timelineButton:hover {
-    color: #fff;
-    background: #222;
+    color: var(--color-text);
+    background: var(--color-surface-hover);
 }
 
 /* Modificador: botón activo del filtro. js/index.js mueve esta clase al botón pulsado */
@@ -615,7 +619,7 @@ h6 {
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    border-left: 1px dashed #e52521;
+    border-left: 1px dashed var(--color-red);
 }
 
 .timelineItem {
@@ -655,9 +659,9 @@ h6 {
     position: relative;
     width: 8px;
     height: 8px;
-    background-color: #e52521;
+    background-color: var(--color-red);
     border-radius: 50%;
-    box-shadow: 0 0 8px rgba(229, 37, 33, 0.6);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--color-red) 60%, transparent);
 }
 
 .timelineItemYear {
@@ -670,7 +674,7 @@ h6 {
 .timelineItemCard {
     padding: var(--space-3);
     background: var(--color-surface-raised);
-    border: 1px solid #333;
+    border: 1px solid var(--color-border);
 }
 
 .timelineItemCardImage {
@@ -678,8 +682,8 @@ h6 {
     width: 100%;
     aspect-ratio: 16 / 5;
     object-fit: cover;
-    background: #222;
-    border: 1px solid #333;
+    background: var(--color-surface-hover);
+    border: 1px solid var(--color-border);
     margin-bottom: var(--space-4);
 }
 
@@ -714,7 +718,7 @@ h6 {
 
 .cardLink:hover {
     text-decoration: underline;
-    color: var(--color-cyan-bright);
+    color: var(--color-signal);
 }
 
 /*responsive*/
@@ -829,7 +833,7 @@ li.footerItem {
 
 .author {
   text-decoration: none;
-  color: var(--color-cyan);
+  color: var(--color-signal);
   cursor: pointer;
 }
 

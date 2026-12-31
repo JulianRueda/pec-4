@@ -123,10 +123,7 @@ button,
 label {
   font: inherit;
   hyphens: auto;
-  background-color: transparent;
-  color: inherit;
-  display: block;
-}
+
 
 textarea {
   white-space: pre-wrap;
@@ -201,6 +198,8 @@ body {
   margin: 0;
   padding: 0;
   font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
   transition: all 0.5s ease; /* TODO: indicar solo las propiedades que cambian en vez de all */
 }
 
@@ -313,7 +312,7 @@ h6 {
   line-height: var(--line-height-display);
   font-size: var(--font-size-xs);
   text-transform: uppercase;
-  color: var(--color-yellow-bright);
+  color: var(--color-highlight);
   margin-top: var(--space-4);
 }
 
@@ -326,7 +325,7 @@ h6 {
 }
 
 .menuButton:hover {
-  color: var(--color-yellow-bright);
+  color: var(--color-highlight);
 }
 
 .menuList {
@@ -358,6 +357,10 @@ h6 {
   font-weight: var(--font-weight-bold);
 }
 
+.menuItem.menuItemActive a {
+  color: var(--color-text);
+}
+
 .lineaCustom {
   border: none;
   border-top: 1px solid var(--color-chrome-border-subtle);
@@ -385,7 +388,7 @@ h6 {
   font-weight: var(--font-weight-regular);
   letter-spacing: var(--letter-spacing-widest);
   text-transform: uppercase;
-  color: var(--color-chrome-text-muted);
+  color: var(--color-text-muted);
 }
 
 .appearance {
@@ -400,13 +403,13 @@ h6 {
   min-height: 30px;
   padding: var(--space-1) var(--space-3);
   background: transparent;
-  border: var(--border-width-thin) solid #444444;
+  border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-none);
   font-family: var(--font-body);
   font-size: var(--font-size-2xs);
   letter-spacing: var(--letter-spacing-wider);
   text-transform: uppercase;
-  color: var(--color-chrome-text-muted);
+  color: var(--color-text-muted);
   cursor: pointer;
 }
 
@@ -417,8 +420,8 @@ h6 {
 
 /* Modificador: botón del tema (claro u oscuro) que está activo. Lo gestiona js/index.js */
 .appearanceIsActive {
-  color: var(--color-yellow);
-  border: var(--border-width-thin) solid var(--color-yellow);
+  color: var(--color-highlight);
+  border: var(--border-width-thin) solid var(--color-highlight);
   transition: all 0.5s ease; /* TODO: indicar solo las propiedades que cambian en vez de all */
 }
 
@@ -454,6 +457,7 @@ h6 {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--space-4);
 }
 
 
@@ -545,7 +549,7 @@ h6 {
 
 .archiveKicker,
 .kicker {
-  color: var(--color-cyan-bright);
+  color: var(--color-signal);
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
   font-weight: var(--font-weight-bold);
@@ -602,12 +606,13 @@ h6 {
 
 .buttonPrimary {
   background: var(--color-red);
+  color: var(--color-white);
   border-color: var(--color-red);
 }
 
 .buttonPrimary:hover {
   background: transparent;
-  color: var(--color-red);
+  color: var(--color-red-text);
 }
 
 /* TODO: .buttonSecondary ya tiene otra regla más arriba (línea original 512); unir las dos */
@@ -623,8 +628,8 @@ h6 {
 
 .player {
   background: var(--color-surface-raised);
-  border: 2px solid var(--color-cyan-bright);
-  box-shadow: 8px 8px 0 var(--color-cyan);
+  border: 2px solid var(--color-signal);
+  box-shadow: 8px 8px 0 var(--color-signal);
   color: var(--color-text);
   font-family: var(--font-body);
 }
@@ -694,13 +699,13 @@ h6 {
   cursor: pointer;
   transition: border-color .25s, color .25s;
   min-width: 15rem;
-  outline: 2px solid var(--color-cyan-bright);
+  outline: 2px solid var(--color-signal);
   outline-offset: 3px;
 }
 
 .playerButton:hover {
-  border-color: var(--color-cyan-bright);
-  color: var(--color-cyan-bright);
+  border-color: var(--color-signal);
+  color: var(--color-signal);
 }
 
 /* Responsive: pantallas hasta 1024px */
@@ -805,7 +810,7 @@ article.locationDescription {
 
 .locationTitle {
   margin: 0;
-  color: var(--color-cyan-bright);
+  color: var(--color-signal);
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-extrabold);
   letter-spacing: var(--letter-spacing-wider);
@@ -822,7 +827,7 @@ article.locationDescription {
 
 p.locationDescription {
   margin: 0;
-  color: var(--color-red);
+  color: var(--color-red-text);
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-regular);
   letter-spacing: var(--letter-spacing-wide);
@@ -904,7 +909,7 @@ p.locationDescription {
 
 .discographyCardParragraph {
   margin: 0;
-  color: var(--color-chrome-text-muted);
+  color: var(--color-text-muted);
   font-size: var(--font-size-lg);
   line-height: var(--line-height-heading);
 }
@@ -926,7 +931,7 @@ p.locationDescription {
 }
 
 .discographyCardButton:hover {
-  color: var(--color-red);
+  color: var(--color-red-text);
   text-decoration: underline;
 }
 
@@ -997,7 +1002,7 @@ p.locationDescription {
 /* Selector descendiente: solo afecta al segundo elemento cuando está dentro del primero */
 .erasCard .discographyCardSubtitle {
   margin: 0;
-  color: var(--color-chrome-text-muted);
+  color: var(--color-text-muted);
   font-size: var(--font-size-md, .625rem);
   letter-spacing: .06em;
 }
@@ -1111,7 +1116,7 @@ li.footerItem {
 
 .author {
   text-decoration: none;
-  color: var(--color-cyan);
+  color: var(--color-signal);
   cursor: pointer;
 }
 

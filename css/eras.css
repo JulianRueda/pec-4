@@ -120,10 +120,7 @@ button,
 label {
   font: inherit;
   hyphens: auto;
-  background-color: transparent;
-  color: inherit;
-  display: block;
-}
+
 
 textarea {
   white-space: pre-wrap;
@@ -198,6 +195,8 @@ body {
   margin: 0;
   padding: 0;
   font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
   transition: all 0.5s ease; /* TODO: indicar solo las propiedades que cambian en vez de all */
 }
 
@@ -310,7 +309,7 @@ h6 {
   line-height: var(--line-height-display);
   font-size: var(--font-size-xs);
   text-transform: uppercase;
-  color: var(--color-yellow-bright);
+  color: var(--color-highlight);
   margin-top: var(--space-4);
 }
 
@@ -323,7 +322,7 @@ h6 {
 }
 
 .menuButton:hover {
-  color: var(--color-yellow-bright);
+  color: var(--color-highlight);
 }
 
 .menuList {
@@ -355,6 +354,10 @@ h6 {
   font-weight: var(--font-weight-bold);
 }
 
+.menuItem.menuItemActive a {
+  color: var(--color-text);
+}
+
 .lineaCustom {
   border: none;
   border-top: 1px solid var(--color-chrome-border-subtle);
@@ -382,7 +385,7 @@ h6 {
   font-weight: var(--font-weight-regular);
   letter-spacing: var(--letter-spacing-widest);
   text-transform: uppercase;
-  color: var(--color-chrome-text-muted);
+  color: var(--color-text-muted);
 }
 
 .appearance {
@@ -397,13 +400,13 @@ h6 {
   min-height: 30px;
   padding: var(--space-1) var(--space-3);
   background: transparent;
-  border: var(--border-width-thin) solid #444444;
+  border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-none);
   font-family: var(--font-body);
   font-size: var(--font-size-2xs);
   letter-spacing: var(--letter-spacing-wider);
   text-transform: uppercase;
-  color: var(--color-chrome-text-muted);
+  color: var(--color-text-muted);
   cursor: pointer;
 }
 
@@ -414,8 +417,8 @@ h6 {
 
 /* Modificador: botón del tema (claro u oscuro) que está activo. Lo gestiona js/index.js */
 .appearanceIsActive {
-  color: var(--color-yellow);
-  border: var(--border-width-thin) solid var(--color-yellow);
+  color: var(--color-highlight);
+  border: var(--border-width-thin) solid var(--color-highlight);
   transition: all 0.5s ease; /* TODO: indicar solo las propiedades que cambian en vez de all */
 }
 
@@ -450,6 +453,7 @@ h6 {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--space-4);
 }
 
 .breadcrumbs,
@@ -463,7 +467,7 @@ h6 {
 .breadcrumbsLink {
   text-decoration: none;
   color: var(--color-text-secondary);
-
+  cursor: pointer;
 }
 
 .breadcrumbsLink:hover {
@@ -509,7 +513,7 @@ h6 {
 }
 
 .kicker {
-  color: var(--color-cyan-bright);
+  color: var(--color-signal);
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
   font-weight: var(--font-weight-bold);
@@ -560,10 +564,10 @@ h6 {
 .erasDiscographyCard {
   padding: var(--space-3);
   background: var(--color-surface-raised);
-  border: 1px solid #333;
+  border: 1px solid var(--color-border);
   cursor: pointer;
   transition: border-color 0.2s, transform 0.2s;
-  color: var(--color-white);
+  color: var(--color-text);
   font: inherit;
 }
 
@@ -578,13 +582,22 @@ h6 {
   color: var(--color-black);
 }
 
+/* En la tarjeta activa (fondo blanco) el número y el año usan colores oscuros para que se lean */
+.tabButton.isActive .erasDiscographyCardKicker {
+  color: var(--color-red);
+}
+
+.tabButton.isActive .erasDiscographyCardYear {
+  color: inherit;
+}
+
 
 .erasDiscographyCardKicker {
   text-align: start;
   margin: 0 0 var(--space-3);
   font-family: var(--font-display);
   font-size: 0.8rem;
-  color: var(--color-red);
+  color: var(--color-red-text);
 }
 
 
@@ -593,8 +606,8 @@ h6 {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  background: #222;
-  border: 1px solid #333;
+  background: var(--color-surface-hover);
+  border: 1px solid var(--color-border);
   margin-bottom: var(--space-4);
 }
 
@@ -612,7 +625,7 @@ h6 {
 .erasDiscographyCardYear {
   font-family: inherit;
   font-size: 0.7rem;
-  color: #888;
+  color: var(--color-text-muted);
 }
 
 .erasMainCardContainer {
@@ -623,7 +636,7 @@ h6 {
   margin: var(--space-8) 0;
   padding: var(--space-6);
   background: var(--color-surface-raised);
-  border: 1px solid #333;
+  border: 1px solid var(--color-border);
 }
 
 .erasMainCardImg {
@@ -631,15 +644,15 @@ h6 {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  background: #222;
-  border: 1px solid #333;
+  background: var(--color-surface-hover);
+  border: 1px solid var(--color-border);
 }
 
 .erasMainCardKicker {
   margin: 0 0 var(--space-3);
   font-family: var(--font-display);
   font-size: 0.9rem;
-  color: var(--color-red);
+  color: var(--color-red-text);
 }
 
 .erasMainCardTitle {
@@ -816,7 +829,7 @@ li.footerItem {
 
 .author {
   text-decoration: none;
-  color: var(--color-cyan);
+  color: var(--color-signal);
   cursor: pointer;
 }
 

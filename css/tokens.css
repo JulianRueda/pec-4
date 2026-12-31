@@ -49,7 +49,8 @@ Estructura general:
   --color-white: #f3f3f3;          /* blanco; texto sobre rojo */
   --color-black: #1a1a1a;          /* negro puro; anillo de sombra */
   --color-ink: #050505;            /* casi negro; texto sobre cian o amarillo */
-  --color-red: #e5252a;            /* rojo de marca → --color-accent */
+  --color-red: #c81e24;            /* rojo de marca: fondos con texto blanco encima (contraste 5,2:1) */
+  --color-red-bright: #f5555a;     /* rojo claro: texto sobre fondo oscuro (hero y tema oscuro) */
   --color-yellow-bright: #f4de00;  /* amarillo del tema oscuro → --color-highlight */
   --color-yellow: #e9d400;         /* amarillo del tema claro → --color-highlight */
   --color-cyan-bright: #5fd9ee;    /* cian del tema oscuro → --color-signal */
@@ -59,9 +60,13 @@ Estructura general:
   --color-bg: #1a1a1a;             /* background del body / fondo de la app */
   --color-surface: #0d0d0d;        /* background del contenedor de contenido */
   --color-surface-raised: #171717; /* background de tarjetas, figuras, botones de era, huecos de imagen */
-  --color-text: #f3f3f3;           /* color de títulos y texto principal */
+  --color-surface-hover: #222222;  /* background de botones al pasar el ratón y huecos de imagen dentro de tarjetas */
+  --color-text: #f3f3f3;          /* color de títulos y texto principal */
   --color-text-secondary: #9a9a9a; /* color de párrafos y descripciones */
-  --color-text-muted: #777777;     /* color de metadatos y etiquetas pequeñas */
+  --color-text-muted: #8a8a8a;     /* color de metadatos y etiquetas pequeñas */
+  --color-red-text: #f5555a;       /* rojo para texto: más claro para que se lea sobre fondo oscuro */
+  --color-signal: #5fd9ee;         /* cian para texto: antetítulos, enlaces destacados */
+  --color-highlight: #f4de00;      /* amarillo para texto: metadatos del logo, botón activo */
   --color-border: #3a3a3a;         /* border de tarjetas, secciones y separadores */
   --color-border-strong: #f3f3f3;  /* border del botón secundario ("Abrir archivos") */
 
@@ -135,11 +140,11 @@ Estructura general:
 
   /* ---------- Sombras: box-shadow ---------- */
   --shadow-card: 0 16px 50px #1a1a1a88;                         /* sombra suave de elementos flotantes */
-  --shadow-offset-accent: 8px 8px 0 var(--color-accent);          /* sombra roja desplazada (figura) */
-  --shadow-offset-accent-lg: 12px 12px 0 var(--color-accent);     /* la misma, más grande */
-  --shadow-ring-black: 0 0 0 5px var(--color-black);              /* anillo negro alrededor de círculos */
-  --shadow-indicator-left: inset 4px 0 0 var(--color-accent);     /* barra roja izquierda (activo) */
-  --shadow-indicator-bottom: inset 0 -5px 0 var(--color-accent);  /* barra roja inferior (activo) */
+  --shadow-offset-accent: 8px 8px 0 #c81e24;          /* sombra roja desplazada (figura) */
+  --shadow-offset-accent-lg: 12px 12px 0 #c81e24;     /* la misma, más grande */
+  --shadow-ring-black: 0 0 0 5px #1a1a1a;             /* anillo negro alrededor de círculos */
+  --shadow-indicator-left: inset 4px 0 0 #c81e24;     /* barra roja izquierda (activo) */
+  --shadow-indicator-bottom: inset 0 -5px 0 #c81e24;  /* barra roja inferior (activo) */
 
   /* ---------- Layout: width / max-width ---------- */
   --sidebar-width: 15.5rem;  /* ancho del menú lateral */
@@ -154,11 +159,13 @@ Estructura general:
   --color-bg: #f2f2f2;                    /* fondo de la app */
   --color-surface: #f3f3f3;               /* contenedor de contenido */
   --color-surface-raised: #e9e9e9;        /* tarjetas y huecos de imagen */
+  --color-surface-hover: #dddddd;         /* hover de botones y huecos de imagen en tarjetas */
   --color-text: #050505;                  /* texto principal */
   --color-text-secondary: #595959;        /* párrafos */
-  --color-text-muted: #777777;            /* metadatos */
+  --color-text-muted: #666666;            /* metadatos */
+  --color-red-text: #c81e24;              /* rojo para texto sobre fondo claro */
   --color-border: #b4b4b4;                /* bordes y separadores */
   --color-border-strong: #050505;         /* borde del botón secundario */
-  --color-signal: var(--color-cyan);        /* cian */
-  --color-highlight: var(--color-yellow);   /* amarillo */
+  --color-signal: #007387;              /* cian oscuro: el cian normal no se lee sobre fondo claro */
+  --color-highlight: #7d6c00;            /* amarillo oscuro: el amarillo normal no se lee sobre fondo claro */
 }
