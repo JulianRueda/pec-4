@@ -216,7 +216,7 @@ Script compartido por todas las páginas. Se carga en el `<head>` con `defer`, a
 
 - El botón de abrir (`.headerSpanOpen`) muestra el menú; el de cerrar (`.headerSpanClose`) y la tecla `Escape` lo ocultan.
 - El estado del menú se refleja en `aria-expanded`; cuando está cerrado, sus controles no reciben el foco.
-- Los enlaces internos usan rutas relativas para funcionar tanto en local como en despliegues bajo una subruta.
+- Los enlaces internos usan rutas relativas (`timeline.html`, sin `/` delante) para funcionar tanto en local como en GitHub Pages, donde la web está dentro de `/pec-4/`.
 
 ### Pestañas de las eras (`eras.html`)
 
@@ -228,10 +228,13 @@ Script compartido por todas las páginas. Se carga en el `<head>` con `defer`, a
 - Cada tarjeta es además un enlace (`#beforeBlurryface`, `#trench`…) que baja hasta su era con scroll suave.
 - Si se llega desde el home con un hash (por ejemplo `eras.html#trench`), la función `openTabHash()` abre directamente esa pestaña.
 
-### Filtros por categoría (`timeline.html` y `dictionary.html`)
+### Filtros por categoría (`timeline.html`, `dictionary.html` y `characters.html`)
 
-- Cada elemento que se filtra lleva su categoría como clase: `filterItem dema` en la línea del tiempo y `filterItemD lugares` en las filas del diccionario.
-- Los botones (`.filterButton` y `.filterButtonD`) están en el mismo orden que las listas `categorias` y `categoriasD` de `js/index.js`, así que la posición del botón dice qué categoría buscar.
+- Cada elemento que se filtra lleva su categoría como clase: `filterItem dema` en la línea del tiempo, `filterItemD lugares` en las filas del diccionario y `filterItemC obispos` en las tarjetas de personajes. Una tarjeta puede tener dos categorías (por ejemplo `banditos facciones`) y aparece en los dos filtros.
+- Los botones (`.filterButton`, `.filterButtonD` y `.filterButtonC`) están en el mismo orden que las listas `categorias`, `categoriasD` y `categoriasC` de `js/index.js`, así que la posición del botón dice qué categoría buscar.
+  - Línea del tiempo: Todos, Dema, Trench, La Rebelión y Recap. La lista `categorias` tiene tres categorías más (`lugares`, `personajes`, `facciones`) que no tienen botón.
+  - Diccionario: Todos, Lugares, Personajes y Facciones.
+  - Personajes: Todos, Banditos, Los 9 Obispos y Facciones.
 - Al pulsar un botón:
   - se mueve la clase `buttonIsActive` al botón pulsado;
   - se ocultan todos los elementos con `isInvisible` y se vuelven a mostrar los que tienen la clase de la categoría (o todos, si el botón es "Todos").
@@ -246,6 +249,8 @@ De lo más reciente a lo más antiguo, según el historial de `main`.
 
 ### 2026-12-31
 
+- Comentarios actualizados: filtro de personajes en `js/index.js` y descripción de las secciones de `characters.html`; README con el filtro de personajes.
+- Enlaces del menú sin `/` inicial para que funcionen en GitHub Pages; el "Contacto" del pie de `archives-document.html` ya no apunta a `contact.html`, que no existe (arreglo hecho por la IA). (`b59981d`)
 - Sección "Los nueve obispos" con textos más grandes y cuadrícula de 3×3 en todas las pantallas (ajuste hecho por la IA en `css/styles.css`). README actualizado con los cambios del día.
 - Arreglo de la rotura del sitio: al editar los CSS con un script se borraron por error cuatro líneas del reset (el cierre de la regla `form, input, textarea…`), y el navegador ignoraba el resto de cada CSS. La IA me ayudó a encontrarlo y restaurarlas. (`980f804`)
 - Breadcrumbs con la ruta de cada página y accesibilidad de color: fondo explícito en el `body`, tokens de contraste para los dos temas y colores hex sustituidos por variables. (`1ed32a8`)
@@ -253,7 +258,7 @@ De lo más reciente a lo más antiguo, según el historial de `main`.
 - `aria-label` en botones y enlaces. (`e895df5`)
 - Rendimiento del hero con IA: sin forced reflow y arranque dividido en trozos para bajar el Total Blocking Time. (`9ff4ab1`, `b7a129f`)
 - Fuentes alojadas en el proyecto con precarga, en lugar de Google Fonts. (`edde485`, `b7a129f`)
-- Optimización de fuentes e imágenes, página de personajes terminada e imágenes de los archivos. (`2cfff8f`)
+- Optimización de fuentes e imágenes, página de personajes terminada con su filtro por categorías (`filterButtonC` en `js/index.js`) e imágenes de los archivos. (`2cfff8f`)
 
 ### 2026-12-29 (tarde)
 

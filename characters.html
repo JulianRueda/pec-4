@@ -4,8 +4,8 @@ Estructura general:
 - Head
 - Menú lateral
 - Cabecera móvil
-- Personajes (cabecera y tarjeta destacada)
-- Blog (últimas entradas)
+- Personajes (cabecera, botones del filtro y tarjeta destacada de Clancy)
+- Blog (tarjetas de personajes y facciones que se filtran)
 - Pie de página
 -->
 <!DOCTYPE html>
@@ -187,7 +187,7 @@ Estructura general:
 
             <!--
               Personaje Principal y cabecera
-              Descripción: Cabecera de la página y tarjeta destacada. TODO: los textos todavía son los de la página de teorías
+              Descripción: Cabecera de la página, botones del filtro (filterButtonC, en el mismo orden que categoriasC de js/index.js) y tarjeta destacada de Clancy. Cada tarjeta lleva como clase sus categorías (banditos, obispos, facciones) y "todos"
             -->
             <section class="characters">
                 <div class="charactersHeader">
@@ -237,7 +237,7 @@ Estructura general:
 
             <!--
               Blog
-              Descripción: Tarjetas de las últimas entradas. TODO: las tarjetas repiten el mismo texto de ejemplo
+              Descripción: Tarjetas de personajes y facciones (filterItemC); js/index.js oculta con isInvisible las que no son de la categoría elegida
             -->
             <section class="blog">
                 <div class="blogContainer">

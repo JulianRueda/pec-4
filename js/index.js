@@ -8,6 +8,7 @@
  *    - Pestañas de las eras (eras.html), también desde el hash de la URL
  *    - Filtro por categorías de la línea del tiempo (timeline.html)
  *    - Filtro por categorías del diccionario (dictionary.html)
+ *    - Filtro por categorías de personajes (characters.html)
  *    - Reproducir el audio del reproductor
  *   Datos:
  *    - No usa ninguna API ni fetch
@@ -261,6 +262,7 @@ const filterButtons = document.querySelectorAll(`.filterButton`)
 // Elementos que se filtran: cada uno lleva como clase su categoría
 const filterItems = document.querySelectorAll(`.filterItem`)
 // Categoría de cada botón, en el mismo orden que los botones del HTML ("todos" muestra todo)
+// timeline.html solo tiene 5 botones, así que solo se usan las 5 primeras; "lugares", "personajes" y "facciones" no tienen botón
 const categorias = ["todos", "dema", "trench", "rebelion", "recap", "lugares", "personajes", "facciones"]
 
 // Recorro los botones del filtro y a cada uno le asigno su click
@@ -347,16 +349,16 @@ filterButtonsD.forEach((_, i) => {
 
 // Botones del filtro de Personajes
 const filterButtonsC = document.querySelectorAll(`.filterButtonC`)
-// Filas de la tabla del Personajes que se filtran
+// Tarjetas de personajes que se filtran (la principal y las .blogCard); una tarjeta puede tener dos categorías, por ejemplo "banditos facciones"
 const filterItemsC = document.querySelectorAll(`.filterItemC`)
-// Categoría de cada botón de Personajes, en el mismo orden que en el HTML
+// Categoría de cada botón de Personajes, en el mismo orden que en el HTML (Todos, Banditos, Los 9 Obispos, Facciones)
 const categoriasC = ["todos", "banditos", "obispos", "facciones"]
 
 // Recorro los botones de Personajes y a cada uno le asigno su click
 filterButtonsC.forEach((_, i) => {
     /**
      * Click en un botón de Personajes: lo marca como activo y deja visibles
-     * solo las filas de su categoría (o todas si es "todos")
+     * solo las tarjetas de su categoría (o todas si es "todos")
      * @param  {Event}     e  Evento del click
      * @return {undefined}    No tiene return
      */
