@@ -123,7 +123,10 @@ button,
 label {
   font: inherit;
   hyphens: auto;
-
+  background-color: transparent;
+  color: inherit;
+  display: block;
+}
 
 textarea {
   white-space: pre-wrap;
