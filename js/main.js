@@ -53,11 +53,11 @@ function boot(){
   // Las páginas sin hero también cargan este archivo: ahí no hacemos nada
   // (ni WebGL, ni reloj, ni errores en la consola).
   if (!root) return;
-  try { DEMA_MAIN(); }
-  catch (err){
+  // DEMA_MAIN es async (se pausa entre trozos, ver pause()): sus errores llegan por el .catch
+  DEMA_MAIN().catch(function(err){
     console.error('[DEMA] Error al iniciar el hero:', err);
-    if (root) root.classList.add('ready', 'no3D');
-  }
+    root.classList.add('ready', 'no3D');
+  });
 }
 /* Arrancar el 3D tarda unos 250 ms con el procesador ocupado (texturas, shaders,
    geometría). Si se hiciera nada más cargar el HTML, el navegador no podría pintar
@@ -71,7 +71,20 @@ function bootAfterPaint(){
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootAfterPaint);
 else bootAfterPaint();
 
-function DEMA_MAIN(){
+/* Pausa breve para devolver el control al navegador durante el arranque.
+   Arrancar el 3D de una sola vez era una tarea de ~200–500 ms: mientras dura, la
+   página no responde a clics ni a scroll, y Lighthouse lo cuenta entero como
+   "Total Blocking Time" (en móvil simula un procesador 4 veces más lento).
+   DEMA_MAIN hace "await pause()" entre los pasos pesados (shaders, texturas,
+   geometría): cada trozo es una tarea corta y entre medias el navegador puede
+   pintar y atender al usuario. scheduler.yield() devuelve el control y vuelve
+   enseguida; donde no existe, setTimeout(0) hace lo mismo. */
+function pause(){
+  if (window.scheduler && typeof scheduler.yield === 'function') return scheduler.yield();
+  return new Promise(function(resolve){ setTimeout(resolve, 0); });
+}
+
+async function DEMA_MAIN(){
 
 /* =====================================================================
    §1  ARRANQUE Y CONFIGURACIÓN
@@ -414,6 +427,7 @@ var gl = null;
 try { gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' }) || canvas.getContext('experimental-webgl'); } catch (err) {}
 // Sin WebGL: mostramos el texto y un aviso, y salimos
 if (!gl){ body.classList.add('no3D'); setTimeout(function(){ body.classList.add('ready'); }, 300); return; }
+await pause();   // crear el contexto WebGL ya es caro: pausa antes de los shaders
 
 var PR = Math.min(window.devicePixelRatio || 1, C.render.maxPixelRatio);  // resolución del canvas
 var MAXPT = 64;                                                            // tamaño máximo de punto (se consulta abajo)
@@ -422,19 +436,41 @@ var PREC = 'precision ' + (gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HI
 
 function compile(type, src){
   var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) + '\n' + src);
   return s;
 }
-// Crea un programa. Los atributos se fijan a las posiciones 0,1,2… en el orden de "attrs".
-// Devuelve { p: programa, u(nombre): localización de un uniform (con caché) }
+/* Crea un programa. Los atributos se fijan a las posiciones 0,1,2… en el orden de "attrs".
+   Devuelve { p: programa, u(nombre): localización de un uniform (con caché) }.
+   No comprueba aquí si ha compilado: preguntar el resultado (COMPILE_STATUS /
+   LINK_STATUS) obliga a esperar a que termine la compilación, que es lo más lento
+   del arranque. Se comprueba después en checkPrograms(), cuando los tres ya están
+   en marcha y la GPU ha podido compilarlos a la vez. */
 function program(vs, fs, attrs){
   var p = gl.createProgram();
-  gl.attachShader(p, compile(gl.VERTEX_SHADER, PREC + vs)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, PREC + fs));
+  var v = compile(gl.VERTEX_SHADER, PREC + vs), f = compile(gl.FRAGMENT_SHADER, PREC + fs);
+  gl.attachShader(p, v); gl.attachShader(p, f);
   attrs.forEach(function(a, i){ gl.bindAttribLocation(p, i, a); });
   gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
   var cache = {};
-  return { p: p, n: attrs.length, u: function(name){ if (!(name in cache)) cache[name] = gl.getUniformLocation(p, name); return cache[name]; } };
+  return { p: p, vs: v, fs: f, n: attrs.length, u: function(name){ if (!(name in cache)) cache[name] = gl.getUniformLocation(p, name); return cache[name]; } };
+}
+/* Espera a que los programas terminen de compilar y avisa si alguno falla.
+   Con la extensión KHR_parallel_shader_compile (Chrome, Edge, Firefox…) el navegador
+   compila en segundo plano y aquí solo preguntamos "¿ya está?" entre pausas, sin
+   bloquear la página. Sin la extensión, la comprobación espera como antes. */
+async function checkPrograms(list){
+  var ext = gl.getExtension('KHR_parallel_shader_compile');
+  if (ext){
+    var pending = list.slice();
+    while (pending.length){
+      pending = pending.filter(function(pr){ return !gl.getProgramParameter(pr.p, ext.COMPLETION_STATUS_KHR); });
+      if (pending.length) await pause();
+    }
+  }
+  list.forEach(function(pr){
+    if (gl.getProgramParameter(pr.p, gl.LINK_STATUS)) return;
+    var log = gl.getShaderInfoLog(pr.vs) || gl.getShaderInfoLog(pr.fs) || gl.getProgramInfoLog(pr.p);
+    throw new Error('[DEMA] Error en un shader: ' + log);
+  });
 }
 // Activa los atributos 0..n-1 y desactiva el resto (evita errores al cambiar de programa)
 function attribs(n){ for (var i = 0; i < 6; i++){ if (i < n) gl.enableVertexAttribArray(i); else gl.disableVertexAttribArray(i); } }
@@ -494,6 +530,7 @@ var BEAM = program(
   'void main(){ vT = aT; gl_Position = uVP * uModel * vec4(aPos,1.0); }',
   'uniform vec3 uColor; uniform float uOpacity; uniform float uPow; varying float vT;\n' +
   'void main(){ float a = pow(clamp(1.0 - vT, 0.0, 1.0), uPow) * uOpacity; gl_FragColor = vec4(uColor * a, 0.0); }', ['aPos','aT']);
+await checkPrograms([LIT, PTS, BEAM]);   // los tres shaders se compilan a la vez, sin bloquear
 
 // Sube un array a la GPU
 function buffer(arr, dynamic){ var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, dynamic ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW); return b; }
@@ -538,7 +575,7 @@ function texture(cv){
    Píxel (x, y) del canvas ↔ punto (x, z) del mundo. Aquí se dibujan:
    Trench con motas amarillas, el suelo de la ciudad, guías de calles,
    los anillos exteriores blanco y rojo, y el camino desde la grieta. */
-function groundCanvas(){
+async function groundCanvas(){   // async: se pausa entre las dos tandas de motas (son 16.500 rectángulos)
   var SZ = 2048, W = 70, k = SZ / 2 / W, cx = SZ / 2, cv = document.createElement('canvas'); cv.width = cv.height = SZ;
   var g = cv.getContext('2d'), i, r, a, q;
   function P(r, a){ return [cx + Math.cos(a)*r*k, cx + Math.sin(a)*r*k]; }
@@ -560,12 +597,14 @@ function groundCanvas(){
     var yel = rand() < .5, lv = Math.min(LV - 1, Math.floor(rand() * LV));
     bucket(motes, (yel ? 0 : LV) + lv, q[0], q[1], 2 + rand()*3, 2 + rand()*3); }
   drawBuckets(motes, function(b){ var al = .05 + ((b % LV) + .5) / LV * .13; return b < LV ? css(RGB.yellow, al) : 'rgba(120,110,60,' + al + ')'; });
+  await pause();
   // Suelo de la ciudad
   gr = g.createRadialGradient(cx,cx,0,cx,cx,R_WALL*k);
   gr.addColorStop(0,'#2a2323'); gr.addColorStop(.5,'#1a1616'); gr.addColorStop(1,'#121010');
   g.fillStyle = gr; g.beginPath(); g.arc(cx,cx,R_WALL*k,0,TAU); g.fill();
   var specks = [];
   for (i = 0; i < 12000; i++){ r = Math.sqrt(rand()) * R_WALL; a = rand()*TAU; q = P(r,a); bucket(specks, Math.min(LV - 1, Math.floor(rand() * LV)), q[0], q[1], 2, 2); }
+  await pause();
   drawBuckets(specks, function(b){ return 'rgba(255,255,255,' + ((b + .5) / LV * .04) + ')'; });
   // Líneas guía por el centro de cada anillo (las "calles")
   g.strokeStyle = css(RGB.white, .07); g.lineWidth = 2;
@@ -595,7 +634,13 @@ function drawCore(){
   g.font = '900 26px ' + FONT_BODY; g.fillText('C O R E', 256, 336);
 }
 drawCore();
-var groundTex = texture(groundCanvas()), coreTex = texture(coreCv);
+await pause();
+// Dibujar el suelo y subirlo a la GPU (con sus mipmaps) son pasos pesados: van separados
+var groundCv = await groundCanvas();
+await pause();
+var groundTex = texture(groundCv);
+await pause();
+var coreTex = texture(coreCv);
 // Cuando terminen de cargar las fuentes, redibujamos la tapa con la tipografía buena
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){
   drawCore(); gl.bindTexture(gl.TEXTURE_2D, coreTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, coreCv); gl.generateMipmap(gl.TEXTURE_2D);
@@ -654,6 +699,7 @@ function scale3(c, k){ return [c[0]*k, c[1]*k, c[2]*k]; }
   // Flores amarillas de Trench (puntos fuera de la muralla)
   for (i = 0; i < 1000; i++){ var r = R_WALL + 6 + Math.pow(rand(), .7) * 34; a = rand() * TAU; staticPts.add(Math.cos(a)*r, .08, Math.sin(a)*r, RGB.yellow, .12, .25 + rand()*.6); }
 })();
+await pause();   // geometría de la escena fija calculada: pausa antes de subirla a la GPU
 
 var staticMesh = mesh(staticGeo);
 var groundGeo = new Geo(); groundGeo.disc(0, 0, 0, 70, 128, [1,1,1], 0); var groundMesh = mesh(groundGeo);
@@ -671,6 +717,7 @@ var keyGeo = new Geo(); (function(){
 // Barrera roja que tapa la grieta (caja unitaria que se escala al dibujar)
 var barGeo = new Geo(); barGeo.box(0, 0, 0, 1, 1, 1, 0, scale3(RGB.red, 1.6), 1); var barMesh = mesh(barGeo);
 var staticPtsBuf = pointsBuf(staticPts);
+await pause();
 
 // Ceniza que cae (se actualiza cada frame en §18)
 var ASH = reduceMotion ? Math.round(C.render.ashParticles / 3) : C.render.ashParticles, ashP = new Points(), ashVel = new Float32Array(ASH);
@@ -684,6 +731,7 @@ var GLOW_MAX = 200, glowArr = new Float32Array(GLOW_MAX * 8), glowBuf = buffer(g
 var topArr = new Float32Array(GLOW_MAX * 8), topBuf = buffer(topArr, true), topN = 0;
 function glow(x,y,z,c,size,k){ if (glowN >= GLOW_MAX) return; var o = glowN++ * 8; glowArr[o]=x; glowArr[o+1]=y; glowArr[o+2]=z; glowArr[o+3]=c[0]*k; glowArr[o+4]=c[1]*k; glowArr[o+5]=c[2]*k; glowArr[o+6]=size; glowArr[o+7]=.5; }
 function glowTop(x,y,z,c,size,k){ if (topN >= GLOW_MAX) return; var o = topN++ * 8; topArr[o]=x; topArr[o+1]=y; topArr[o+2]=z; topArr[o+3]=c[0]*k; topArr[o+4]=c[1]*k; topArr[o+5]=c[2]*k; topArr[o+6]=size; topArr[o+7]=.5; }
+await pause();   // escena fija terminada: pausa antes de construir la ciudad
 
 /* =====================================================================
    §9  CIUDAD-LABERINTO
@@ -775,6 +823,7 @@ function buildCity(seed){
 var mazeSeed = (Date.now() ^ 0x5bd1e995) >>> 0;
 if (DEBUG && /seed=(\d+)/.test(location.search)) mazeSeed = +RegExp.$1;
 buildCity(mazeSeed);
+await pause();   // ciudad lista: pausa antes de preparar la interfaz y los eventos
 
 /* =====================================================================
    §10 ESTADO GLOBAL
