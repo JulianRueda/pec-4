@@ -306,6 +306,10 @@ h6 {
   font-size: var(--font-size-2xl);
 }
 
+.brandName a {
+  cursor: pointer;
+}
+
 .brandMeta {
   line-height: var(--line-height-display);
   font-size: var(--font-size-xs);
