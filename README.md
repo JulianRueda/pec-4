@@ -135,8 +135,7 @@ Se tocó solo `css/styles.css`. La IA (Claude) hizo el ajuste:
 ├── js/
 │   ├── index.js             # Tema claro / oscuro, menú lateral, pestañas, filtros y audio
 │   ├── config.js            # Configuración del hero (obispos, textos, colores) (desarrollado entero por IA)
-│   ├── main.js              # Lógica del hero 3D y del minijuego (desarrollado entero por IA)
-│   └── archives.js          # Página de archivos (pendiente, vacío y sin enlazar en ningún HTML)
+│   └── main.js              # Lógica del hero 3D y del minijuego (desarrollado entero por IA)
 ├── assets/                  # Imágenes .webp de la web, iconos del menú e icono de la página
 │   └── fonts/               # Fuentes alojadas en el proyecto (Dela Gothic One y Nunito Sans, .woff2 solo latino)
 └── docs/                    # Capturas del diseño
@@ -162,7 +161,7 @@ El código está comentado siguiendo la presentación *Comentarios en Código* d
 | **HTML** (las 9 páginas) | Estructura general antes del `<!DOCTYPE>`; inicio, descripción y `Fin de …` en cada bloque (Head, menú lateral, contenido principal, secciones de la página, footer y barra de colores); notas en atributos que pueden confundir (`defer`, `aria-expanded`, `role="search"`, `aria-hidden`, los `id` de las eras) |
 | **CSS** (un archivo por página) | Estructura general con la lista de bloques; cada bloque con `/*---------- Nombre ----------*/`, descripción, clases principales y cierre; notas en selectores complejos (`:where()`, modificadores de estado, pseudoelementos, `nth-child`, selectores descendientes y cada `@media`) |
 | **`css/tokens.css`** | Estructura general; cada variable ya tenía su comentario |
-| **JS** (`index.js`, `archives.js`) | Estructura general (interacciones, datos y bloques); descripción de cada constante y JSDoc (`@param`, `@return`) en funciones y eventos |
+| **JS** (`index.js`) | Estructura general (interacciones, datos y bloques); descripción de cada constante y JSDoc (`@param`, `@return`) en funciones y eventos |
 
 Los archivos hechos con IA (`css/styles.css`, `js/config.js` y `js/main.js`) ya estaban comentados y no se tocaron.
 
@@ -249,6 +248,7 @@ De lo más reciente a lo más antiguo, según el historial de `main`.
 
 ### 2026-12-31
 
+- Eliminado `js/archives.js`: estaba vacío, no estaba enlazado en ningún HTML y finalmente no se va a usar.
 - Comentarios actualizados: filtro de personajes en `js/index.js` y descripción de las secciones de `characters.html`; README con el filtro de personajes.
 - Enlaces del menú sin `/` inicial para que funcionen en GitHub Pages; el "Contacto" del pie de `archives-document.html` ya no apunta a `contact.html`, que no existe (arreglo hecho por la IA). (`b59981d`)
 - Sección "Los nueve obispos" con textos más grandes y cuadrícula de 3×3 en todas las pantallas (ajuste hecho por la IA en `css/styles.css`). README actualizado con los cambios del día.
