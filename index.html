@@ -83,7 +83,7 @@ Estructura general:
             <div class="brand">
               <div class="brandContainer">
                 <p class="brandKicker">Sidebarframes</p>
-                <button class="headerSpan headerSpanClose">
+                <button class="headerSpan headerSpanClose" aria-label="Cerrar menú de navegación">
                   <svg class="menuButton" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
                     fill="currentColor" aria-hidden="true" focusable="false">
                     <path
@@ -141,10 +141,10 @@ Estructura general:
               Descripción: Botones del tema claro y oscuro (js/index.js cambia data-theme en <html>)
             -->
             <div class="appearance">
-              <button class="appearanceButton appearanceButtonLight">
+              <button class="appearanceButton appearanceButtonLight" aria-label="Cambiar al tema claro">
                 Claro
               </button>
-              <button class="appearanceButton appearanceButtonDark">
+              <button class="appearanceButton appearanceButtonDark" aria-label="Cambiar al tema oscuro">
                 Oscuro
               </button>
             </div>
@@ -174,7 +174,7 @@ Estructura general:
       <div class="mainHeader">
         <div class="mainHeaderContainer">
           <span class="brandName">Lore TØP</span>
-          <button class="headerSpan headerSpanOpen">
+          <button class="headerSpan headerSpanOpen" aria-label="Abrir menú de navegación">
             <svg class="menuButton" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
               fill="currentColor" aria-hidden="true" focusable="false">
               <path d="M3,18V16H21v2H3Zm0-5V11H21v2H3ZM3,8V6H21V8H3Z">
@@ -281,7 +281,7 @@ Estructura general:
                 <div class="ctas reveal caps">
                   <span style="--d: 0.62s">
                     <!-- Cualquier elemento con data-escape abre el juego -->
-                    <button class="btn btnY" data-escape>
+                    <button class="btn btnY" data-escape aria-label="Iniciar la fuga">
                       Inicia Fuga <kbd>[E]</kbd>
                     </button>
                     <a class="btn" href="#obispos">Leer Expediente →</a>
@@ -303,7 +303,7 @@ Estructura general:
                 abrir la grieta de la muralla.
               </p>
               <div class="ctas">
-                <button class="btn btnY caps" data-escape>
+                <button class="btn btnY caps" data-escape aria-label="Iniciar la fuga">
                   Iniciar Fuga <kbd>[E]</kbd>
                 </button>
               </div>
@@ -350,7 +350,7 @@ Estructura general:
                   <p class="pNote" id="pNote"></p>
                   <div class="pActions">
                     <button id="pPrev" aria-label="Torre anterior">←</button>
-                    <button id="pBack" class="grow caps">Volver [ESC]</button>
+                    <button id="pBack" class="grow caps" aria-label="Volver al mapa de Dema">Volver [ESC]</button>
                     <button id="pNext" aria-label="Torre siguiente">→</button>
                   </div>
                 </div>
@@ -413,7 +413,7 @@ Estructura general:
                 <button id="rotL" aria-label="Girar cámara a la izquierda">
                   ⟲
                 </button>
-                <button id="btnRun" class="run caps" aria-pressed="false">
+                <button id="btnRun" class="run caps" aria-label="Activar o desactivar correr" aria-pressed="false">
                   Correr
                 </button>
                 <button id="rotR" aria-label="Girar cámara a la derecha">
@@ -456,8 +456,8 @@ Estructura general:
               </ol>
               <!-- data-abort cierra el juego -->
               <div class="ctas">
-                <button class="btn btnY caps" id="btnStart">
-                  Empezar <kbd>[ENTER]</kbd></button><button class="btn caps" data-abort>Volver</button>
+                <button class="btn btnY caps" id="btnStart" aria-label="Empezar la fuga">
+                  Empezar <kbd>[ENTER]</kbd></button><button class="btn caps" data-abort aria-label="Volver sin iniciar la fuga">Volver</button>
               </div>
             </div>
 
@@ -484,8 +484,8 @@ Estructura general:
                 </div>
               </div>
               <div class="ctas">
-                <button class="btn btnY caps" id="btnNew">
-                  Nuevo Laberinto</button><button class="btn caps" data-abort>Volver a DEMA</button>
+                <button class="btn btnY caps" id="btnNew" aria-label="Generar un nuevo laberinto">
+                  Nuevo Laberinto</button><button class="btn caps" data-abort aria-label="Salir y volver a Dema">Volver a DEMA</button>
               </div>
             </div>
           </div>
@@ -521,8 +521,8 @@ Estructura general:
             control del Vialismo y la resistencia de los Banditos.
           </p>
           <div class="buttonGroup">
-            <button class="button buttonPrimary">Iniciar Recorrido</button>
-            <button class="button buttonSecondary">Abrir Archivos</button>
+            <button class="button buttonPrimary" aria-label="Iniciar el recorrido interactivo">Iniciar Recorrido</button>
+            <button class="button buttonSecondary" aria-label="Abrir los archivos de Dema">Abrir Archivos</button>
           </div>
         </div>
 
@@ -546,7 +546,7 @@ Estructura general:
                 — Clancy
               </h2>
               <div class="playerButtonContainer">
-                <button class="playerButton">Reproducir Audio Oculto</button>
+                <button class="playerButton" aria-label="Reproducir el audio oculto de Clancy">Reproducir Audio Oculto</button>
                 <!-- audio: archivo que reproduce el botón del reproductor (js/index.js) -->
                 <audio src="#" class="playerAudio"></audio>
               </div>
@@ -623,7 +623,7 @@ Estructura general:
                 El choque definitivo entre las antorchas de Trench y las
                 murallas de Dema en Breach.
               </p>
-              <button class="discographyCardButton">
+              <button class="discographyCardButton" aria-label="Descifrar registro: Cuando el fuego cambia de bando">
                 Descifrar Registro
               </button>
             </div>
@@ -638,7 +638,7 @@ Estructura general:
                 Claves, estanterías (2-2-9) y el regreso de Clancy cuando
                 creíamos que todo había terminado.
               </p>
-              <button class="discographyCardButton">
+              <button class="discographyCardButton" aria-label="Descifrar registro: El regreso que nadie esperaba">
                 Descifrar Registro
               </button>
             </div>
@@ -653,7 +653,7 @@ Estructura general:
                 Qué hay detrás de Paladin Strait, el compás de Clancy y el
                 umbral hacia el final.
               </p>
-              <button class="discographyCardButton">
+              <button class="discographyCardButton" aria-label="Descifrar registro: Cruzar el estrecho sin mirar atrás">
                 Descifrar Registro
               </button>
             </div>

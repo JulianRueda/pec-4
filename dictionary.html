@@ -76,7 +76,7 @@ Estructura general:
                         <div class="brand">
                             <div class="brandContainer">
                                 <p class="brandKicker">Sidebarframes</p>
-                                <button class="headerSpan headerSpanClose">
+                                <button class="headerSpan headerSpanClose" aria-label="Cerrar menú de navegación">
                                     <svg class="menuButton" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                                         width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
                                         <path
@@ -134,10 +134,10 @@ Estructura general:
                           Descripción: Botones del tema claro y oscuro (js/index.js cambia data-theme en <html>)
                         -->
                         <div class="appearance">
-                            <button class="appearanceButton appearanceButtonLight ">
+                            <button class="appearanceButton appearanceButtonLight " aria-label="Cambiar al tema claro">
                                 Claro
                             </button>
-                            <button class="appearanceButton appearanceButtonDark">
+                            <button class="appearanceButton appearanceButtonDark" aria-label="Cambiar al tema oscuro">
                                 Oscuro
                             </button>
                         </div>
@@ -166,7 +166,7 @@ Estructura general:
             <div class="mainHeader">
                 <div class="mainHeaderContainer">
                     <span class="brandName">Lore TØP</span>
-                    <button class="headerSpan headerSpanOpen">
+                    <button class="headerSpan headerSpanOpen" aria-label="Abrir menú de navegación">
                         <svg class="menuButton" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24"
                             height="24" fill="currentColor" aria-hidden="true" focusable="false">
                             <path d="M3,18V16H21v2H3Zm0-5V11H21v2H3ZM3,8V6H21V8H3Z">
@@ -212,10 +212,10 @@ Estructura general:
                   Descripción: Botones de categoría; js/index.js oculta las filas que no coinciden
                 -->
                 <div class="dictionaryContainer">
-                    <button class="dictionaryButton buttonIsActive filterButtonD">Todos</button>
-                    <button class="dictionaryButton filterButtonD">Lugares</button>
-                    <button class="dictionaryButton filterButtonD">Personajes</button>
-                    <button class="dictionaryButton filterButtonD">Facciones</button>
+                    <button class="dictionaryButton buttonIsActive filterButtonD" aria-label="Mostrar todas las entradas">Todos</button>
+                    <button class="dictionaryButton filterButtonD" aria-label="Filtrar entradas por lugares">Lugares</button>
+                    <button class="dictionaryButton filterButtonD" aria-label="Filtrar entradas por personajes">Personajes</button>
+                    <button class="dictionaryButton filterButtonD" aria-label="Filtrar entradas por facciones">Facciones</button>
                 </div>
                 <!-- Fin de Filtros -->
             </section>
@@ -243,91 +243,91 @@ Estructura general:
                                     <td class="dictionaryContentTd tableTitle">Dema</td>
                                     <td class="dictionaryContentTd">Lugares</td>
                                     <td class="dictionaryContentTd tag">Canon</td>
-                                    <td class="dictionaryContentTd"><button class="tabButton">Leer</button></td>
+                                    <td class="dictionaryContentTd"><button class="tabButton" aria-label="Leer entrada: Dema">Leer</button></td>
                                 </tr>
                                 <tr class="dictionaryContentTr  filterItemD todos lugares">
                                     <td class="dictionaryContentTd">02</td>
                                     <td class="dictionaryContentTd tableTitle">Trench</td>
                                     <td class="dictionaryContentTd">Lugares</td>
                                     <td class="dictionaryContentTd tag">Canon</td>
-                                    <td class="dictionaryContentTd"><button class="tabButton">Leer</button></td>
+                                    <td class="dictionaryContentTd"><button class="tabButton" aria-label="Leer entrada: Trench">Leer</button></td>
                                 </tr>
                                 <tr class="dictionaryContentTr  filterItemD todos lugares">
                                     <td class="dictionaryContentTd">03</td>
                                     <td class="dictionaryContentTd tableTitle">Paladin Strait</td>
                                     <td class="dictionaryContentTd">Lugares</td>
                                     <td class="dictionaryContentTd tag">Canon</td>
-                                    <td class="dictionaryContentTd"><button class="tabButton">Leer</button></td>
+                                    <td class="dictionaryContentTd"><button class="tabButton" aria-label="Leer entrada: Paladin Strait">Leer</button></td>
                                 </tr>
                                 <tr class="dictionaryContentTr  filterItemD todos lugares">
                                     <td class="dictionaryContentTd">04</td>
                                     <td class="dictionaryContentTd tableTitle">Voldsøy</td>
                                     <td class="dictionaryContentTd">Lugares</td>
                                     <td class="dictionaryContentTd tag">Canon</td>
-                                    <td class="dictionaryContentTd"><button class="tabButton">Leer</button></td>
+                                    <td class="dictionaryContentTd"><button class="tabButton" aria-label="Leer entrada: Voldsøy">Leer</button></td>
                                 </tr>
                                 <tr class="dictionaryContentTr  filterItemD todos lugares">
                                     <td class="dictionaryContentTd">05</td>
                                     <td class="dictionaryContentTd tableTitle">Campamento Bandito</td>
                                     <td class="dictionaryContentTd">Lugares</td>
                                     <td class="dictionaryContentTd tag">Canon</td>
-                                    <td class="dictionaryContentTd"><button class="tabButton">Leer</button></td>
+                                    <td class="dictionaryContentTd"><button class="tabButton" aria-label="Leer entrada: Campamento Bandito">Leer</button></td>
                                 </tr>
                                 <tr class="dictionaryContentTr  filterItemD todos personajes">
                                     <td class="dictionaryContentTd">06</td>
                                     <td class="dictionaryContentTd tableTitle">Clancy</td>
                                     <td class="dictionaryContentTd">Personajes</td>
                                     <td class="dictionaryContentTd tag">Canon</td>
-                                    <td class="dictionaryContentTd"><button class="tabButton">Leer</button></td>
+                                    <td class="dictionaryContentTd"><button class="tabButton" aria-label="Leer entrada: Clancy">Leer</button></td>
                                 </tr>
                                 <tr class="dictionaryContentTr  filterItemD todos personajes">
                                     <td class="dictionaryContentTd">07</td>
                                     <td class="dictionaryContentTd tableTitle">Torchbearer</td>
                                     <td class="dictionaryContentTd">Personajes</td>
                                     <td class="dictionaryContentTd tag">Canon</td>
-                                    <td class="dictionaryContentTd"><button class="tabButton">Leer</button></td>
+                                    <td class="dictionaryContentTd"><button class="tabButton" aria-label="Leer entrada: Torchbearer">Leer</button></td>
                                 </tr>
                                 <tr class="dictionaryContentTr  filterItemD  todos personajes">
                                     <td class="dictionaryContentTd">08</td>
                                     <td class="dictionaryContentTd tableTitle">Nico / Blurryface</td>
                                     <td class="dictionaryContentTd">Personajes</td>
                                     <td class="dictionaryContentTd tag">Canon</td>
-                                    <td class="dictionaryContentTd"><button class="tabButton">Leer</button></td>
+                                    <td class="dictionaryContentTd"><button class="tabButton" aria-label="Leer entrada: Nico y Blurryface">Leer</button></td>
                                 </tr>
                                 <tr class="dictionaryContentTr filterItemD todos personajes">
                                     <td class="dictionaryContentTd">09</td>
                                     <td class="dictionaryContentTd tableTitle">Keons</td>
                                     <td class="dictionaryContentTd">Personajes</td>
                                     <td class="dictionaryContentTd tag">Canon</td>
-                                    <td class="dictionaryContentTd"><button class="tabButton">Leer</button></td>
+                                    <td class="dictionaryContentTd"><button class="tabButton" aria-label="Leer entrada: Keons">Leer</button></td>
                                 </tr>
                                 <tr class="dictionaryContentTr filterItemD todos personajes">
                                     <td class="dictionaryContentTd">10</td>
                                     <td class="dictionaryContentTd tableTitle">Ned y los Nedlings</td>
                                     <td class="dictionaryContentTd">Personajes</td>
                                     <td class="dictionaryContentTd tag">Canon</td>
-                                    <td class="dictionaryContentTd"><button class="tabButton">Leer</button></td>
+                                    <td class="dictionaryContentTd"><button class="tabButton" aria-label="Leer entrada: Ned y los Nedlings">Leer</button></td>
                                 </tr>
                                 <tr class="dictionaryContentTr filterItemD todos personajes">
                                     <td class="dictionaryContentTd">11</td>
                                     <td class="dictionaryContentTd tableTitle">Trash</td>
                                     <td class="dictionaryContentTd">Personajes</td>
                                     <td class="dictionaryContentTd tag">Canon</td>
-                                    <td class="dictionaryContentTd"><button class="tabButton">Leer</button></td>
+                                    <td class="dictionaryContentTd"><button class="tabButton" aria-label="Leer entrada: Trash">Leer</button></td>
                                 </tr>
                                 <tr class="dictionaryContentTr filterItemD todos facciones">
                                     <td class="dictionaryContentTd">12</td>
                                     <td class="dictionaryContentTd tableTitle">Los Nueve Obispos</td>
                                     <td class="dictionaryContentTd">Facciones</td>
                                     <td class="dictionaryContentTd tag">Canon</td>
-                                    <td class="dictionaryContentTd"><button class="tabButton">Leer</button></td>
+                                    <td class="dictionaryContentTd"><button class="tabButton" aria-label="Leer entrada: Los Nueve Obispos">Leer</button></td>
                                 </tr>
                                 <tr class="dictionaryContentTr filterItemD todos facciones">
                                     <td class="dictionaryContentTd">13</td>
                                     <td class="dictionaryContentTd tableTitle">Los Banditos</td>
                                     <td class="dictionaryContentTd">Facciones</td>
                                     <td class="dictionaryContentTd tag">Canon</td>
-                                    <td class="dictionaryContentTd"><button class="tabButton">Leer</button></td>
+                                    <td class="dictionaryContentTd"><button class="tabButton" aria-label="Leer entrada: Los Banditos">Leer</button></td>
                                 </tr>
                             </tbody>
                         </table>
