@@ -116,11 +116,13 @@ Se tocó solo `css/styles.css`. La IA (Claude) hizo el ajuste:
 - **Cuadrícula de 3×3 siempre:** antes, en pantallas de más de 1100px los nueve obispos iban en una sola fila y los nombres largos no cabían.
 - **Móvil (hasta 520px):** los textos bajan a 11px y 9px, sin espaciado extra entre letras y con menos margen lateral, para que quepan los nombres largos como SACARVER.
 
-### Cambios de la IA en los enlaces, los iconos y las imágenes (2027-01-01)
+### Cambios de la IA en los enlaces, los iconos, las imágenes y la limpieza del código (2027-01-01)
 
 - **Enlaces de las 15 páginas:** la IA (Claude) añadió `title` a todos y `rel="noreferrer"` a los externos.
 - **Iconos:** la IA pasó los iconos del menú y del reproductor a `<symbol>` y `<use>`; cada dibujo está una sola vez al principio del `<body>`.
 - **Imágenes:** la IA las pasó a `<picture>` con una versión móvil en `assets/mobile/`, ajustó `loading="lazy"` y escribió el texto alternativo de las cartas.
+- **Limpieza:** la IA quitó los `console.log` de `js/index.js` y los comentarios `TODO` y `BUG` del código.
+- **Transiciones:** la IA cambió los `transition: all` de los CSS de página, y los `transition` sin propiedad de `css/styles.css`, para indicar solo las propiedades que cambian.
 - **Revisión:** la IA también revisó el sitio con la rúbrica de entrega, sin modificar archivos.
 
 ## Estructura del proyecto
@@ -171,15 +173,6 @@ El código está comentado siguiendo la presentación *Comentarios en Código* d
 | **JS** (`index.js`) | Estructura general (interacciones, datos y bloques); descripción de cada constante y JSDoc (`@param`, `@return`) en funciones y eventos |
 
 Los archivos hechos con IA (`css/styles.css`, `js/config.js` y `js/main.js`) ya estaban comentados y no se tocaron.
-
-### Etiquetas de tareas pendientes
-
-Siguiendo la presentación, lo que falta por terminar o corregir se marca dentro del código:
-
-- `TODO:` algo por hacer (por ejemplo, quitar los `console.log`, usar `transition` solo con las propiedades que cambian, unir selectores repetidos o cambiar textos de ejemplo).
-- `BUG:` algo que no funciona como debería (por ejemplo, `flex-direction: row wrap` en `dictionary.css`, que no es un valor válido).
-
-Para encontrarlos todos, busca `TODO:` y `BUG:` en el editor.
 
 ## Rendimiento y accesibilidad
 

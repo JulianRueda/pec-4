@@ -407,7 +407,7 @@ html.demaLocked body {
   background: var(--dh-overlay);
   padding: 6px var(--space-2, 8px);
   border-left: var(--border-width-medium, 2px) solid var(--c);
-  transition: .25s;
+  transition: opacity .25s, transform .25s;
   pointer-events: none
 }
 
@@ -856,7 +856,7 @@ html.demaLocked body {
   font: var(--font-weight-extrabold, 800) var(--font-size-2xs, .5rem)/1 var(--dh-body);
   letter-spacing: var(--letter-spacing-wider, .12em);
   color: var(--dh-muted);
-  transition: .2s
+  transition: color .2s, border-color .2s
 }
 
 .demaHero .pActions button:hover {
@@ -879,7 +879,7 @@ html.demaLocked body {
   z-index: 7;
   opacity: 0;
   transform: translateY(-10px);
-  transition: .5s;
+  transition: opacity .5s, transform .5s;
   pointer-events: none;
   display: flex;
   flex-direction: column;
@@ -986,7 +986,7 @@ html.demaLocked body {
   background: var(--dh-yellow);
   padding: var(--space-3, 12px) var(--space-4, 16px);
   opacity: 0;
-  transition: .35s;
+  transition: opacity .35s, transform .35s, background .35s, color .35s;
   pointer-events: none
 }
 
@@ -1193,7 +1193,7 @@ html.demaLocked body {
   transform: translate(-50%, -44%);
   opacity: 0;
   pointer-events: none;
-  transition: .6s cubic-bezier(.2, .8, .2, 1);
+  transition: opacity .6s cubic-bezier(.2, .8, .2, 1), transform .6s cubic-bezier(.2, .8, .2, 1);
   width: min(520px, 90%);
   background: var(--dh-overlay);
   border-left: var(--border-width-thick, 3px) solid var(--dh-yellow);

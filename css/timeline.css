@@ -205,7 +205,7 @@ body {
   font-family: var(--font-body);
   background-color: var(--color-bg);
   color: var(--color-text);
-  transition: all 0.5s ease; /* TODO: indicar solo las propiedades que cambian en vez de all */
+  transition: background-color 0.5s ease, color 0.5s ease;
 }
 
 h1,
@@ -373,7 +373,6 @@ h6 {
   margin: 20px auto;
 }
 
-/* TODO: .menuList ya tiene otra regla más arriba (línea original 289); unir las dos */
 .menuList {
   margin: 0;
   padding: 0;
@@ -427,7 +426,7 @@ h6 {
 .appearanceIsActive {
   color: var(--color-highlight);
   border: var(--border-width-thin) solid var(--color-highlight);
-  transition: all 0.5s ease; /* TODO: indicar solo las propiedades que cambian en vez de all */
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease;
 }
 
 .appearanceButtonLight,
@@ -650,7 +649,6 @@ h6 {
     grid-column: 3;
 }
 
-/* TODO: .timelineMarker ya tiene otra regla más arriba (línea original 543); unir las dos */
 .timelineMarker {
     grid-column: 2;
     display: flex;

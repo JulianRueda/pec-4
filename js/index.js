@@ -20,7 +20,6 @@
  *    - Audio
 \*------------------------------------------------------------*/
 
-// TODO: `use strict` va entre comillas invertidas y así no activa el modo estricto; debería ir con comillas simples o dobles
 `use strict`
 
 /*---------- Tema claro / oscuro ----------*/
@@ -35,9 +34,6 @@ const whiteTheme = document.querySelector(`.appearanceButtonLight`)
 const darkTheme = document.querySelector(`.appearanceButtonDark`)
 // Etiqueta <html>: en su atributo data-theme se guarda el tema que leen los tokens de color
 const htmlTheme = document.documentElement
-// TODO: quitar los console.log de prueba antes de entregar
-console.log(whiteTheme)
-console.log(htmlTheme)
 
 /**
  * Activa el tema claro al pulsar el botón "Claro"
@@ -53,7 +49,6 @@ function addWhiteTheme() {
      * @return {undefined}    No tiene return
      */
     whiteTheme.addEventListener(`click`, (e) => {
-        console.log(`Haciendo CLICK en .appearanceButtonLight, para cambiar el tema`)
         htmlTheme.setAttribute(`data-theme`, `light`)
         whiteTheme.classList.add(`appearanceIsActive`)
         darkTheme.classList.remove(`appearanceIsActive`)
@@ -66,7 +61,6 @@ addWhiteTheme()
 //el tema dark es ADD al html en su atributo
 //cuando activo el tema dark me desactiva appearanceIsActive en light
 
-console.log(darkTheme)
 
 /**
  * Activa el tema oscuro al pulsar el botón "Oscuro"
@@ -81,7 +75,6 @@ function addDarkTheme() {
      * @return {undefined}    No tiene return
      */
     darkTheme.addEventListener(`click`, (e) => {
-        console.log(`Haciendo CLICK en .appearanceButtonDark, para cambiar el tema`)
         htmlTheme.setAttribute(`data-theme`, `dark`)
         darkTheme.classList.add(`appearanceIsActive`)
         whiteTheme.classList.remove(`appearanceIsActive`)
@@ -111,7 +104,6 @@ function addIsActive() {
     }
 }
 
-console.log(`esModoOscuro`, esModoOscuro)
 
 addIsActive()
 /*---------- Tema claro / oscuro ----------*/
@@ -177,8 +169,6 @@ const buttons = document.querySelectorAll(`.tabButton`)
 // Contenidos de las pestañas, en el mismo orden que los botones
 const textos = document.querySelectorAll(`.tabContent`)
 
-console.log(buttons)
-console.log(textos)
 
 // Recorro los botones y a cada uno le asigno su click
 buttons.forEach((_, i) => {
