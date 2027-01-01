@@ -5,7 +5,6 @@ Estructura general:
 - Global
 - Menú lateral
 - Main
-- Documento
 - Footer
 - Barra de colores
 - Responsive del footer
@@ -119,7 +118,7 @@ select,
 button,
 label {
   font: inherit;
-  hyphens: auto;
+  hyphens: none;
   background-color: transparent;
   color: inherit;
   display: block;
@@ -185,9 +184,47 @@ body {
   min-height: 100vh;
   color: inherit;
   line-height: 1.5em;
-  -webkit-hyphens: auto;
-  -ms-hyphens: auto;
-  hyphens: auto;
+  -webkit-hyphens: none;
+  -ms-hyphens: none;
+  hyphens: none;
+  font-smooth: always;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: all 0.5s ease;
+  /* TODO: indicar solo las propiedades que cambian en vez de all */
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+}
+
+
+/*---------- Fin de Reset ----------*/
+
+/*---------- Global ----------*/
+/*  Descripción: Estilos base del documento: fondo, tipografía y colores generales
+ */
+body {
+  min-height: 100vh;
+  color: inherit;
+  line-height: 1.5em;
+  -webkit-hyphens: none;
+  -ms-hyphens: none;
+  hyphens: none;
   font-smooth: always;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -204,7 +241,8 @@ body {
   font-family: var(--font-body);
   background-color: var(--color-bg);
   color: var(--color-text);
-  transition: all 0.5s ease; /* TODO: indicar solo las propiedades que cambian en vez de all */
+  transition: all 0.5s ease;
+  /* TODO: indicar solo las propiedades que cambian en vez de all */
 }
 
 h1,
@@ -426,7 +464,8 @@ h6 {
 .appearanceIsActive {
   color: var(--color-highlight);
   border: var(--border-width-thin) solid var(--color-highlight);
-  transition: all 0.5s ease; /* TODO: indicar solo las propiedades que cambian en vez de all */
+  transition: all 0.5s ease;
+  /* TODO: indicar solo las propiedades que cambian en vez de all */
 }
 
 .appearanceButtonLight,
@@ -488,7 +527,7 @@ h6 {
     display: none;
   }
 
-  .displayInfotablet {
+  .displayInfoTablet {
     display: none;
   }
 }
@@ -498,17 +537,17 @@ h6 {
     display: none;
   }
 
-  .displayInfomobile {
+  .displayInfoMobile {
     display: none;
   }
 }
 
 @media (min-width: 769px) {
-  .displayInfotablet {
+  .displayInfoTablet {
     display: none;
   }
 
-  .displayInfomobile {
+  .displayInfoMobile {
     display: none;
   }
 }
@@ -555,7 +594,7 @@ h6 {
  *        - .documentMain
  *        - .mainCardHeader
  *        - .mainCardKicker
- *        - .mainCardH2
+ *        - .documentTitle
  */
 /* documento del archivo */
 .document {
@@ -580,7 +619,6 @@ h6 {
 .documentContainerAside {
   display: flex;
   flex-direction: column;
-  height: 100%;
   padding-right: var(--space-8);
   border-right: 1px solid var(--color-border);
 }
@@ -588,21 +626,21 @@ h6 {
 .documentContainerAside p,
 .documentContainerAside h3 {
   margin: 0;
-  font-size: 0.65rem;
+  font-size: var(--font-size-lg);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 .documentContainerAside h3 {
   margin-top: var(--space-6);
-  margin-bottom: 4px;
+  margin-bottom: var(--space-3);
   font-family: inherit;
   font-weight: 400;
   color: var(--color-text-muted);
 }
 
 .documentContainerAside h2 {
-  margin: 4px 0 var(--space-4);
+  margin: var(--space-4) 0 var(--space-4);
   font-family: var(--font-display);
   font-size: var(--font-size-5xl);
   line-height: 1;
@@ -628,18 +666,18 @@ h6 {
 
 .mainCardKicker {
   margin: 0 0 var(--space-3);
-  font-size: 0.65rem;
+  font-size: var(--font-size-lg);
   font-weight: 700;
   color: var(--color-signal);
   text-transform: uppercase;
   letter-spacing: 0.15em;
 }
 
-.mainCardH2 {
+.documentTitle {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(1.8rem, 4vw, var(--font-size-5xl, 3.5rem));
-  line-height: 1;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
@@ -652,22 +690,21 @@ h6 {
   margin-bottom: var(--space-8);
 }
 
-.mainCardP {
+.mainCardText {
   margin: 0 0 var(--space-3);
-  font-size: 0.9rem;
+  font-size: var(--font-size-lg);
   line-height: 1.9;
-  max-width: 60ch;
 }
 
-.mainCardH6 {
+.documentAttribution {
   margin: 0;
-  font-size: 0.65rem;
+  font-size: var(--font-size-lg);
   font-weight: 400;
   text-transform: uppercase;
 }
 
 /* Pseudoelemento: añade contenido decorativo sin crear etiquetas en el HTML */
-.mainCardH6::before {
+.documentAttribution::before {
   content: "";
 }
 
@@ -681,7 +718,7 @@ h6 {
   padding: 4px 8px;
   border: 2px solid var(--color-text-secondary);
   color: var(--color-text-secondary);
-  font-size: 0.8rem;
+  font-size: var(--font-size-lg);
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -694,27 +731,25 @@ h6 {
   margin-bottom: var(--space-8);
 }
 
-.translateContainerH4,
+.documentSectionTitle,
 .encryptionTitle {
   margin: 0 0 4px;
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: var(--font-size-lg);
   text-transform: uppercase;
 }
 
-.translateContainerP {
+.translateContainerText {
   margin: 0;
-  font-size: 0.7rem;
-  line-height: 2;
+  font-size: var(--font-size-lg);
+  line-height: 1.9;
 }
 
 .translateImage {
-  display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  background: var(--color-surface-raised);
-  border: 1px solid var(--color-border);
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
 }
 
 /* Steps */
@@ -772,18 +807,19 @@ h6 {
   font-size: var(--font-size-4xl);
 }
 
+.archiveFooterLink {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  margin: var(--space-3) 0;
+  cursor: pointer;
+}
 
-
-
-
-
-
-
-
-
-
-
-
+.archiveFooterLink:hover {
+  text-decoration: underline;
+  color: var(--color-signal);
+}
 
 /*---------- Fin de Documento ----------*/
 
@@ -970,4 +1006,5 @@ li.footerItem {
   }
 
 }
+
 /*---------- Fin de Responsive del footer ----------*/

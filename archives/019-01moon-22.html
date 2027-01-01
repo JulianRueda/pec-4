@@ -1,0 +1,399 @@
+<!--
+Descripción: Este archivo HTML contiene la ficha de un documento del archivo (carta de Clancy) con su traducción y su cifrado.
+Estructura general:
+- Head
+- Menú lateral
+- Barra superior
+- Documento (datos, carta y traducción)
+- Cifrado
+- Pie de página
+-->
+<!DOCTYPE html>
+<html lang="es">
+
+<!--
+  Head
+  Descripción: Metadatos, Open Graph, favicon, hojas de estilo y JavaScript de la página
+-->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exp. 003 — Recaptura · 019 01moon 22</title>
+    <link rel="icon" type="image/x-icon" href="../assets/web-icon.svg">
+    <!-- Fuentes: Dela Gothic One para títulos y Nunito Sans para el texto. Están alojadas en assets/fonts; preload hace que se descarguen a la vez que el CSS, sin esperar a leer tokens.css (crossorigin es obligatorio en las fuentes) -->
+    <link rel="preload" href="../assets/fonts/dela-gothic-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/archives-document.css">
+    <!-- defer: el script se ejecuta cuando todo el HTML ya está cargado, así encuentra los elementos -->
+    <script src="../js/index.js" defer></script>
+</head>
+<!-- Fin de Head -->
+
+<body>
+    <!--
+      App
+      Descripción: Contenedor general: menú lateral a la izquierda y contenido principal a la derecha
+    -->
+    <div class="app">
+        <!--
+           Menú lateral
+           Descripción: Navegación entre páginas, selector de tema y créditos. Se abre y se cierra con js/index.js
+         -->
+        <aside class="sidebar">
+            <header class="sidebarHeader">
+                <div class="sidebarPrimary">
+                    <div>
+                        <div class="brand">
+                            <div class="brandContainer">
+                                <p class="brandKicker">Sidebarframes</p>
+                                <button class="headerSpan headerSpanClose" aria-label="Cerrar menú de navegación">
+                                    <svg class="menuButton" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                        width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                        <path
+                                            d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z">
+                                    </svg>
+                                </button>
+                            </div>
+                            <p class="brandName"><a href="../index.html">Lore TØP</a></p>
+                            <p class="brandMeta">Archivo Interactivo / V.02</p>
+                            <hr class="lineaCustom">
+                        </div>
+
+                        <!--
+                          Navegación principal
+                          Descripción: Enlaces a todas las páginas; menuItemActive marca la página actual
+                        -->
+                        <nav class="menu" aria-label="Navegacion principal">
+                            <h2 class="menuTitle">Menu</h2>
+                            <ul class="menuList">
+                                <li class="menuItem ">
+                                    <a href="../index.html">Inicio - Dema</a>
+                                </li>
+                                <li class="menuItem">
+                                    <a href="../timeline.html">Linea de tiempo</a>
+                                </li>
+                                <li class="menuItem menuItemActive">
+                                    <a href="../archives.html">Archivos de Dema</a>
+                                </li>
+                                <li class="menuItem">
+                                    <a href="../dictionary.html">Diccionario del Lore</a>
+                                </li>
+                                <li class="menuItem">
+                                    <a href="../characters.html">Personajes y Facciones</a>
+                                </li>
+                                <li class="menuItem">
+                                    <a href="../eras.html">Eras de la historia</a>
+                                </li>
+                                <li class="menuItem">
+                                    <a href="#">Discografica completa</a>
+                                </li>
+                                <li class="menuItem">
+                                    <a href="../theories.html">Teorias</a>
+                                </li>
+                                <li class="menuItem">
+                                    <a href="#">Contacto</a>
+                                </li>
+                            </ul>
+                        </nav>
+                        <!-- Fin de Navegación principal -->
+                    </div>
+                    <div>
+                        <h2 class="appearanceTitle">Apariencia</h2>
+                        <!--
+                          Apariencia
+                          Descripción: Botones del tema claro y oscuro (js/index.js cambia data-theme en <html>)
+                        -->
+                        <div class="appearance">
+                            <button class="appearanceButton appearanceButtonLight " aria-label="Cambiar al tema claro">
+                                Claro
+                            </button>
+                            <button class="appearanceButton appearanceButtonDark" aria-label="Cambiar al tema oscuro">
+                                Oscuro
+                            </button>
+                        </div>
+                        <!-- Fin de Apariencia -->
+
+                        <footer class="sidebarFooter">
+                            <p class="sidebarFooterText">Lore TØP - Archivo Interactivo</p>
+                            <p class="sidebarFooterText">V.02 - Creado por <br>
+                                <a href="https://julirueda.com" target="_blank" class="author">Julian Rueda</a>
+                            </p>
+                        </footer>
+                    </div>
+                </div>
+            </header>
+        </aside>
+        <!-- Fin de Menú lateral -->
+
+        <!--
+          Contenido principal
+          Descripción: Todo el contenido propio de la página
+        -->
+        <main class="main">
+            <div class="mainHeaderContainer">
+                <span class="brandName"><a href="../index.html">Lore TØP</a></span>
+                <button class="headerSpan headerSpanOpen" aria-label="Abrir menú de navegación">
+                    <svg class="menuButton" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24"
+                        height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                        <path d="M3,18V16H21v2H3Zm0-5V11H21v2H3ZM3,8V6H21V8H3Z">
+                    </svg>
+                </button>
+            </div>
+            <!--
+              Barra superior
+              Descripción: Breadcrumbs (dónde estamos) y texto con el tamaño de pantalla actual
+            -->
+            <div class="mainToolbar">
+                <nav class="breadcrumbs" aria-label="Ruta de navegación">
+                    <p>Página / <a href="../index.html" class="breadcrumbsLink">Inicio</a> / <a href="../archives.html"
+                            class="breadcrumbsLink">Archivos</a> / <a href="019-01moon-22.html"
+                            class="breadcrumbsLink" aria-current="page">Exp. 003 — Recaptura</a></p>
+                </nav>
+                <div class="displayInfo">
+                    <p class="displayInfoDesktop">Desktop - 1440px</p>
+                    <p class="displayInfoTablet">Tablet - 768px</p>
+                    <p class="displayInfoMobile">Mobile - 480px</p>
+                </div>
+            </div>
+            <!-- Fin de Barra superior -->
+
+            <!--
+              Documento
+              Descripción: Datos del documento, carta original, traducción y clave de cifrado
+            -->
+            <section class="document">
+                <div class="documentHeader">
+                    <h2>Archivos / Cartas / Exp. 003 — Recaptura</h2>
+                </div>
+                <div class="documentContainer">
+                    <section>
+                        <div class="documentContainerAside">
+                            <p>Expediente</p>
+                            <h2 id="documentNumber">003 </h2>
+                            <h3>Fecha</h3>
+                            <p>18.04.2018</p>
+                            <h3>Origen</h3>
+                            <p>Dema</p>
+                            <h3>Estado</h3>
+                            <p>Descifrado</p>
+                        </div>
+
+
+                    </section>
+
+                    <section class="documentMain">
+                        <div class="mainCard">
+                            <div class="mainCardHeader">
+                                <p class="mainCardKicker kicker">Documento Recuperado</p>
+                                <h2 class="documentTitle title">Carta de Clancy:<br>019 01moon 22</h2>
+                            </div>
+                            <p class="mainCardText text">I can't face this page for long enough to write what I'm truly
+                                feeling. I am only wrought with more questions: Questions about what I assumed to be
+                                true, questions about what my own path is, and the question that has plagued me every
+                                night that I lie here, back in city: Did I give up?
+
+                                The force I saw between him and his bishop seemed tense to me, and frightening. But the
+                                memory of that exchange has had time to fester and replay in my mind long enough that
+                                I'm questioning if I even remembered it correctly. I assumed the bishop was forcefully
+                                retrieving his subject, but I now wonder if the bishop was actually trying to save him,
+                                and he refused.
+
+                                I stayed out there for five days after I watched it happen. I haven't seen him since.
+                                Maybe he got away, and was still out in Trench with me. Maybe the bishop chased him
+                                down, and brought him home.
+
+                                Home?
+
+                                Did I just call this place 'home?'
+
+                                After all of the endless beauty that I saw out there, am I now convincing myself that
+                                I'm actually better off within these confines?
+
+                                I admit, It was more difficult than I expected. Nothing could have prepared me for how
+                                much the 'unknown' can consume me. Vast landscapes and endless possibilities, yet
+                                coupled with endless danger. I became anxious. I became tired. I became hungry. Every
+                                step I took became harder than the last, jumping from jagged rocky step to step, or
+                                pulling myself through thick forest - it all became debilitating, and I was sure that I
+                                couldn't go on.
+
+                                Keons approached as the sun rose one morning. I wasn't scared. I was relieved. After all
+                                that he had taught me, his presence was the most comforting moment that I had in days,
+                                and I couldn't help but be happy to see him. In true Keons fashion, he wrapped his arms
+                                around me, then put his hands under my face, looked me in the eyes, and said "Clancy,
+                                child, let's go home."
+
+                                I've been here for a few weeks now, and while the routines of this world are comforting,
+                                and certainly easier than life out there, my mind keeps bouncing between the two places.
+
+                                Which one is home? Are the bishops protecting me, and the torches upon the hilltops
+                                dangerous? Or is it the other way around? My dreams pull me from world to world, and I
+                                feel lost in between all of it.
+
+                                There is still so much I do not understand.</p>
+                            <h6 class="documentAttribution title">— Clancy</h6>
+                        </div>
+                        <div class="translateContainer">
+                            <div>
+                                <h4 class="documentSectionTitle">Traducción</h4>
+                                <p class="translateContainerText">No logro enfrentarme a esta página el tiempo
+                                    suficiente para escribir lo que realmente siento. Solo estoy abrumado por más
+                                    preguntas: preguntas sobre lo que asumí como cierto, preguntas sobre cuál es mi
+                                    propio camino, y la pregunta que me atormenta cada noche que yazco aquí, de vuelta
+                                    en la ciudad: ¿me rendí?
+
+                                    La fuerza que vi entre él y su Obispo me pareció tensa y aterradora. Pero el
+                                    recuerdo de ese intercambio ha tenido tiempo de pudrirse y repetirse en mi mente lo
+                                    suficiente como para que cuestione si siquiera lo recordé bien. Asumí que el Obispo
+                                    estaba recuperando a la fuerza a su sujeto, pero ahora me pregunto si en realidad
+                                    estaba intentando salvarlo y él se negó.
+
+                                    Me quedé allá afuera cinco días después de ver lo ocurrido. No lo he vuelto a ver
+                                    desde entonces. Tal vez logró escapar y seguía afuera en Trench conmigo. Tal vez el
+                                    Obispo lo persiguió y lo trajo a casa.
+
+                                    ¿Casa?
+
+                                    ¿Acabo de llamar «casa» a este lugar?
+
+                                    Después de toda la belleza infinita que vi allá afuera, ¿ahora me estoy convenciendo
+                                    de que realmente estoy mejor dentro de estos confines?
+
+                                    Lo admito, fue más difícil de lo que esperaba. Nada pudo prepararme para cuánto
+                                    puede consumirme lo «desconocido». Paisajes vastos y posibilidades infinitas, pero
+                                    acompañadas de un peligro interminable. Me invadió la ansiedad. Me cansé. Tuve
+                                    hambre. Cada paso se volvía más difícil que el anterior, saltando de roca afilada en
+                                    roca afilada o abriéndome paso entre el bosque espeso; todo se volvió debilitante y
+                                    estaba seguro de que no podría continuar.
+
+                                    Keons se acercó una mañana al salir el sol. No tuve miedo. Sentí alivio. Después de
+                                    todo lo que me había enseñado, su presencia fue el momento más reconfortante que
+                                    había tenido en días, y no pude evitar alegrarme de verlo. Fiel a su estilo, me
+                                    rodeó con sus brazos, luego puso sus manos bajo mi rostro, me miró a los ojos y
+                                    dijo: «Clancy, niño, volvamos a casa».
+
+                                    Llevo aquí unas pocas semanas y, aunque las rutinas de este mundo son reconfortantes
+                                    y sin duda más fáciles que la vida allá afuera, mi mente no deja de rebotar entre
+                                    ambos lugares.
+
+                                    ¿Cuál de los dos es mi hogar? ¿Me están protegiendo los Obispos y son peligrosas las
+                                    antorchas en las colinas? ¿O es al revés? Mis sueños me arrastran de un mundo a
+                                    otro, y me siento perdido en medio de todo ello.
+
+                                    Todavía hay tanto que no entiendo.</p>
+                                <h6 class="documentAttribution title">— Clancy</h6>
+                            </div>
+                            <div>
+                                <h4 class="documentSectionTitle">Clave de Cifrado</h4>
+                                <img src="../assets/019-01moon-22.webp" alt="Clave de Cifrado" class="translateImage">
+                            </div>
+                        </div>
+                        <!--
+                          Cifrado
+                          Descripción: Explica paso a paso cómo se descifró la carta
+                        -->
+                        <section class="encryption">
+
+                            <h4 class="encryptionTitle">Cómo se Descifró?</h4>
+                            <div>
+                                <p class="encryptionParagraph"></p><span class="encryptionNumber">01</span> Enlace
+                                oculto (abril de 2018): Un fan encontró un enlace escondido en la web oficial de Twenty
+                                One Pilots que llevaba a un GIF con fallos visuales.</p>
+                            </div>
+                            <div>
+                                <p class="encryptionParagraph"></p><span class="encryptionNumber">02</span> Al
+                                analizarlo cuadro por cuadro y ajustar el contraste, descubrieron el dominio secreto</p>
+                            </div>
+                            <div>
+                                <p class="encryptionParagraph"></p><span class="encryptionNumber">03</span> La página
+                                mostraba un falso error 404 cuyas mayúsculas sueltas formaban EAST IS UP. Al armar la
+                                URL completa accedieron al archivo de Clancy y configuraron bots para detectar nuevas
+                                subidas.</p>
+                            </div>
+                            <div>
+                                <p class="encryptionParagraph"></p><span class="encryptionNumber">04</span> Al cumplirse
+                                un año exacto del silencio de la banda, enviaron un correo oficial con el asunto "ARE
+                                YOU STILL SLEEPING?" al mismo tiempo que los bots alertaron sobre esta carta en el
+                                sitio.</p>
+                            </div>
+                            <div>
+                                <p class="encryptionParagraph"></p><span class="encryptionNumber">05</span> La comunidad
+                                transcribió la caligrafía en grupo y comprobó que no había un cifrado oculto, sino
+                                pistas directas de la nueva era: la respuesta al correo ("They are asleep"), el nombre
+                                del álbum ("Trench"), guiños a los sencillos ("Cover me!" por Jumpsuit y "levity" por
+                                Levitate) y las primeras señales de los Banditos en los acantilados.</p>
+                            </div>
+                        </section>
+                        <!-- Fin de Cifrado -->
+                    </section>
+            </section>
+            <!-- Fin de Documento -->
+
+            <div>
+                <p>
+                    <a class="archiveFooterLink" href="../archives.html">Volver al Índice</a>
+                </p>
+            </div>
+
+        </main>
+        <!-- Fin de Contenido principal -->
+    </div>
+    <hr class="footerCustom">
+    <!--
+      Footer
+      Descripción: Pie de página con logo, menú de enlaces y créditos
+    -->
+    <footer class="footer">
+        <div class="footerContainer">
+            <div class="footerLogo">
+                <p class="footerKicker">Lore TØP</p>
+                <h3 class="footerTitle">Archivo Interactivo</h3>
+            </div>
+            <div class="footerMenu">
+                <nav class="footerNav alignCenter">
+                    <ul class="footerList">
+                        <li class="footerItem"><a href="../index.html">Inicio - Dema</a></li>
+                        <li class="footerItem"><a href="../archives.html">Archivos de Dema</a></li>
+                        <li class="footerItem"><a href="../eras.html">Eras de la historia</a></li>
+                        <li class="footerItem"><a href="../theories.html">Teorias</a></li>
+                        <li class="footerItem"><a href="../index.html#contact">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footerCopyright">
+                <p class="footerText alignEnd caps">Sitio Concentual No Oficial<br>Hecho Para La Comunidad Skeleton
+                    Clique.
+                </p>
+            </div>
+        </div>
+        <hr class="footerCustom">
+        <div class="footerContainer">
+            <div>
+                <p class="footerText">© 2026 Archivo TØP. Proyecto Conceptual No Oficial.</p>
+            </div>
+            <div>
+                <p class="footerText alignCenter">Diseño, Dirección Creativa & Desarrollo Por <a
+                        href="https://julirueda.com" target="_blank" class="author">Julian Rueda</a></p>
+            </div>
+            <div>
+                <p class="footerText alignEnd caps">Twenty One Pilots Es Una Marca De Sus Respectivos Propietarios.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Fin de Footer -->
+    <!--
+      Barra de colores
+      Descripción: Franja decorativa; aria-hidden="true" la oculta a los lectores de pantalla porque no aporta información
+    -->
+    <div class="bottomBar" aria-hidden="true">
+        <span class="bottomBarSeg black"></span>
+        <span class="bottomBarSeg red"></span>
+        <span class="bottomBarSeg white"></span>
+        <span class="bottomBarSeg cyan"></span>
+        <span class="bottomBarSeg yellow"></span>
+    </div>
+    <!-- Fin de Barra de colores -->
+</body>
+
+</html>

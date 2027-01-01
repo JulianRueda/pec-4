@@ -488,7 +488,7 @@ h6 {
     display: none;
   }
 
-  .displayInfotablet {
+  .displayInfoTablet {
     display: none;
   }
 }
@@ -498,17 +498,17 @@ h6 {
     display: none;
   }
 
-  .displayInfomobile {
+  .displayInfoMobile {
     display: none;
   }
 }
 
 @media (min-width: 769px) {
-  .displayInfotablet {
+  .displayInfoTablet {
     display: none;
   }
 
-  .displayInfomobile {
+  .displayInfoMobile {
     display: none;
   }
 }

@@ -1,0 +1,387 @@
+<!--
+Descripción: Este archivo HTML contiene la ficha de un documento del archivo (carta de Clancy) con su traducción y su cifrado.
+Estructura general:
+- Head
+- Menú lateral
+- Barra superior
+- Documento (datos, carta y traducción)
+- Cifrado
+- Pie de página
+-->
+<!DOCTYPE html>
+<html lang="es">
+
+<!--
+  Head
+  Descripción: Metadatos, Open Graph, favicon, hojas de estilo y JavaScript de la página
+-->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exp. 002 — El Jinete · 018 07moon 08</title>
+    <link rel="icon" type="image/x-icon" href="../assets/web-icon.svg">
+    <!-- Fuentes: Dela Gothic One para títulos y Nunito Sans para el texto. Están alojadas en assets/fonts; preload hace que se descarguen a la vez que el CSS, sin esperar a leer tokens.css (crossorigin es obligatorio en las fuentes) -->
+    <link rel="preload" href="../assets/fonts/dela-gothic-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/archives-document.css">
+    <!-- defer: el script se ejecuta cuando todo el HTML ya está cargado, así encuentra los elementos -->
+    <script src="../js/index.js" defer></script>
+</head>
+<!-- Fin de Head -->
+
+<body>
+    <!--
+      App
+      Descripción: Contenedor general: menú lateral a la izquierda y contenido principal a la derecha
+    -->
+    <div class="app">
+        <!--
+           Menú lateral
+           Descripción: Navegación entre páginas, selector de tema y créditos. Se abre y se cierra con js/index.js
+         -->
+        <aside class="sidebar">
+            <header class="sidebarHeader">
+                <div class="sidebarPrimary">
+                    <div>
+                        <div class="brand">
+                            <div class="brandContainer">
+                                <p class="brandKicker">Sidebarframes</p>
+                                <button class="headerSpan headerSpanClose" aria-label="Cerrar menú de navegación">
+                                    <svg class="menuButton" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                        width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                        <path
+                                            d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z">
+                                    </svg>
+                                </button>
+                            </div>
+                            <p class="brandName"><a href="../index.html">Lore TØP</a></p>
+                            <p class="brandMeta">Archivo Interactivo / V.02</p>
+                            <hr class="lineaCustom">
+                        </div>
+
+                        <!--
+                          Navegación principal
+                          Descripción: Enlaces a todas las páginas; menuItemActive marca la página actual
+                        -->
+                        <nav class="menu" aria-label="Navegacion principal">
+                            <h2 class="menuTitle">Menu</h2>
+                            <ul class="menuList">
+                                <li class="menuItem ">
+                                    <a href="../index.html">Inicio - Dema</a>
+                                </li>
+                                <li class="menuItem">
+                                    <a href="../timeline.html">Linea de tiempo</a>
+                                </li>
+                                <li class="menuItem menuItemActive">
+                                    <a href="../archives.html">Archivos de Dema</a>
+                                </li>
+                                <li class="menuItem">
+                                    <a href="../dictionary.html">Diccionario del Lore</a>
+                                </li>
+                                <li class="menuItem">
+                                    <a href="../characters.html">Personajes y Facciones</a>
+                                </li>
+                                <li class="menuItem">
+                                    <a href="../eras.html">Eras de la historia</a>
+                                </li>
+                                <li class="menuItem">
+                                    <a href="#">Discografica completa</a>
+                                </li>
+                                <li class="menuItem">
+                                    <a href="../theories.html">Teorias</a>
+                                </li>
+                                <li class="menuItem">
+                                    <a href="#">Contacto</a>
+                                </li>
+                            </ul>
+                        </nav>
+                        <!-- Fin de Navegación principal -->
+                    </div>
+                    <div>
+                        <h2 class="appearanceTitle">Apariencia</h2>
+                        <!--
+                          Apariencia
+                          Descripción: Botones del tema claro y oscuro (js/index.js cambia data-theme en <html>)
+                        -->
+                        <div class="appearance">
+                            <button class="appearanceButton appearanceButtonLight " aria-label="Cambiar al tema claro">
+                                Claro
+                            </button>
+                            <button class="appearanceButton appearanceButtonDark" aria-label="Cambiar al tema oscuro">
+                                Oscuro
+                            </button>
+                        </div>
+                        <!-- Fin de Apariencia -->
+
+                        <footer class="sidebarFooter">
+                            <p class="sidebarFooterText">Lore TØP - Archivo Interactivo</p>
+                            <p class="sidebarFooterText">V.02 - Creado por <br>
+                                <a href="https://julirueda.com" target="_blank" class="author">Julian Rueda</a>
+                            </p>
+                        </footer>
+                    </div>
+                </div>
+            </header>
+        </aside>
+        <!-- Fin de Menú lateral -->
+
+        <!--
+          Contenido principal
+          Descripción: Todo el contenido propio de la página
+        -->
+        <main class="main">
+            <div class="mainHeaderContainer">
+                <span class="brandName"><a href="../index.html">Lore TØP</a></span>
+                <button class="headerSpan headerSpanOpen" aria-label="Abrir menú de navegación">
+                    <svg class="menuButton" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24"
+                        height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                        <path d="M3,18V16H21v2H3Zm0-5V11H21v2H3ZM3,8V6H21V8H3Z">
+                    </svg>
+                </button>
+            </div>
+            <!--
+              Barra superior
+              Descripción: Breadcrumbs (dónde estamos) y texto con el tamaño de pantalla actual
+            -->
+            <div class="mainToolbar">
+                <nav class="breadcrumbs" aria-label="Ruta de navegación">
+                    <p>Página / <a href="../index.html" class="breadcrumbsLink">Inicio</a> / <a href="../archives.html"
+                            class="breadcrumbsLink">Archivos</a> / <a href="018-07moon-08.html"
+                            class="breadcrumbsLink" aria-current="page">Exp. 002 — El Jinete</a></p>
+                </nav>
+                <div class="displayInfo">
+                    <p class="displayInfoDesktop">Desktop - 1440px</p>
+                    <p class="displayInfoTablet">Tablet - 768px</p>
+                    <p class="displayInfoMobile">Mobile - 480px</p>
+                </div>
+            </div>
+            <!-- Fin de Barra superior -->
+
+            <!--
+              Documento
+              Descripción: Datos del documento, carta original, traducción y clave de cifrado
+            -->
+            <section class="document">
+                <div class="documentHeader">
+                    <h2>Archivos / Cartas / Exp. 002 — El Jinete</h2>
+                </div>
+                <div class="documentContainer">
+                    <section>
+                        <div class="documentContainerAside">
+                            <p>Expediente</p>
+                            <h2 id="documentNumber">002 </h2>
+                            <h3>Fecha</h3>
+                            <p>18.04.2018</p>
+                            <h3>Origen</h3>
+                            <p>Dema</p>
+                            <h3>Estado</h3>
+                            <p>Descifrado</p>
+                        </div>
+
+
+                    </section>
+
+                    <section class="documentMain">
+                        <div class="mainCard">
+                            <div class="mainCardHeader">
+                                <p class="mainCardKicker kicker">Documento Recuperado</p>
+                                <h2 class="documentTitle title">Carta de Clancy:<br>018 07moon 08</h2>
+                            </div>
+                            <p class="mainCardText text">I can't believe what I just saw. I'm still trying to
+                                understand. This whole time I was sure that I was all alone – a single soul in this vast
+                                unknown world. But a few days into this trek, I looked down to see a figure headed the
+                                same way I was. I've tucked myself in these caves and crevices, trying my best to keep
+                                hidden, but he was out in the open, making his exhausted journey right down the middle
+                                of Trench. I was curious enough to follow alongside the path with him. He seemed
+                                unaffected by the fear of the unknown – the fear that tends to cripple me. To him, the
+                                terrain seemed familiar, as if he had been out here before.
+
+                                While lost in my curiosity, they appeared. I had heard about them back in Dema, but to
+                                my knowledge, the stories were merely myth. Ten, twenty, and then what seemed to be a
+                                hundred Banditos appeared upon the cliffs, all looking down at him. He only stopped for
+                                a moment to look back up at them, and then continued on his way. His energy changed, and
+                                I wasn't sure if he was frightened or encouraged by their ominous presence.
+
+                                They warned him of what was about to come. It was a blur. First seeing the figure, then
+                                the Banditos, only to now have my eyes opened to the oncoming Bishop upon a white horse
+                                drawing closer in the distance.
+
+                                The figure halted, and waited. When the Bishop stopped, I was sure he looked up,
+                                directly at me, so I hid – deeper back in a cave. The presence of the robed rider seemed
+                                to paralyze the man. He stood still as he was approached, powerless as the outstretched
+                                hands smeared his neck. I had never seen a Bishop possess power like this. Keons had
+                                always seemed gentle and warm – this Bishop, at least out here, seemed like something
+                                else.
+
+                                So I ran, and I've been running for as long as my legs and lungs can handle. Maybe this
+                                note will be my proof that what I witnessed was not a dream. A million questions race
+                                through my brain. Am I not the only one traveling through Trench?
+
+                                I'll travel a little further, and maybe I'll get a moment of rest tonight. I may have
+                                made a mistake, leaving. This spot, between two places, is beginning to feel like an
+                                endless and hopeless abyss. At least Dema is a place that I know, and at times like
+                                this, I miss a lot about what I know. This will all be much tougher than I imagined.
+                                Nothing out here is familiar. I've witnessed the presence of others for the first time
+                                today, and I feel more alone than ever. Cover me.</p>
+                            <h6 class="documentAttribution title">— Clancy</h6>
+                        </div>
+                        <div class="translateContainer">
+                            <div>
+                                <h4 class="documentSectionTitle">Traducción</h4>
+                                <p class="translateContainerText">No puedo creer lo que acabo de ver. Todavía intento
+                                    entenderlo. Todo este tiempo estuve seguro de que estaba completamente solo, un alma
+                                    solitaria en este vasto mundo desconocido. Pero unos días después de iniciar esta
+                                    travesía, miré hacia abajo y vi una figura que se dirigía hacia el mismo lugar que
+                                    yo. Me he escondido en estas cuevas y grietas haciendo todo lo posible por pasar
+                                    desapercibido, pero él iba a campo abierto, avanzando agotado justo por el medio de
+                                    Trench. Sentí la curiosidad suficiente para seguir el camino en paralelo a él.
+                                    Parecía inmune al miedo a lo desconocido, ese miedo que suele paralizarme. Para él,
+                                    el terreno parecía familiar, como si ya hubiera estado aquí antes.
+
+                                    Mientras estaba perdido en mi curiosidad, aparecieron ellos. Había oído hablar de
+                                    ellos en Dema, pero hasta donde sabía, las historias eran solo un mito. Diez, veinte
+                                    y luego lo que parecían ser cien Banditos aparecieron sobre los acantilados, todos
+                                    mirando hacia él. Solo se detuvo un instante para levantar la vista hacia ellos y
+                                    luego siguió su camino. Su energía cambió, y no estaba seguro de si estaba asustado
+                                    o animado por su presencia imponente.
+
+                                    Le advirtieron de lo que estaba por llegar.
+
+                                    Todo fue un borrón. Primero ver a la figura, luego a los Banditos, para que ahora
+                                    mis ojos se abrieran ante el Obispo que se acercaba a la distancia sobre un caballo
+                                    blanco.
+
+                                    La figura se detuvo y esperó. Cuando el Obispo frenó, estuve seguro de que miró
+                                    hacia arriba, directamente hacia mí, así que me escondí más adentro en la cueva. La
+                                    presencia del jinete encapuchado pareció paralizar al hombre. Se quedó quieto
+                                    mientras se le acercaba, impotente mientras las manos extendidas manchaban su
+                                    cuello. Nunca había visto a un Obispo poseer un poder así. Keons siempre había
+                                    parecido amable y cálido; este Obispo, al menos aquí afuera, parecía otra cosa.
+
+                                    Así que corrí, y he estado corriendo todo lo que mis piernas y pulmones han
+                                    resistido. Tal vez esta nota sea mi prueba de que lo que presencié no fue un sueño.
+                                    Un millón de preguntas recorren mi mente. ¿No soy el único que viaja por Trench?
+
+                                    Caminaré un poco más y tal vez consiga descansar un momento esta noche. Puede que
+                                    haya cometido un error al irme. Este punto, entre dos lugares, empieza a sentirse
+                                    como un abismo interminable y sin esperanza. Al menos Dema es un lugar que conozco,
+                                    y en momentos como este extraño mucho de lo que conozco. Todo esto será mucho más
+                                    duro de lo que imaginé. Nada aquí afuera es familiar. Hoy presencié la existencia de
+                                    otros por primera vez y me siento más solo que nunca. Cúbreme.</p>
+                                <h6 class="documentAttribution title">— Clancy</h6>
+                            </div>
+                            <div>
+                                <h4 class="documentSectionTitle">Clave de Cifrado</h4>
+                                <img src="../assets/018-07moon-08.webp" alt="Clave de Cifrado" class="translateImage">
+                            </div>
+                        </div>
+                        <!--
+                          Cifrado
+                          Descripción: Explica paso a paso cómo se descifró la carta
+                        -->
+                        <section class="encryption">
+
+                            <h4 class="encryptionTitle">Cómo se Descifró?</h4>
+                            <div>
+                                <p class="encryptionParagraph"></p><span class="encryptionNumber">01</span> Enlace
+                                oculto (abril de 2018): Un fan encontró un enlace escondido en la web oficial de Twenty
+                                One Pilots que llevaba a un GIF con fallos visuales.</p>
+                            </div>
+                            <div>
+                                <p class="encryptionParagraph"></p><span class="encryptionNumber">02</span> Al
+                                analizarlo cuadro por cuadro y ajustar el contraste, descubrieron el dominio secreto</p>
+                            </div>
+                            <div>
+                                <p class="encryptionParagraph"></p><span class="encryptionNumber">03</span> La página
+                                mostraba un falso error 404 cuyas mayúsculas sueltas formaban EAST IS UP. Al armar la
+                                URL completa accedieron al archivo de Clancy y configuraron bots para detectar nuevas
+                                subidas.</p>
+                            </div>
+                            <div>
+                                <p class="encryptionParagraph"></p><span class="encryptionNumber">04</span> Al cumplirse
+                                un año exacto del silencio de la banda, enviaron un correo oficial con el asunto "ARE
+                                YOU STILL SLEEPING?" al mismo tiempo que los bots alertaron sobre esta carta en el
+                                sitio.</p>
+                            </div>
+                            <div>
+                                <p class="encryptionParagraph"></p><span class="encryptionNumber">05</span> La comunidad
+                                transcribió la caligrafía en grupo y comprobó que no había un cifrado oculto, sino
+                                pistas directas de la nueva era: la respuesta al correo ("They are asleep"), el nombre
+                                del álbum ("Trench"), guiños a los sencillos ("Cover me!" por Jumpsuit y "levity" por
+                                Levitate) y las primeras señales de los Banditos en los acantilados.</p>
+                            </div>
+                        </section>
+                        <!-- Fin de Cifrado -->
+                    </section>
+            </section>
+            <!-- Fin de Documento -->
+
+            <div>
+                <p>
+                    <a class="archiveFooterLink" href="../archives.html">Volver al Índice</a>
+                </p>
+            </div>
+
+        </main>
+        <!-- Fin de Contenido principal -->
+    </div>
+    <hr class="footerCustom">
+    <!--
+      Footer
+      Descripción: Pie de página con logo, menú de enlaces y créditos
+    -->
+    <footer class="footer">
+        <div class="footerContainer">
+            <div class="footerLogo">
+                <p class="footerKicker">Lore TØP</p>
+                <h3 class="footerTitle">Archivo Interactivo</h3>
+            </div>
+            <div class="footerMenu">
+                <nav class="footerNav alignCenter">
+                    <ul class="footerList">
+                        <li class="footerItem"><a href="../index.html">Inicio - Dema</a></li>
+                        <li class="footerItem"><a href="../archives.html">Archivos de Dema</a></li>
+                        <li class="footerItem"><a href="../eras.html">Eras de la historia</a></li>
+                        <li class="footerItem"><a href="../theories.html">Teorias</a></li>
+                        <li class="footerItem"><a href="../index.html#contact">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footerCopyright">
+                <p class="footerText alignEnd caps">Sitio Concentual No Oficial<br>Hecho Para La Comunidad Skeleton
+                    Clique.
+                </p>
+            </div>
+        </div>
+        <hr class="footerCustom">
+        <div class="footerContainer">
+            <div>
+                <p class="footerText">© 2026 Archivo TØP. Proyecto Conceptual No Oficial.</p>
+            </div>
+            <div>
+                <p class="footerText alignCenter">Diseño, Dirección Creativa & Desarrollo Por <a
+                        href="https://julirueda.com" target="_blank" class="author">Julian Rueda</a></p>
+            </div>
+            <div>
+                <p class="footerText alignEnd caps">Twenty One Pilots Es Una Marca De Sus Respectivos Propietarios.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Fin de Footer -->
+    <!--
+      Barra de colores
+      Descripción: Franja decorativa; aria-hidden="true" la oculta a los lectores de pantalla porque no aporta información
+    -->
+    <div class="bottomBar" aria-hidden="true">
+        <span class="bottomBarSeg black"></span>
+        <span class="bottomBarSeg red"></span>
+        <span class="bottomBarSeg white"></span>
+        <span class="bottomBarSeg cyan"></span>
+        <span class="bottomBarSeg yellow"></span>
+    </div>
+    <!-- Fin de Barra de colores -->
+</body>
+
+</html>

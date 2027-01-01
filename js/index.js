@@ -102,13 +102,13 @@ const esModoOscuro = window.matchMedia('(prefers-color-scheme: dark)').matches;
  * @return {undefined} No tiene return
  */
 function addIsActive() {
-if (esModoOscuro === true) {
-  darkTheme.classList.add(`appearanceIsActive`);
-  whiteTheme.classList.remove(`appearanceIsActive`)
-} else {
-  darkTheme.classList.remove(`appearanceIsActive`);
-  whiteTheme.classList.add(`appearanceIsActive`)
-}
+    if (esModoOscuro === true) {
+        darkTheme.classList.add(`appearanceIsActive`);
+        whiteTheme.classList.remove(`appearanceIsActive`)
+    } else {
+        darkTheme.classList.remove(`appearanceIsActive`);
+        whiteTheme.classList.add(`appearanceIsActive`)
+    }
 }
 
 console.log(`esModoOscuro`, esModoOscuro)
@@ -251,11 +251,11 @@ openTabHash()
 /*---------- Filtros ----------*/
 
 // Cuando hago CLICK en un .filterButton
-    // quito ButtonIsActive a todos y se lo pongo al pulsado
-    // averiguo la categoría del botón
-    // recorro todos los .timelineItem add isInvisible
-        // si tiene la categoria todos le remove isInvisible
-        // si no, reviso que categoria tiene y le remove isInvisible
+// quito ButtonIsActive a todos y se lo pongo al pulsado
+// averiguo la categoría del botón
+// recorro todos los .timelineItem add isInvisible
+// si tiene la categoria todos le remove isInvisible
+// si no, reviso que categoria tiene y le remove isInvisible
 
 // Botones del filtro de la línea del tiempo
 const filterButtons = document.querySelectorAll(`.filterButton`)
@@ -281,19 +281,19 @@ filterButtons.forEach((_, i) => {
 
         filterButtons[i].classList.add(`buttonIsActive`);
 
-    // j es la posición del elemento; i sigue siendo la posición del botón pulsado
-    filterItems.forEach((_, j) =>{
+        // j es la posición del elemento; i sigue siendo la posición del botón pulsado
+        filterItems.forEach((_, j) => {
 
-        // Primero oculto el elemento y después lo muestro si coincide
-        filterItems[j].classList.add(`isInvisible`);
+            // Primero oculto el elemento y después lo muestro si coincide
+            filterItems[j].classList.add(`isInvisible`);
 
-        if (categorias[i] === `todos`){
+            if (categorias[i] === `todos`) {
 
-            filterItems[j].classList.remove(`isInvisible`);
-        }
+                filterItems[j].classList.remove(`isInvisible`);
+            }
 
-        // El elemento tiene la clase de la categoría del botón
-        else if (filterItems[j].classList.contains(categorias[i])) {
+            // El elemento tiene la clase de la categoría del botón
+            else if (filterItems[j].classList.contains(categorias[i])) {
                 filterItems[j].classList.remove(`isInvisible`);
             }
         })
@@ -327,16 +327,16 @@ filterButtonsD.forEach((_, i) => {
 
         filterButtonsD[i].classList.add(`buttonIsActive`);
 
-    filterItemsD.forEach((_, j) =>{
+        filterItemsD.forEach((_, j) => {
 
-        filterItemsD[j].classList.add(`isInvisible`);
+            filterItemsD[j].classList.add(`isInvisible`);
 
-        if (categoriasD[i] === `todos`){
+            if (categoriasD[i] === `todos`) {
 
-            filterItemsD[j].classList.remove(`isInvisible`);
-        }
+                filterItemsD[j].classList.remove(`isInvisible`);
+            }
 
-        else if (filterItemsD[j].classList.contains(categoriasD[i])) {
+            else if (filterItemsD[j].classList.contains(categoriasD[i])) {
                 filterItemsD[j].classList.remove(`isInvisible`);
             }
         })
@@ -370,16 +370,16 @@ filterButtonsC.forEach((_, i) => {
 
         filterButtonsC[i].classList.add(`buttonIsActive`);
 
-    filterItemsC.forEach((_, j) =>{
+        filterItemsC.forEach((_, j) => {
 
-        filterItemsC[j].classList.add(`isInvisible`);
+            filterItemsC[j].classList.add(`isInvisible`);
 
-        if (categoriasC[i] === `todos`){
+            if (categoriasC[i] === `todos`) {
 
-            filterItemsC[j].classList.remove(`isInvisible`);
-        }
+                filterItemsC[j].classList.remove(`isInvisible`);
+            }
 
-        else if (filterItemsC[j].classList.contains(categoriasC[i])) {
+            else if (filterItemsC[j].classList.contains(categoriasC[i])) {
                 filterItemsC[j].classList.remove(`isInvisible`);
             }
         })
@@ -400,9 +400,15 @@ const playerAudio = document.querySelector(`.playerAudio`)
 
 // Solo se ejecuta en las páginas que tienen reproductor
 if (botonAudio && playerAudio) {
-    // Click en el botón: empieza a sonar el audio
+    // Click en el botón: alterna entre reproducir y pausar el audio
     botonAudio.addEventListener(`click`, () => {
-        playerAudio.play()
+        if (playerAudio.paused) {
+            playerAudio.play()
+            botonAudio.textContent = `Pausa El Audio Oculto`
+        } else {
+            playerAudio.pause()
+            botonAudio.textContent = `Reproducir El Audio Oculto`
+        }
     })
 }
 /*---------- Audio ----------*/

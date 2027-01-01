@@ -508,7 +508,7 @@ main {
     display: none;
   }
 
-  .displayInfotablet {
+  .displayInfoTablet {
     display: none;
   }
 }
@@ -518,17 +518,17 @@ main {
     display: none;
   }
 
-  .displayInfomobile {
+  .displayInfoMobile {
     display: none;
   }
 }
 
 @media (min-width: 769px) {
-  .displayInfotablet {
+  .displayInfoTablet {
     display: none;
   }
 
-  .displayInfomobile {
+  .displayInfoMobile {
     display: none;
   }
 }
