@@ -175,6 +175,12 @@ p svg {
   -webkit-user-drag: element;
 }
 
+/* Foco: marca el elemento activo al navegar con el teclado (el reset quita el contorno del navegador) */
+:focus-visible {
+  outline: 2px solid var(--color-highlight);
+  outline-offset: 3px;
+}
+
 /*---------- Fin de Reset ----------*/
 
 /*---------- Global ----------*/

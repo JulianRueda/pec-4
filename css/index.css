@@ -179,6 +179,12 @@ p svg {
   -webkit-user-drag: element;
 }
 
+/* Foco: marca el elemento activo al navegar con el teclado (el reset quita el contorno del navegador) */
+:focus-visible {
+  outline: 2px solid var(--color-highlight);
+  outline-offset: 3px;
+}
+
 /*---------- Fin de Reset ----------*/
 
 /*---------- Global ----------*/
@@ -700,6 +706,11 @@ h6 {
   outline: 2px solid var(--color-signal);
   outline-offset: 3px;
   text-align: center;
+}
+
+/* Este botón ya tiene contorno: con el teclado cambia de color */
+.playerButton:focus-visible {
+  outline-color: var(--color-highlight);
 }
 
 .playerButton:hover {

@@ -123,6 +123,7 @@ Se tocó solo `css/styles.css`. La IA (Claude) hizo el ajuste:
 - **Imágenes:** la IA las pasó a `<picture>` con una versión móvil en `assets/mobile/`, ajustó `loading="lazy"` y escribió el texto alternativo de las cartas.
 - **Limpieza:** la IA quitó los `console.log` de `js/index.js` y los comentarios `TODO` y `BUG` del código.
 - **Transiciones:** la IA cambió los `transition: all` de los CSS de página, y los `transition` sin propiedad de `css/styles.css`, para indicar solo las propiedades que cambian.
+- **Foco del teclado:** la IA añadió `:focus-visible` en los CSS de página y en `css/styles.css`, para que se vea qué elemento está activo al navegar con Tab.
 - **Revisión:** la IA también revisó el sitio con la rúbrica de entrega, sin modificar archivos.
 
 ## Estructura del proyecto
