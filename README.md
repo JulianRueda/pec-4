@@ -66,10 +66,10 @@ El hero salió de un prototipo hecho con IA (`dema-hero-v5/`), que eliminé del 
 
 | Archivo | Líneas | Qué es |
 |---|---|---|
-| `index.html` | 201–492 | Bloque del hero (`<div class="demaHero" id="dema-hero">`), con sus comentarios de inicio y fin |
-| `index.html` | 700–708 | Sección "Los nueve obispos" (`<section class="next">`), la rellena `main.js` |
+| `index.html` | 213–504 | Bloque del hero (`<div class="demaHero" id="dema-hero">`), con sus comentarios de inicio y fin |
+| `index.html` | 717–725 | Sección "Los nueve obispos" (`<section class="next">`), la rellena `main.js` |
 
-Los números de línea cambiaron el 2026-12-29 al añadir los comentarios del código (antes eran 118–404 y 586–594) y el 2026-12-31 al cambiar las fuentes y la cabecera (antes eran 201–487 y 695–703).
+Los números de línea cambiaron el 2026-12-29 al añadir los comentarios del código (antes eran 118–404 y 586–594) y el 2026-12-31 al cambiar las fuentes y la cabecera (antes eran 201–487 y 695–703), y el 2027-01-01 al pasar los iconos a `<symbol>` y las imágenes a `<picture>` (antes eran 201–492 y 700–708).
 
 ### Cambios de la IA en esos archivos (2026-12-23)
 
@@ -116,10 +116,17 @@ Se tocó solo `css/styles.css`. La IA (Claude) hizo el ajuste:
 - **Cuadrícula de 3×3 siempre:** antes, en pantallas de más de 1100px los nueve obispos iban en una sola fila y los nombres largos no cabían.
 - **Móvil (hasta 520px):** los textos bajan a 11px y 9px, sin espaciado extra entre letras y con menos margen lateral, para que quepan los nombres largos como SACARVER.
 
+### Cambios de la IA en los enlaces, los iconos y las imágenes (2027-01-01)
+
+- **Enlaces de las 15 páginas:** la IA (Claude) añadió `title` a todos y `rel="noreferrer"` a los externos.
+- **Iconos:** la IA pasó los iconos del menú y del reproductor a `<symbol>` y `<use>`; cada dibujo está una sola vez al principio del `<body>`.
+- **Imágenes:** la IA las pasó a `<picture>` con una versión móvil en `assets/mobile/`, ajustó `loading="lazy"` y escribió el texto alternativo de las cartas.
+- **Revisión:** la IA también revisó el sitio con la rúbrica de entrega, sin modificar archivos.
+
 ## Estructura del proyecto
 
 ```
-├── index.html               # Inicio (el hero fue desarrollado enteramente por IA: líneas 201–492 y 700–708)
+├── index.html               # Inicio (el hero fue desarrollado enteramente por IA: líneas 213–504 y 717–725)
 ├── archives.html            # Archivos de Dema
 ├── archives-document.html   # Documento individual
 ├── characters.html          # Personajes y facciones

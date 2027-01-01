@@ -1,4 +1,12 @@
 /* =====================================================================
+   HECHO CON IA (Claude)
+   Todo este archivo está generado con IA: el motor 3D (WebGL), el
+   laberinto, el minijuego y la interacción del hero de index.html.
+   Conversación: https://claude.ai/share/1e62f8ef-0bdd-44e3-9b9d-482952642224
+   Detalle de partes y cambios: README.md, "Elementos hechos con IA".
+   ===================================================================== */
+
+/* =====================================================================
    DEMA — PROGRAMA PRINCIPAL
    ---------------------------------------------------------------------
    Todo en JavaScript "a pelo": el 3D se dibuja con WebGL, la API gráfica

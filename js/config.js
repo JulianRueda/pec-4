@@ -1,4 +1,12 @@
 /* =====================================================================
+   HECHO CON IA (Claude)
+   Todo este archivo está generado con IA: los datos y ajustes del hero
+   de index.html (obispos, textos, colores, cámara y dificultad).
+   Conversación: https://claude.ai/share/1e62f8ef-0bdd-44e3-9b9d-482952642224
+   Detalle de partes y cambios: README.md, "Elementos hechos con IA".
+   ===================================================================== */
+
+/* =====================================================================
    DEMA — CONFIGURACIÓN
    ---------------------------------------------------------------------
    Aquí están los datos y ajustes que más probablemente quieras cambiar.

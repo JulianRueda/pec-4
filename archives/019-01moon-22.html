@@ -33,6 +33,19 @@ Estructura general:
 
 <body>
     <!--
+      Iconos
+      Descripción: Dibujo de cada icono, una sola vez; aquí no se ven, se muestran con <use>
+    -->
+    <svg style="display: none" aria-hidden="true">
+        <symbol id="iconClose" viewBox="0 0 24 24">
+            <path d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z"/>
+        </symbol>
+        <symbol id="iconMenu" viewBox="0 0 24 24">
+            <path d="M3,18V16H21v2H3Zm0-5V11H21v2H3ZM3,8V6H21V8H3Z"/>
+        </symbol>
+    </svg>
+    <!-- Fin de Iconos -->
+    <!--
       App
       Descripción: Contenedor general: menú lateral a la izquierda y contenido principal a la derecha
     -->
@@ -51,12 +64,11 @@ Estructura general:
                                 <button class="headerSpan headerSpanClose" aria-label="Cerrar menú de navegación">
                                     <svg class="menuButton" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                                         width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
-                                        <path
-                                            d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z">
+                                        <use href="#iconClose"></use>
                                     </svg>
                                 </button>
                             </div>
-                            <p class="brandName"><a href="../index.html">Lore TØP</a></p>
+                            <p class="brandName"><a href="../index.html" title="Volver al inicio de Lore TØP">Lore TØP</a></p>
                             <p class="brandMeta">Archivo Interactivo / V.02</p>
                             <hr class="lineaCustom">
                         </div>
@@ -69,31 +81,31 @@ Estructura general:
                             <h2 class="menuTitle">Menu</h2>
                             <ul class="menuList">
                                 <li class="menuItem ">
-                                    <a href="../index.html">Inicio - Dema</a>
+                                    <a href="../index.html" title="Ir a la página de inicio">Inicio - Dema</a>
                                 </li>
                                 <li class="menuItem">
-                                    <a href="../timeline.html">Linea de tiempo</a>
+                                    <a href="../timeline.html" title="Ver la línea de tiempo de Dema">Linea de tiempo</a>
                                 </li>
                                 <li class="menuItem menuItemActive">
-                                    <a href="../archives.html">Archivos de Dema</a>
+                                    <a href="../archives.html" title="Ver todos los archivos de Dema">Archivos de Dema</a>
                                 </li>
                                 <li class="menuItem">
-                                    <a href="../dictionary.html">Diccionario del Lore</a>
+                                    <a href="../dictionary.html" title="Consultar los términos del lore">Diccionario del Lore</a>
                                 </li>
                                 <li class="menuItem">
-                                    <a href="../characters.html">Personajes y Facciones</a>
+                                    <a href="../characters.html" title="Conocer a los personajes y facciones">Personajes y Facciones</a>
                                 </li>
                                 <li class="menuItem">
-                                    <a href="../eras.html">Eras de la historia</a>
+                                    <a href="../eras.html" title="Explorar las seis eras de la historia">Eras de la historia</a>
                                 </li>
                                 <li class="menuItem">
-                                    <a href="#">Discografica completa</a>
+                                    <a href="#" title="Ver todos los discos de Twenty One Pilots">Discografica completa</a>
                                 </li>
                                 <li class="menuItem">
-                                    <a href="../theories.html">Teorias</a>
+                                    <a href="../theories.html" title="Leer las teorías sobre Dema">Teorias</a>
                                 </li>
                                 <li class="menuItem">
-                                    <a href="#">Contacto</a>
+                                    <a href="#" title="Ir a los datos de contacto">Contacto</a>
                                 </li>
                             </ul>
                         </nav>
@@ -118,7 +130,7 @@ Estructura general:
                         <footer class="sidebarFooter">
                             <p class="sidebarFooterText">Lore TØP - Archivo Interactivo</p>
                             <p class="sidebarFooterText">V.02 - Creado por <br>
-                                <a href="https://julirueda.com" target="_blank" class="author">Julian Rueda</a>
+                                <a href="https://julirueda.com" title="Visitar la web de Julian Rueda" target="_blank" rel="noreferrer" class="author">Julian Rueda</a>
                             </p>
                         </footer>
                     </div>
@@ -133,11 +145,11 @@ Estructura general:
         -->
         <main class="main">
             <div class="mainHeaderContainer">
-                <span class="brandName"><a href="../index.html">Lore TØP</a></span>
+                <span class="brandName"><a href="../index.html" title="Volver al inicio de Lore TØP">Lore TØP</a></span>
                 <button class="headerSpan headerSpanOpen" aria-label="Abrir menú de navegación">
                     <svg class="menuButton" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24"
                         height="24" fill="currentColor" aria-hidden="true" focusable="false">
-                        <path d="M3,18V16H21v2H3Zm0-5V11H21v2H3ZM3,8V6H21V8H3Z">
+                        <use href="#iconMenu"></use>
                     </svg>
                 </button>
             </div>
@@ -147,8 +159,8 @@ Estructura general:
             -->
             <div class="mainToolbar">
                 <nav class="breadcrumbs" aria-label="Ruta de navegación">
-                    <p>Página / <a href="../index.html" class="breadcrumbsLink">Inicio</a> / <a href="../archives.html"
-                            class="breadcrumbsLink">Archivos</a> / <a href="019-01moon-22.html"
+                    <p>Página / <a href="../index.html" title="Ir a la página de inicio" class="breadcrumbsLink">Inicio</a> / <a href="../archives.html" title="Ver todos los archivos de Dema"
+                            class="breadcrumbsLink">Archivos</a> / <a href="019-01moon-22.html" title="Estás en: Exp. 003 — Recaptura"
                             class="breadcrumbsLink" aria-current="page">Exp. 003 — Recaptura</a></p>
                 </nav>
                 <div class="displayInfo">
@@ -187,7 +199,7 @@ Estructura general:
                         <div class="mainCard">
                             <div class="mainCardHeader">
                                 <p class="mainCardKicker kicker">Documento Recuperado</p>
-                                <h2 class="documentTitle title">Carta de Clancy:<br>019 01moon 22</h2>
+                                <h1 class="documentTitle title">Carta de Clancy:<br>019 01moon 22</h1>
                             </div>
                             <p class="mainCardText text">I can't face this page for long enough to write what I'm truly
                                 feeling. I am only wrought with more questions: Questions about what I assumed to be
@@ -286,7 +298,10 @@ Estructura general:
                             </div>
                             <div>
                                 <h4 class="documentSectionTitle">Clave de Cifrado</h4>
-                                <img src="../assets/019-01moon-22.webp" alt="Clave de Cifrado" class="translateImage">
+                                <picture>
+                                    <source media="(max-width: 768px)" srcset="../assets/mobile/019-01moon-22.webp">
+                                    <img src="../assets/019-01moon-22.webp" alt="Carta de Clancy del 019 01moon 22, escrita a máquina dentro de un marco negro" class="translateImage" loading="lazy">
+                                </picture>
                             </div>
                         </div>
                         <!--
@@ -332,7 +347,7 @@ Estructura general:
 
             <div>
                 <p>
-                    <a class="archiveFooterLink" href="../archives.html">Volver al Índice</a>
+                    <a class="archiveFooterLink" href="../archives.html" title="Volver a la lista de archivos de Dema">Volver al Índice</a>
                 </p>
             </div>
 
@@ -353,11 +368,11 @@ Estructura general:
             <div class="footerMenu">
                 <nav class="footerNav alignCenter">
                     <ul class="footerList">
-                        <li class="footerItem"><a href="../index.html">Inicio - Dema</a></li>
-                        <li class="footerItem"><a href="../archives.html">Archivos de Dema</a></li>
-                        <li class="footerItem"><a href="../eras.html">Eras de la historia</a></li>
-                        <li class="footerItem"><a href="../theories.html">Teorias</a></li>
-                        <li class="footerItem"><a href="../index.html#contact">Contacto</a></li>
+                        <li class="footerItem"><a href="../index.html" title="Ir a la página de inicio">Inicio - Dema</a></li>
+                        <li class="footerItem"><a href="../archives.html" title="Ver todos los archivos de Dema">Archivos de Dema</a></li>
+                        <li class="footerItem"><a href="../eras.html" title="Explorar las seis eras de la historia">Eras de la historia</a></li>
+                        <li class="footerItem"><a href="../theories.html" title="Leer las teorías sobre Dema">Teorias</a></li>
+                        <li class="footerItem"><a href="../index.html#contact" title="Ir a los datos de contacto">Contacto</a></li>
                     </ul>
                 </nav>
             </div>
@@ -374,7 +389,7 @@ Estructura general:
             </div>
             <div>
                 <p class="footerText alignCenter">Diseño, Dirección Creativa & Desarrollo Por <a
-                        href="https://julirueda.com" target="_blank" class="author">Julian Rueda</a></p>
+                        href="https://julirueda.com" title="Visitar la web de Julian Rueda" target="_blank" rel="noreferrer" class="author">Julian Rueda</a></p>
             </div>
             <div>
                 <p class="footerText alignEnd caps">Twenty One Pilots Es Una Marca De Sus Respectivos Propietarios.</p>
